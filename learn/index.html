@@ -412,7 +412,7 @@ function home(){
    <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
    <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat(C.posters.length, "Poster គំរូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
    <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
-    <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||(c.id==="web"?"a1":"a6")}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
+    <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||"a6"}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
    <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
    ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${C.posters.slice(0,4).map(posterTile).join("")}</div></section>` : ""}
    ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
@@ -467,7 +467,7 @@ function lesson(cid, n){
    <aside class="side">
     ${l.kw.filter(k => !HID.keywords.includes(k)).length ? `<div class="box"><h4>ពាក្យគន្លឹះ</h4><div class="chips">${l.kw.filter(k => !HID.keywords.includes(k)).map(k => `<a href="#keywords/${encodeURIComponent(k)}" class="pill">${esc(k)}</a>`).join("")}</div></div>` : ""}
     <div class="box"><h4>ចង់ដឹងស៊ីជម្រៅ?</h4>${(l.kb||[]).map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).length ? `<div class="kbl" style="margin-bottom:10px">${l.kb.map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).map(k => `<a href="#kb/${k.id}">${member?"":LOCK+" "}${esc(k.t)}</a>`).join("")}</div>` : `<p class="small" style="margin:0 0 10px">ទ្រឹស្តីខ្លីៗ${OPEN_ALL?"":" សម្រាប់សមាជិក"}។</p>`}<a class="btn line" href="#kb">បណ្ណាល័យចំណេះដឹង</a></div>
-    ${c.id==="web" ? `<div class="box"><h4>គំរូពិត</h4><a href="#sites" class="c" style="border:0"><div class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></div></a></div>` : ""}
+    ${(() => { const d = l.prompts.map(promptById).find(p => p && p.demo); const st = d && (window.SITES||[]).find(x => d.demo.includes(`/${x.id}/`)); return st ? `<div class="box"><h4>គំរូពិត</h4><a href="${esc(d.demo)}" target="_blank" rel="noopener" class="c" style="border:0"><div class="im"><img src="${esc(st.img)}" alt="${esc(st.name)}" loading="lazy"></div><div class="bd"><h3 style="font-size:15px">${esc(st.name)}</h3></div></a></div>` : ""; })()}
    </aside></div></div>`;
 }
 
@@ -637,10 +637,13 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("submit", e => { if (e.target.id === "sf") { e.preventDefault(); const q = $("#sq").value.trim(); if (q) location.hash = "search/" + encodeURIComponent(q); } });
 
-/* ===== 路由（#home #lessons/web #lesson/web/3 #prompts #slides #posters #sites #keywords/SEO #kb/html #search/q） ===== */
+/* ===== 路由（#home #lessons/vc #lesson/vc/3 #prompts #slides #posters #sites #keywords/SEO #kb/html #search/q） ===== */
 function route(){
   let [a, b, c] = decodeURIComponent(location.hash.slice(1) || "home").split("/");
   let html, cur = a;
+  /* 旧链接：web / vibe 两门课已合并成 vc，按内容对应到新课 */
+  const OLD = {web:[1,2,3,4,4,5,7,10,9,10], vibe:[1,2,3,5,6,6,8,8,9,10]};
+  if ((a === "lesson" || a === "lessons") && OLD[b]) { const n = c ? OLD[b][(+c||1)-1] || 1 : 0; history.replaceState(null, "", n ? `#lesson/vc/${n}` : "#lessons/vc"); [b, c] = ["vc", n ? String(n) : undefined]; }
   if (a === "t") { setTrack(b); history.replaceState(null, "", "#home"); a = cur = "home"; }
   if ((a === "lesson" || a === "lessons") && trackOfCourse(b)) setTrack(trackOfCourse(b).id);
   if (!T() && a !== "search") { a = "start"; }
