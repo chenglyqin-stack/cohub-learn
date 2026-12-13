@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bopha Salon · គំរូគេហទំព័រហាងសម្អាងការ | coHub</title>
+<meta name="description" content="Bopha Salon · គំរូគេហទំព័រហាងកាត់សក់ និងសម្អាងការ ដែលធ្វើដោយ coHub ជាមួយ AI។ ជ្រើសសេវា ថ្ងៃ និងម៉ោង ហើយកក់តាម Telegram។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website"><meta property="og:site_name" content="coHub">
+<meta property="og:title" content="Bopha Salon · គំរូគេហទំព័រហាងសម្អាងការ | coHub">
+<meta property="og:description" content="ជ្រើសសេវា ថ្ងៃ និងម៉ោង ហើយកក់តាម Telegram។ គំរូពី coHub Learn។">
+<meta property="og:image" content="https://chenglyqin-stack.github.io/cohub-learn/img/bopha_salon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== ពណ៌ម៉ាក · Brand colours (60-30-10) · 改这三个颜色，整站一起变 ===== */
+:root{
+ --bg:#f7efe9;     /* 60% ផ្ទៃ · cream */
+ --plum:#4e2340;   /* 30% ចម្បង · plum */
+ --rose:#d9826a;   /* 10% សង្កត់ · terracotta rose */
+ --ink:#2b1624;
+ --soft:#7d6672;
+ --line:#4e234026;
+ --card:#fffaf6;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+.en{font-family:Outfit,system-ui,sans-serif;font-weight:300;letter-spacing:.02em}
+.band{padding:clamp(64px,9vw,130px) max(5vw,18px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:500;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;transition:background .3s,color .3s,transform .3s}
+.btn.fill{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.btn.fill:hover{background:var(--ink)}
+.btn:active{transform:scale(.98)}
+.small{font-size:14px;color:var(--soft)}
+.kicker{font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:500}
+h2.t{font-size:clamp(34px,5vw,64px);font-weight:400;letter-spacing:-.01em}
+h2.t .en{display:block;font-size:.4em;color:var(--soft);margin-top:.4em;letter-spacing:.04em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. Navigation ===== -->
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:16px max(5vw,18px);transition:background .4s,box-shadow .4s}
+nav.solid{background:#f7efe9ee;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .logo{font-family:Outfit,sans-serif;font-weight:500;font-size:22px;text-decoration:none;letter-spacing:.04em;color:var(--plum)}
+nav .links{display:flex;gap:28px;margin-inline-start:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft)}
+nav .links a:hover{color:var(--plum)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-inline-start:auto}}
+</style>
+<nav id="nav">
+ <a class="logo" href="#top" id="logo">Bopha Salon</a>
+ <div class="links"><a href="#services">សេវា</a><a href="#book">កក់ម៉ោង</a><a href="#reviews">មតិភ្ញៀវ</a><a href="#visit">ទីតាំង</a></div>
+ <a class="btn fill" href="#book">កក់ម៉ោង</a>
+</nav>
+
+<!-- ===== 2. Hero ===== -->
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center;padding:110px max(5vw,18px) 60px;max-width:1280px;margin-inline:auto}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:400;letter-spacing:-.02em;line-height:1.22;color:var(--plum)}
+.hero h1 .en{display:block;font-size:.36em;color:var(--rose);margin-top:.5em;letter-spacing:.06em;font-weight:400}
+.hero p.lead{margin-top:22px;max-width:30em;color:var(--soft);font-size:18px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:15px;color:var(--soft)}
+.hero .meta b{display:block;font-family:Outfit,sans-serif;font-size:28px;font-weight:400;color:var(--plum)}
+.arch{position:relative;aspect-ratio:4/5;max-height:76svh;justify-self:center;width:min(100%,460px)}
+.arch .a1{position:absolute;inset:0 12% 6% 0;border-radius:999px 999px 24px 24px;background:radial-gradient(circle at 30% 25%,#f3c7b2 0,#d9826a 45%,#4e2340 100%);overflow:hidden}
+.arch .a1::after{content:"";position:absolute;left:50%;top:16%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fbe3d6;box-shadow:0 0 0 18px #fbe3d633,0 0 0 40px #fbe3d61a}
+.arch .a1::before{content:"";position:absolute;left:16%;right:16%;bottom:-10%;height:52%;border-radius:999px 999px 0 0;background:#4e2340}
+.arch .a2{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;box-shadow:0 20px 50px -20px #4e234066}
+.arch .a2 b{display:block;font-family:Outfit,sans-serif;font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--plum);line-height:1}
+.arch .a2 span{font-size:13px;color:var(--soft)}
+.arch .lbl{position:absolute;left:4%;top:6%;background:var(--card);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--plum);box-shadow:0 10px 30px -14px #4e234055}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:96px;min-height:auto}.arch{width:min(86%,360px);order:-1}}
+</style>
+<header class="hero" id="top">
+ <div>
+  <p class="kicker rv">Hair · Nails · Face</p>
+  <h1 class="rv">ស្អាតតាមរបៀប<br>របស់អ្នក។<span class="en">Beauty, your way.</span></h1>
+  <p class="lead rv">កាត់សក់ លាបពណ៌ ក្រចក និងថែរក្សាមុខ ដោយជាងមានបទពិសោធន៍។ ជ្រើសសេវា និងម៉ោងដែលអ្នកទំនេរ ហើយកក់តាម Telegram ក្នុងមួយនាទី។</p>
+  <div class="acts rv"><a class="btn fill" href="#book">កក់ម៉ោងឥឡូវនេះ</a><a class="btn" href="#services" style="color:var(--plum)">មើលសេវា និងតម្លៃ</a></div>
+  <div class="meta rv"><div><b id="mServices">9</b>សេវា</div><div><b id="mHours">9–7</b>ម៉ោងបើក រាល់ថ្ងៃ</div><div><b>4.9</b>ពិន្ទុមតិភ្ញៀវ (គំរូ)</div></div>
+ </div>
+ <div class="arch rv" aria-hidden="true">
+  <div class="a1"></div>
+  <div class="lbl">ណាត់ជួបតាម Telegram</div>
+  <div class="a2"><div><b>$3</b><span>កាត់សក់ ចាប់ពី</span></div></div>
+ </div>
+</header>
+
+<!-- ===== 3. Services ===== -->
+<style>
+.svc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px #4e234055}
+.card .cat{font-size:13px;color:var(--rose)}
+.card h3{font-size:22px;font-weight:500}
+.card h3 .en{display:block;font-size:14px;color:var(--soft);font-weight:300}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.card .price{font-family:Outfit,sans-serif;font-size:24px;color:var(--plum)}
+.card .price small{display:block;font-family:"Kantumruy Pro",sans-serif;font-size:13px;color:var(--soft)}
+.pick{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--plum);background:transparent;color:var(--plum);font:inherit;font-size:15px;cursor:pointer}
+.pick[aria-pressed=true]{background:var(--plum);color:var(--bg)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band svc" id="services">
+ <div class="wrap">
+  <div class="top"><h2 class="t rv">សេវា និងតម្លៃ<span class="en">Services &amp; prices</span></h2><div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="small" style="margin-top:18px">សេវា និងតម្លៃជាព័ត៌មានគំរូ · Sample services and prices.</p>
+ </div>
+</section>
+
+<!-- ===== 4. Booking ===== -->
+<style>
+.book{background:var(--plum);color:var(--bg)}
+.book h2.t .en{color:#e9cfc6}
+.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);margin-top:clamp(28px,4vw,48px);align-items:start}
+.book label{display:grid;gap:8px;font-size:15px;color:#e9cfc6}
+.book input,.book select{font:inherit;font-size:16px;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid #f7efe940;background:#ffffff12;color:var(--bg)}
+.book select option{color:var(--ink)}
+.book input::placeholder{color:#e9cfc699}
+.book form{display:grid;gap:20px}
+.book .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-width:76px;min-height:44px;border-radius:12px;border:1px solid #f7efe940;background:transparent;color:var(--bg);font-family:Outfit,sans-serif;font-size:15px;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#2b1624}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#ffffff1a;border-radius:999px;padding:6px 14px;font-size:14px}
+.sum{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,34px);position:sticky;top:96px}
+.sum h3{font-size:20px}
+.sum ul{list-style:none;margin:14px 0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.sum .tot{display:flex;justify-content:space-between;font-size:24px;font-weight:500;color:var(--plum)}
+.sum textarea{width:100%;min-height:150px;margin-top:14px;font:inherit;font-size:14px;line-height:1.6;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.sum .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:860px){.book .in{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:480px){.book .two{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="book">
+ <div class="wrap">
+  <h2 class="t rv">កក់ម៉ោង<span class="en">Book in three steps</span></h2>
+  <div class="in">
+   <form id="f" novalidate>
+    <label>១. សេវាដែលអ្នកបានជ្រើស<div class="chips" id="chips"></div></label>
+    <div class="two">
+     <label for="dt">២. ថ្ងៃ · Date<input type="date" id="dt"></label>
+     <label for="st">ជាង · Stylist<select id="st"></select></label>
+    </div>
+    <label>៣. ម៉ោង · Time<div class="slots" id="slots"></div></label>
+    <div class="two">
+     <label for="nm">ឈ្មោះ · Name<input id="nm" autocomplete="name" placeholder="ឧ. ស្រីនាង"></label>
+     <label for="ph">លេខទូរស័ព្ទ · Phone<input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="ឧ. 012 345 678"></label>
+    </div>
+    <p class="small" style="color:#e9cfc6">ម៉ោងនេះជាសំណើ។ ហាងនឹងឆ្លើយបញ្ជាក់តាម Telegram · We confirm every booking on Telegram.</p>
+   </form>
+   <aside class="sum" aria-live="polite">
+    <h3>សេចក្តីសង្ខេប · Summary</h3>
+    <ul id="cart"></ul>
+    <div class="tot"><span>សរុប</span><span id="total">$0</span></div>
+    <p class="small" id="dur"></p>
+    <label for="msg" class="small" style="display:block;margin-top:12px">សារដែលនឹងផ្ញើ</label>
+    <textarea id="msg" readonly></textarea>
+    <div class="acts"><a class="btn fill" id="tg" href="#book">ផ្ញើតាម Telegram</a><button class="btn" type="button" id="cp" style="color:var(--plum)">ចម្លងសារ</button></div>
+    <p class="small" id="tgNote" style="margin-top:10px"></p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 5. Reviews ===== -->
+<style>
+.rev .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.rev figure{margin:0;background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.rev blockquote{margin:0;font-size:18px;line-height:1.7}
+.rev figcaption{margin-top:16px;font-size:14px;color:var(--soft)}
+.rev .stars{color:var(--rose);font-family:Outfit,sans-serif;letter-spacing:.2em;font-size:14px}
+@media(max-width:860px){.rev .list{grid-template-columns:1fr}}
+</style>
+<section class="band rev" id="reviews">
+ <div class="wrap">
+  <h2 class="t rv">មតិភ្ញៀវ<span class="en">What clients say</span></h2>
+  <div class="list" id="reviewsList"></div>
+  <p class="small" style="margin-top:18px">មតិភ្ញៀវជាអត្ថបទគំរូ។ ដាក់មតិពិតពីភ្ញៀវរបស់អ្នក · Sample reviews.</p>
+ </div>
+</section>
+
+<!-- ===== 6. Visit + footer ===== -->
+<style>
+.visit .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,50px);margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:28px}
+.visit .in span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.visit .in b{font-weight:400;font-size:clamp(20px,2.2vw,26px)}
+footer{background:var(--plum);color:var(--bg);padding:clamp(48px,6vw,80px) max(5vw,18px) 24px;overflow:hidden}
+footer .word{font-family:Outfit,sans-serif;font-weight:300;font-size:clamp(64px,16vw,240px);line-height:.9;letter-spacing:-.03em;margin:0;white-space:nowrap;color:#f7efe9}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:26px;font-size:14px;color:#e9cfc6}
+@media(max-width:720px){.visit .in{grid-template-columns:1fr}}
+</style>
+<section class="band visit" id="visit">
+ <div class="wrap">
+  <h2 class="t rv">មកលេងហាងយើង<span class="en">Visit us</span></h2>
+  <div class="in">
+   <div><span>ម៉ោងបើក · Hours</span><b id="hours">9:00 – 19:00 រាល់ថ្ងៃ</b></div>
+   <div><span>ទីតាំង · Address</span><b id="addr"></b></div>
+   <div><span>ទូរស័ព្ទ · Phone</span><b id="phone"></b></div>
+  </div>
+  <p class="small" style="margin-top:18px">អាសយដ្ឋាន និងលេខទូរស័ព្ទជាព័ត៌មានគំរូ · Sample address and phone.</p>
+ </div>
+</section>
+<footer>
+ <p class="word" id="word">Bopha Salon</p>
+ <div class="bot"><span id="copy">© 2026 Bopha Salon</span><span>Template by coHub · cohubkh.com</span></div>
+</footer>
+
+<script>
+{
+/* ===== សិស្សកែតែផ្នែកនេះ · Edit this part only ===== */
+const CONFIG = {
+  shopName: "Bopha Salon",
+  telegram: "",            // Telegram username ដោយគ្មាន @ · e.g. "bophasalon"
+  phone: "012 555 777",
+  address: "ផ្លូវ 271, ភ្នំពេញ",
+  open: 9, close: 19,      // ម៉ោងបើក និងបិទ (24h)
+  slotMinutes: 30,
+  usdToKhr: 4000,
+  stylists: ["ណាក៏បាន", "បុប្ផា", "ស្រីពៅ", "ដារ៉ា"]
+};
+const SERVICES = [
+  {cat:"សក់",   km:"កាត់សក់ស្ត្រី",       en:"Women's haircut",      usd:6,  min:45},
+  {cat:"សក់",   km:"កាត់សក់បុរស",        en:"Men's haircut",        usd:3,  min:30},
+  {cat:"សក់",   km:"លាបពណ៌សក់",         en:"Hair colour",          usd:25, min:120},
+  {cat:"សក់",   km:"អ៊ុតសក់ឱ្យត្រង់",     en:"Keratin straightening", usd:35, min:150},
+  {cat:"ក្រចក", km:"ធ្វើក្រចកដៃ",        en:"Manicure",             usd:5,  min:40},
+  {cat:"ក្រចក", km:"ធ្វើក្រចកជើង",       en:"Pedicure",             usd:6,  min:45},
+  {cat:"ក្រចក", km:"ក្រចកជែល",          en:"Gel nails",            usd:12, min:60},
+  {cat:"មុខ",   km:"សម្អាតមុខ",          en:"Facial",               usd:15, min:60},
+  {cat:"មុខ",   km:"តុបតែងមុខកម្មវិធី",   en:"Event make-up",        usd:30, min:90}
+];
+const REVIEWS = [
+  {t:"កាត់សក់ស្អាត ហើយជាងសួរមុនកាត់ថាចង់បានបែបណា។ កក់តាម Telegram ងាយណាស់។", who:"ស្រីលក្ខណ៍ · កាត់សក់ស្ត្រី"},
+  {t:"ក្រចកជែលនៅស្អាតបានជិតបីសប្តាហ៍។ ហាងស្អាត និងស្ងប់។", who:"ម៉ានិត · ក្រចកជែល"},
+  {t:"មកដល់តាមម៉ោងកក់ ហើយមិនបាច់រង់ចាំ។ នឹងមកម្តងទៀត។", who:"សុភ័ក្ត្រ · សម្អាតមុខ"}
+];
+/* ================================================ */
+const $ = id => document.getElementById(id);
+const picked = new Set();
+let cat = "ទាំងអស់", slot = "";
+const money = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+const khr = n => (Math.round(n * CONFIG.usdToKhr / 100) * 100).toLocaleString() + "៛";
+const hm = m => Math.floor(m/60) + ":" + String(m%60).padStart(2,"0");
+const durTxt = m => (m >= 60 ? Math.floor(m/60) + " ម៉ោង " : "") + (m % 60 ? (m % 60) + " នាទី" : "");
+
+["logo","word"].forEach(id => $(id).textContent = CONFIG.shopName);
+$("copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.shopName;
+$("phone").textContent = CONFIG.phone;
+$("addr").textContent = CONFIG.address;
+$("hours").textContent = CONFIG.open + ":00 – " + CONFIG.close + ":00 រាល់ថ្ងៃ";
+$("mHours").textContent = CONFIG.open + "–" + (CONFIG.close > 12 ? CONFIG.close - 12 : CONFIG.close);
+$("mServices").textContent = SERVICES.length;
+$("st").innerHTML = CONFIG.stylists.map(s => `<option>${s}</option>`).join("");
+$("reviewsList").innerHTML = REVIEWS.map(r => `<figure class="rv"><div class="stars">*****</div><blockquote>${r.t}</blockquote><figcaption>${r.who}</figcaption></figure>`).join("");
+
+/* ថ្ងៃ៖ ចាប់ពីថ្ងៃនេះ */
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+$("dt").min = today.toISOString().slice(0,10);
+$("dt").value = $("dt").min;
+
+function renderTabs(){
+  const cats = ["ទាំងអស់", ...new Set(SERVICES.map(s => s.cat))];
+  $("tabs").innerHTML = cats.map(c => `<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("grid").innerHTML = SERVICES.map((s,i) => (cat==="ទាំងអស់" || s.cat===cat) ? `
+   <div class="card">
+    <span class="cat">${s.cat} · ${durTxt(s.min)}</span>
+    <h3>${s.km}<span class="en">${s.en}</span></h3>
+    <div class="row"><div class="price">${money(s.usd)}<small>${khr(s.usd)}</small></div>
+    <button class="pick" type="button" data-i="${i}" aria-pressed="${picked.has(i)}">${picked.has(i) ? "បានជ្រើស" : "ជ្រើស"}</button></div>
+   </div>` : "").join("");
+}
+function renderSlots(){
+  const out = [];
+  const now = new Date(), isToday = $("dt").value === $("dt").min;
+  for (let m = CONFIG.open*60; m < CONFIG.close*60; m += CONFIG.slotMinutes) {
+    if (isToday && m <= now.getHours()*60 + now.getMinutes() + 30) continue;
+    out.push(`<button type="button" data-s="${hm(m)}" aria-pressed="${slot===hm(m)}">${hm(m)}</button>`);
+  }
+  $("slots").innerHTML = out.join("") || `<span class="small" style="color:#e9cfc6">ថ្ងៃនេះពេញម៉ោងហើយ សូមជ្រើសថ្ងៃផ្សេង · No times left today.</span>`;
+}
+function renderSummary(){
+  const list = [...picked].map(i => SERVICES[i]);
+  const sum = list.reduce((a,s) => a + s.usd, 0), min = list.reduce((a,s) => a + s.min, 0);
+  $("chips").innerHTML = list.length ? list.map(s => `<span>${s.km}</span>`).join("") : `<span>មិនទាន់ជ្រើស · ចុច «ជ្រើស» ខាងលើ</span>`;
+  $("cart").innerHTML = list.length ? list.map(s => `<li><span>${s.km}</span><span>${money(s.usd)}</span></li>`).join("") : `<li class="small">មិនទាន់មានសេវា · Pick a service above</li>`;
+  $("total").textContent = money(sum);
+  $("dur").textContent = min ? "រយៈពេលប្រហែល " + durTxt(min) + " · ≈ " + khr(sum) : "";
+  const text = [
+    "សួស្តី " + CONFIG.shopName + "! ខ្ញុំចង់កក់ម៉ោង៖",
+    ...list.map(s => "• " + s.km + " (" + money(s.usd) + ")"),
+    "ថ្ងៃ: " + ($("dt").value || "…") + "  ម៉ោង: " + (slot || "…"),
+    "ជាង: " + $("st").value,
+    "ឈ្មោះ: " + ($("nm").value.trim() || "…"),
+    "ទូរស័ព្ទ: " + ($("ph").value.trim() || "…")
+  ].join("\n");
+  $("msg").value = text;
+  if (CONFIG.telegram) { $("tg").href = "https://t.me/" + CONFIG.telegram + "?text=" + encodeURIComponent(text); $("tgNote").textContent = ""; }
+  else { $("tg").href = "#book"; $("tgNote").textContent = "ម្ចាស់ហាង៖ ដាក់ឈ្មោះ Telegram ក្នុង CONFIG ដើម្បីឱ្យប៊ូតុងនេះដំណើរការ · Add your Telegram username in CONFIG."; }
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-c],[data-i],[data-s]"); if (!t) return;
+  if (t.dataset.c) { cat = t.dataset.c; renderTabs(); renderGrid(); return; }
+  if (t.dataset.s) { slot = t.dataset.s; renderSlots(); renderSummary(); return; }
+  const i = +t.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i);
+  renderGrid(); renderSummary();
+});
+$("f").addEventListener("input", e => { if (e.target.id === "dt") { slot = ""; renderSlots(); } renderSummary(); });
+$("cp").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("msg").value); $("cp").textContent = "បានចម្លង"; } catch { $("msg").select(); }
+  setTimeout(() => $("cp").textContent = "ចម្លងសារ", 1800);
+});
+/* nav + reveal */
+const nav = $("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), {threshold:.12});
+const watch = () => document.querySelectorAll(".rv:not(.on)").forEach(el => io.observe(el));
+renderTabs(); renderGrid(); renderSlots(); renderSummary(); watch();
+}
+</script>
+</body>
+</html>

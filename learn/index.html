@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>coHub Learn</title>
-<meta name="claude:search" content="coHub Learn, a Khmer learning library for making websites, posters, slides and videos with AI. Visitors follow short practical lessons, copy ready-made prompts, browse 112 slide templates and poster samples, look up keywords, and open a members-only knowledge library. Clean paper-white layout with teal and ginger accents, like a design inspiration site.">
+<meta name="claude:search" content="coHub Learn, a Khmer learning library for making websites, posters and videos with AI. Visitors follow short practical lessons, copy ready-made prompts, browse poster samples and website templates, look up keywords, and open a members-only knowledge library. Clean paper-white layout with teal and ginger accents, like a design inspiration site.">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +168,22 @@ main{min-height:70vh;padding-bottom:80px}
 .deck .sl.cover h3{font-size:clamp(34px,6vw,64px)}
 .deck .sl.cover .k{font:600 13px "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F0B670}
 .deck .sl .big{font-size:clamp(24px,3.6vw,40px);line-height:1.5;font-weight:700;color:#F0B670}
+/* 课内幻灯片配图 */
+.deck .sl .tx{display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.deck .sl.hasimg::after{z-index:3}
+.deck .sl.cover.hasimg .si{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
+.deck .sl.cover.hasimg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#11514DF5 0%,#11514DD9 42%,#11514D00 72%)}
+.deck .sl.cover.hasimg .tx{max-width:58%}
+.deck .sl.hasimg.on:not(.cover){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,40px)}
+.deck .sl.hasimg:not(.cover) .si{order:2;width:100%;max-width:360px;aspect-ratio:1;object-fit:cover;border-radius:16px;justify-self:end}
+@media(max-width:600px){
+ .deck .sl.cover.hasimg{justify-content:flex-end;min-height:360px}
+ .deck .sl.cover.hasimg .si{object-position:72% center}
+ .deck .sl.cover.hasimg::before{background:linear-gradient(180deg,#11514D40 0%,#11514DE6 55%,#11514DF5 100%)}
+ .deck .sl.cover.hasimg .tx{max-width:100%}
+ .deck .sl.hasimg.on:not(.cover){grid-template-columns:1fr;align-content:start}
+ .deck .sl.hasimg:not(.cover) .si{order:-1;max-width:none;aspect-ratio:16/9;max-height:190px;justify-self:stretch}
+}
 .dkbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#2F241E;color:#E8DCCF;font-size:14px}
 .dkbar button{min-width:44px;min-height:40px;border-radius:999px;border:1px solid #FBFAF733;background:transparent;color:#FBFAF7;font-size:18px}
 .dkbar button:disabled{opacity:.3}
@@ -242,6 +258,7 @@ footer a{color:var(--hub);text-decoration:none}
 
 <script src="content.js"></script>
 <script src="catalog.js"></script>
+<script src="sites.js"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -254,6 +271,7 @@ const REMOTE = "https://chenglyqin-stack.github.io/coHub/";
 document.addEventListener("error", e => {
   const im = e.target;
   if (im.tagName !== "IMG" || im.dataset.remote) return;
+  if (im.classList.contains("si")) { im.closest(".sl")?.classList.remove("hasimg"); im.remove(); return; }  /* 课内幻灯片配图缺失：隐藏 */
   const src = im.getAttribute("src") || "";
   if (!src.startsWith("../")) return;
   im.dataset.remote = "1"; im.src = REMOTE + src.slice(3);
@@ -271,6 +289,12 @@ function paintMem(){ $("#mem").textContent = member ? "សមាជិក ✓" :
 $("#mem").addEventListener("click", () => setMember(!member));
 if (OPEN_ALL) $("#mem").style.display = "none";
 
+/* ===== 隐藏还没做好的部分（设置在 content.js 的 hidden）===== */
+const HID = Object.assign({pages:[], pcats:[], prompts:[], keywords:[]}, L.hidden || {});
+L.tracks.forEach(t => { t.pages = t.pages.filter(p => !HID.pages.includes(p)); t.pcats = t.pcats.filter(c => !HID.pcats.includes(c)); });
+const shownPrompt = p => !HID.pcats.includes(p.cat) && !HID.prompts.includes(p.id);
+const shownKw = k => !HID.keywords.includes(k.k);
+
 /* ===== 两条学习路线（tracks，定义在 content.js）：选一条后，只显示这条路线的内容 ===== */
 let track = null;
 try { track = localStorage.getItem("cohub-track"); } catch {}
@@ -279,8 +303,8 @@ const T = () => L.tracks.find(t => t.id === track);
 const trackOfCourse = cid => L.tracks.find(t => t.courses.includes(cid));
 const tCourses = (t = T()) => L.courses.filter(c => t.courses.includes(c.id));
 const tLessons = (t = T()) => tCourses(t).flatMap(c => c.lessons);
-const tPrompts = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.prompts)); return L.prompts.filter(p => t.pcats.includes(p.cat) || used.has(p.id)); };
-const tKeywords = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.kw)); return L.keywords.filter(k => t.kcats.includes(k.c) || t.kextra.includes(k.k) || used.has(k.k)); };
+const tPrompts = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.prompts)); return L.prompts.filter(p => shownPrompt(p) && (t.pcats.includes(p.cat) || used.has(p.id))); };
+const tKeywords = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.kw)); return L.keywords.filter(k => shownKw(k) && (t.kcats.includes(k.c) || t.kextra.includes(k.k) || used.has(k.k))); };
 const tKnowledge = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.kb || [])); return L.knowledge.filter(k => t.kbtags.includes(k.tag) || t.kbextra.includes(k.id) || used.has(k.id)); };
 const has = pg => !!T() && T().pages.includes(pg);
 function setTrack(id){
@@ -358,7 +382,7 @@ function home(){
    <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
    ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${C.posters.slice(0,4).map(posterTile).join("")}</div></section>` : ""}
    ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
-   ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide"><a class="c" href="#sites"><div class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></div><div class="bd"><h3>Kafe Mlob · ហាងកាហ្វេប្រណីត</h3><div class="mt">${tag("ចលនារំកិល")}${tag("Telegram")}${tag("KHQR",1)}</div></div></a></div></section>` : ""}
+   ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide">${(window.SITES||[]).slice(0,3).map(s => `<a class="c" href="#sites"><div class="im"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"></div><div class="bd"><h3>${esc(s.name)}</h3><div class="mt">${s.tags.map((t,i) => tag(t, i===s.tags.length-1)).join("")}</div></div></a>`).join("")}</div></section>` : ""}
    </div>`;
 }
 
@@ -394,7 +418,7 @@ function lessons(cid){
 function lesson(cid, n){
   const c = L.courses.find(x => x.id === cid) || L.courses[0];
   const i = Math.min(c.lessons.length, Math.max(1, n)) - 1, l = c.lessons[i];
-  const ps = l.prompts.map(promptById).filter(Boolean);
+  const ps = l.prompts.map(promptById).filter(p => p && shownPrompt(p));
   return `<div class="wrap"><div class="crumb"><a href="#lessons/${c.id}">${esc(c.name)}</a> · មេរៀនទី ${i+1}</div>
    <div class="lesson"><article>
     <h1>${esc(l.t)}</h1><p class="goal">${esc(l.goal)}</p>
@@ -407,7 +431,7 @@ function lesson(cid, n){
     <div class="pn">${i>0?`<a class="btn line" href="#lesson/${c.id}/${i}">← មេរៀនមុន</a>`:"<span></span>"}${i<c.lessons.length-1?`<a class="btn hub" href="#lesson/${c.id}/${i+2}">មេរៀនបន្ទាប់ →</a>`:""}</div>
    </article>
    <aside class="side">
-    ${l.kw.length ? `<div class="box"><h4>ពាក្យគន្លឹះ</h4><div class="chips">${l.kw.map(k => `<a href="#keywords/${encodeURIComponent(k)}" class="pill">${esc(k)}</a>`).join("")}</div></div>` : ""}
+    ${l.kw.filter(k => !HID.keywords.includes(k)).length ? `<div class="box"><h4>ពាក្យគន្លឹះ</h4><div class="chips">${l.kw.filter(k => !HID.keywords.includes(k)).map(k => `<a href="#keywords/${encodeURIComponent(k)}" class="pill">${esc(k)}</a>`).join("")}</div></div>` : ""}
     <div class="box"><h4>ចង់ដឹងស៊ីជម្រៅ?</h4>${(l.kb||[]).map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).length ? `<div class="kbl" style="margin-bottom:10px">${l.kb.map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).map(k => `<a href="#kb/${k.id}">${member?"":LOCK+" "}${esc(k.t)}</a>`).join("")}</div>` : `<p class="small" style="margin:0 0 10px">ទ្រឹស្តីខ្លីៗ${OPEN_ALL?"":" សម្រាប់សមាជិក"}។</p>`}<a class="btn line" href="#kb">បណ្ណាល័យចំណេះដឹង</a></div>
     ${c.id==="web" ? `<div class="box"><h4>គំរូពិត</h4><a href="#sites" class="c" style="border:0"><div class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></div></a></div>` : ""}
    </aside></div></div>`;
@@ -415,10 +439,14 @@ function lesson(cid, n){
 
 /* ===== 课内幻灯片 ===== */
 function deck(sl, label, course){
-  const one = (s, j) => `<div class="sl${s.cover?" cover":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">
-    ${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}<h3>${esc(s.h)}</h3>
+  const one = (s, j) => {
+    const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}<h3>${esc(s.h)}</h3>
     ${s.p?`<p>${esc(s.p)}</p>`:""}${s.b?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-    ${s.code?`<pre>${esc(s.code)}</pre>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}</div>`;
+    ${s.code?`<pre>${esc(s.code)}</pre>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}`;
+    /* 幻灯片配图：content.js 里给幻灯片加 img（和 alt）。封面图只装饰，alt 留空。图片找不到时自动隐藏，不会出现破图。 */
+    const im = s.img ? `<img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async">` : "";
+    return `<div class="sl${s.cover?" cover":""}${s.img?" hasimg":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${s.img?`${im}<div class="tx">${tx}</div>`:tx}</div>`;
+  };
   return `<div class="deck" tabindex="0" aria-label="ស្លាយមេរៀន">${sl.map(one).join("")}
    <div class="dkbar"><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button>
     <div class="dots">${sl.map((_,j)=>`<button type="button" data-dk="=${j}" aria-label="Slide ${j+1}" aria-current="${j===0}"></button>`).join("")}</div>
@@ -428,6 +456,7 @@ function deckGo(d, how){
   const s = [...d.querySelectorAll(".sl")], cur = s.findIndex(x => x.classList.contains("on"));
   const k = how[0]==="=" ? +how.slice(1) : Math.min(s.length-1, Math.max(0, cur + (+how)));
   s.forEach((x,j) => x.classList.toggle("on", j===k));
+  s[k+1]?.querySelector("img.si")?.setAttribute("loading","eager");
   d.querySelectorAll(".dots button").forEach((b,j) => b.setAttribute("aria-current", j===k));
   d.querySelector(".n").textContent = `${k+1} / ${s.length}`;
   d.querySelector('[data-dk="-1"]').disabled = k===0; d.querySelector('[data-dk="1"]').disabled = k===s.length-1;
@@ -447,7 +476,7 @@ function prompts(){
    <div class="masonry">${list.map(promptTile).join("")}</div></div>`;
 }
 function openPrompt(id){
-  const p = promptById(id); if (!p) return;
+  const p = promptById(id); if (!p || !shownPrompt(p)) return;
   const im = p.img ? `<img src="${p.img}" alt="">` : `<div class="art ${p.art||"a1"}" style="width:100%;height:100%;min-height:340px;font-size:90px">${ICON[p.cat]||"AI"}</div>`;
   const locked = !p.free && !member;
   modal(`<div class="vw">${im}</div><div class="info"><div class="mt" style="display:flex;gap:6px">${tag(p.cat)}${tag(p.tool,1)}</div><h2>${esc(p.t)}</h2>
@@ -497,14 +526,13 @@ function openPoster(i, k = 0){
 
 /* ===== 网站模板 ===== */
 function sites(){
+  const S = window.SITES || [];
+  const card = s => `<div class="c"><a href="../templates/${esc(s.id)}/" target="_blank" rel="noopener" class="im"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"></a>
+     <div class="bd"><h3>${esc(s.name)}</h3><div class="mt">${s.tags.map((t,i) => tag(t, i===s.tags.length-1)).join("")}</div>
+     <p class="small">${esc(s.d)}</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn hub" href="../templates/${esc(s.id)}/" target="_blank" rel="noopener">បើកមើល</a>${s.prompts.map(([id,l]) => `<button class="btn line" type="button" data-prompt="${esc(id)}">${esc(l)}</button>`).join("")}</div></div></div>`;
   return `<div class="wrap"><div class="ptitle"><h1>គេហទំព័រគំរូ</h1><p>គេហទំព័រពិតដែលយើងធ្វើជាមួយ AI។ បើកមើល ហើយយក Prompt ទៅធ្វើរបស់អ្នក។</p></div>
-   <div class="grid wide" style="margin-top:28px">
-    <div class="c"><a href="../templates/kafe-mlob/" target="_blank" rel="noopener" class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></a>
-     <div class="bd"><h3>Kafe Mlob · ហាងកាហ្វេប្រណីត</h3><div class="mt">${tag("ចលនារំកិល")}${tag("Telegram")}${tag("KHQR",1)}</div>
-     <p class="small">វីដេអូ Google Flow ក្លាយជាចលនាពេលរំកិល។ ម៉ឺនុយ កុម្ម៉ង់តាម Telegram និង ABA KHQR។</p>
-     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn hub" href="../templates/kafe-mlob/" target="_blank" rel="noopener">បើកមើល</a><button class="btn line" type="button" data-prompt="web-shop">Prompt</button><button class="btn line" type="button" data-prompt="web-scroll">Prompt ចលនា</button></div></div></div>
-    <div class="c" style="justify-content:center;align-items:center;min-height:260px;border-style:dashed"><div class="bd" style="text-align:center"><h3>គំរូបន្ទាប់កំពុងរៀបចំ</h3><p class="small">ប្រវត្តិរូប · វគ្គសិក្សា · ហាងអនឡាញ</p></div></div>
-   </div></div>`;
+   <div class="grid wide" style="margin-top:28px">${S.map(card).join("")}</div></div>`;
 }
 
 /* ===== 关键词 ===== */
