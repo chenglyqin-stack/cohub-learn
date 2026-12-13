@@ -1,20 +1,36 @@
 /* coHub Learn · 网站模板列表。以后加新模板，只在这里加一项。
-   img 先用 .svg 封面；截好图后把 .svg 改成 .jpg。高棉文需要母语者检查。 */
+   img 是模板首屏截图（1200×630）。高棉文需要母语者检查。 */
 window.SITES = [
  {id:"kafe-mlob", name:"Kafe Mlob · ហាងកាហ្វេប្រណីត", img:"../img/kafe_mlob.jpg",
   tags:["ចលនារំកិល","Telegram","KHQR"],
   d:"វីដេអូ Google Flow ក្លាយជាចលនាពេលរំកិល។ ម៉ឺនុយ កុម្ម៉ង់តាម Telegram និង ABA KHQR។",
   prompts:[["web-shop","Prompt"],["web-scroll","Prompt ចលនា"]]},
- {id:"bopha-salon", name:"Bopha Salon · ហាងសម្អាងការ", img:"../img/bopha_salon.svg",
+ {id:"bopha-salon", name:"Bopha Salon · ហាងសម្អាងការ", img:"../img/bopha_salon.jpg",
   tags:["កក់ម៉ោង","Telegram","តម្លៃ ៛"],
   d:"ជ្រើសសេវា ថ្ងៃ ម៉ោង និងជាងសក់ ហើយផ្ញើការកក់ទៅ Telegram ដោយគណនាតម្លៃ និងពេលវេលាសរុប។",
   prompts:[["web-salon","Prompt"]]},
- {id:"kru-dara-class", name:"Kru Dara · ថ្នាក់ភាសាអង់គ្លេស", img:"../img/kru_dara_class.svg",
+ {id:"kru-dara-class", name:"Kru Dara · ថ្នាក់ភាសាអង់គ្លេស", img:"../img/kru_dara_class.jpg",
   tags:["កាលវិភាគ","ចុះឈ្មោះ","FAQ"],
   d:"កាលវិភាគតាមកម្រិត កន្លែងនៅសល់ សំណួរញឹកញាប់ និងទម្រង់ចុះឈ្មោះ ផ្ញើតាម Telegram។",
   prompts:[["web-tutor","Prompt"]]},
- {id:"krama-studio", name:"Krama Studio · ហាងលក់អនឡាញ", img:"../img/krama_studio.svg",
+ {id:"krama-studio", name:"Krama Studio · ហាងលក់អនឡាញ", img:"../img/krama_studio.jpg",
   tags:["កន្ត្រក","ដឹកជញ្ជូន","KHQR"],
   d:"ជ្រើសទំនិញ ចំនួន និងការដឹកជញ្ជូន ឃើញតម្លៃសរុបជាដុល្លារ និងរៀល រួចកុម្ម៉ង់តាម Telegram។",
-  prompts:[["web-krama","Prompt"]]}
+  prompts:[["web-krama","Prompt"]]},
+ {id:"sokha-card", name:"Sokha · ទំព័រណែនាំខ្លួន", img:"../img/sokha_card.jpg",
+  tags:["ស្ទីល ៣","ខ្មែរ / EN","Gallery"],
+  d:"ទំព័រណែនាំខ្លួនមួយទំព័រ ប្តូរស្ទីលបាន ៣ បែប ប្តូរភាសាខ្មែរ / English និងរូបចុចមើលធំ។",
+  prompts:[["web-card","Prompt"],["web-3styles","ស្ទីល ៣"],["web-lang","ភាសា"],["web-gallery","Gallery"]]},
+ {id:"cafe-pos", name:"Kafe Mlob POS · ម៉ាស៊ីនគិតលុយ", img:"../img/cafe_pos.jpg",
+  tags:["គិតលុយ","ដុល្លារ / រៀល","localStorage"],
+  d:"ចុចភេសជ្ជៈ បូកវិក្កយបត្រ គិតជាដុល្លារ និងរៀល គណនាប្រាក់អាប់ ហើយកត់លក់ប្រចាំថ្ងៃ។",
+  prompts:[["vibe-first","Prompt"]]},
+ {id:"nom-orders", name:"Nom Sovann · តាមដានកុម្ម៉ង់នំ", img:"../img/nom_orders.jpg",
+  tags:["កុម្ម៉ង់","ស្ថានភាព","CSV"],
+  d:"បន្ថែមកុម្ម៉ង់ ប្តូរស្ថានភាព តម្រងតាមថ្ងៃ ស្វែងរក និងនាំចេញ CSV។ ទិន្នន័យនៅដដែល ពេលបើកវិញ។",
+  prompts:[["vibe-tracker","Prompt"],["vibe-spec","Spec"],["vibe-test","Test"]]},
+ {id:"quiz", name:"coHub Quiz · តេស្តសម្រាប់សិស្ស", img:"../img/quiz.jpg",
+  tags:["សំណួរ ១០","ពិន្ទុ","ពន្យល់"],
+  d:"សំណួរម្តងមួយ មានរបារវឌ្ឍនភាព ពន្យល់ចម្លើយ ពិន្ទុចុងក្រោយ និងប៊ូតុងសាកម្តងទៀត។",
+  prompts:[["vibe-quiz","Prompt"]]}
 ];

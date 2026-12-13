@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- Khmer text written by AI: needs native-speaker review -->
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ថ្នាក់ដំបូង · គំរូកម្មវិធីសំណួរ | coHub</title>
+<meta name="description" content="គំរូកម្មវិធីសំណួរ ១០ សំណួរ អំពីពាក្យមូលដ្ឋាន ក្នុងវគ្គធ្វើគេហទំព័រជាមួយ AI។ ធ្វើដោយ coHub ជាមួយ AI។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website"><meta property="og:site_name" content="coHub">
+<meta property="og:title" content="AI ថ្នាក់ដំបូង · គំរូកម្មវិធីសំណួរ | coHub">
+<meta property="og:description" content="១០ សំណួរ អំពី prompt, HTML, CSS, JavaScript និងច្រើនទៀត។ គំរូពី coHub Learn។">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== ពណ៌ម៉ាក · Brand colours (60-30-10) ===== */
+:root{
+ --bg:#f6f4ff;     /* 60% ផ្ទៃ · lilac white */
+ --main:#3a2d8c;   /* 30% ចម្បង · violet */
+ --accent:#ff8fab; /* 10% សង្កត់ · pink */
+ --ink:#1f1847;
+ --soft:#625b86;
+ --line:#3a2d8c24;
+ --card:#ffffff;
+ --ok:#1f8a5b; --ok-bg:#e6f6ee;
+ --bad:#c23b3b; --bad-bg:#fdeceb;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.4;font-weight:600}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.lat{font-family:Outfit,system-ui,sans-serif}
+.small{font-size:14px;color:var(--soft)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;border:0;background:var(--main);color:#fff;font-weight:600;font-size:17px;text-decoration:none;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.top{padding:14px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top .brand{font-family:Outfit,"Kantumruy Pro",sans-serif;font-weight:700;font-size:18px;color:var(--main);display:flex;align-items:center;gap:10px}
+.top .brand i{width:28px;height:28px;border-radius:8px;background:var(--main);display:block;position:relative}
+.top .brand i::after{content:"";position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tag{font-size:13px;padding:2px 12px;border-radius:999px;background:#3a2d8c14;color:var(--main)}
+
+main{flex:1;display:grid;place-items:start center;padding:8px max(5vw,16px) 40px}
+.card{width:min(100%,720px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px);box-shadow:0 30px 60px -40px #3a2d8c55}
+.screen[hidden]{display:none}
+
+/* start */
+.start h1{font-size:clamp(32px,6vw,52px);color:var(--main)}
+.start .lead{margin-top:10px;color:var(--soft);font-size:18px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.topics li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;background:var(--bg)}
+
+/* question */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--soft)}
+.meta b{font-family:Outfit,sans-serif;color:var(--ink)}
+.bar{height:10px;border-radius:999px;background:#3a2d8c14;overflow:hidden;margin:10px 0 24px}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),var(--accent));border-radius:inherit;transition:width .4s}
+.q{font-size:clamp(21px,3.2vw,27px);color:var(--ink)}
+.choices{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.choice{width:100%;min-height:58px;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:start;font-size:17px;line-height:1.5;transition:border-color .2s,background .2s}
+.choice:hover:not(:disabled){border-color:var(--main);background:#3a2d8c08}
+.choice .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-family:Outfit,sans-serif;font-weight:700;color:var(--main)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--ok);background:var(--ok-bg)}
+.choice.right .k{background:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.choice.wrong .k{background:var(--bad);color:#fff}
+.choice.dim{opacity:.55}
+.explain{margin-top:18px;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.7}
+.explain[hidden]{display:none}
+.explain b{display:block;font-size:17px}
+.explain.ok{background:var(--ok-bg);color:#145c3d}
+.explain.bad{background:var(--bad-bg);color:#8a2525}
+.next{display:flex;justify-content:flex-end;margin-top:20px}
+
+/* result */
+.result{text-align:center}
+.ring{--p:0;width:min(200px,56vw);aspect-ratio:1;margin:6px auto 18px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--main) calc(var(--p)*1%),#3a2d8c14 0)}
+.ring div{width:78%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center}
+.ring b{font-family:Outfit,sans-serif;font-size:clamp(40px,10vw,56px);line-height:1;color:var(--main)}
+.ring span{font-size:14px;color:var(--soft)}
+.result h2{font-size:clamp(22px,3.4vw,28px)}
+.result .msg{margin-top:8px;color:var(--soft)}
+.result .best{margin-top:6px}
+.review{text-align:start;margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.review li{border-inline-start:3px solid var(--bad);background:var(--bg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.review li b{display:block;font-weight:600}
+.review li span{color:var(--ok)}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+footer{padding:18px max(5vw,18px) 28px;text-align:center;font-size:14px;color:var(--soft)}
+footer a{color:var(--main)}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <span class="brand"><i aria-hidden="true"></i>coHub Quiz</span>
+ <span class="tag">សំណួរគំរូ</span>
+</header>
+
+<main>
+ <div class="card">
+  <!-- Start -->
+  <section class="screen start" id="startScreen">
+   <h1 id="title">AI ថ្នាក់ដំបូង</h1>
+   <p class="lead" id="intro"></p>
+   <ul class="topics" id="topics"></ul>
+   <button class="btn" type="button" id="startBtn">ចាប់ផ្តើម</button>
+  </section>
+
+  <!-- Question -->
+  <section class="screen" id="quizScreen" hidden>
+   <div class="meta"><span>សំណួរ <b id="qNum">1</b> / <b id="qTotal">10</b></span><span>ពិន្ទុ <b id="score">0</b></span></div>
+   <div class="bar" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="វឌ្ឍនភាព"><span id="barFill"></span></div>
+   <h2 class="q" id="question" tabindex="-1"></h2>
+   <ul class="choices" id="choices"></ul>
+   <div class="explain" id="explain" hidden aria-live="polite"></div>
+   <div class="next"><button class="btn" type="button" id="nextBtn" disabled>បន្ទាប់</button></div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen result" id="resultScreen" hidden>
+   <div class="ring" id="ring"><div><b id="final">0/10</b><span>ត្រូវ</span></div></div>
+   <h2 id="band" tabindex="-1"></h2>
+   <p class="msg" id="bandMsg"></p>
+   <p class="small best" id="best"></p>
+   <ul class="review" id="review"></ul>
+   <div class="acts"><button class="btn" type="button" id="againBtn">សាកម្តងទៀត</button></div>
+  </section>
+ </div>
+</main>
+
+<footer>ទំព័រគំរូ ដែលធ្វើដោយ coHub · <a href="../../learn/#sites">មើលគំរូផ្សេងទៀត</a></footer>
+
+<script>
+{
+/* ===== សិស្សកែតែផ្នែកនេះ · Edit this part only =====
+   c = ចម្លើយទាំង ៤ · a = លេខរៀងចម្លើយត្រូវ (ចាប់ពី 0) · e = ការពន្យល់មួយឃ្លា */
+const QUESTIONS = [
+  {q:"Prompt គឺជាអ្វី?",
+   c:["កម្មវិធីសម្រាប់គូររូប", "សារ ឬការណែនាំ ដែលយើងសរសេរប្រាប់ AI", "ឈ្មោះរបស់គេហទំព័រ", "ប្រភេទឯកសាររូបភាព"], a:1,
+   e:"Prompt គឺជាពាក្យ ឬការណែនាំ ដែលយើងផ្ញើទៅ AI ដើម្បីប្រាប់វាថាត្រូវធ្វើអ្វី។"},
+  {q:"HTML ប្រើសម្រាប់អ្វី?",
+   c:["សរសេររចនាសម្ព័ន្ធ និងខ្លឹមសារនៃទំព័រ", "ដាក់ពណ៌ឱ្យទំព័រ", "ផ្ញើអ៊ីមែល", "រក្សាទុកពាក្យសម្ងាត់"], a:0,
+   e:"HTML ប្រាប់ថាទំព័រមានអ្វីខ្លះ ដូចជាចំណងជើង អត្ថបទ រូប និងប៊ូតុង។"},
+  {q:"CSS ធ្វើអ្វីលើគេហទំព័រ?",
+   c:["សរសេរខ្លឹមសារ", "ទិញឈ្មោះដែន", "កំណត់រូបរាង ដូចជាពណ៌ ពុម្ពអក្សរ និងប្លង់", "រាប់អ្នកចូលមើល"], a:2,
+   e:"CSS កំណត់ថាទំព័រមើលទៅយ៉ាងណា ដូចជាពណ៌ ទំហំអក្សរ និងទីតាំងនៃផ្នែកនីមួយៗ។"},
+  {q:"JavaScript ជួយអ្វីខ្លះ លើគេហទំព័រ?",
+   c:["ប្តូរឈ្មោះដែន", "បង្កើនល្បឿនអ៊ីនធឺណិត", "ថតរូបអេក្រង់", "ធ្វើឱ្យទំព័រឆ្លើយតប ពេលអ្នកប្រើចុច ឬវាយបញ្ចូល"], a:3,
+   e:"JavaScript ធ្វើឱ្យទំព័រមានសកម្មភាព ឧទាហរណ៍ ចុចប៊ូតុង ហើយលេខសរុបប្តូរ។"},
+  {q:"GitHub Pages គឺជាអ្វី?",
+   c:["សេវាដាក់គេហទំព័រ static លើអ៊ីនធឺណិត ដោយឥតគិតថ្លៃ", "កម្មវិធីកែរូប", "ហាងលក់ទូរស័ព្ទ", "កម្មវិធីជជែក"], a:0,
+   e:"GitHub Pages យកឯកសារ HTML ក្នុង GitHub មកបង្ហាញជាគេហទំព័រ ដែលអ្នកណាក៏បើកមើលបាន។"},
+  {q:"ឈ្មោះដែន (domain) គឺជាអ្វី?",
+   c:["ពណ៌ចម្បងរបស់គេហទំព័រ", "អាសយដ្ឋានគេហទំព័រ ដូចជា cohubkh.com", "ឯកសារ CSS", "ពាក្យសម្ងាត់គណនី"], a:1,
+   e:"Domain ជាឈ្មោះដែលមនុស្សវាយ ដើម្បីបើកគេហទំព័ររបស់អ្នក។"},
+  {q:"localStorage រក្សាទុកទិន្នន័យនៅឯណា?",
+   c:["ក្នុងអ៊ីមែលរបស់អ្នក", "ក្នុង GitHub", "ក្នុងកម្មវិធីរុករក (browser) លើឧបករណ៍របស់អ្នកប្រើ", "លើម៉ាស៊ីនមេរបស់ AI"], a:2,
+   e:"localStorage ទុកទិន្នន័យតូចៗក្នុង browser ហើយនៅដដែល ទោះបិទទំព័រ ហើយបើកវិញ។"},
+  {q:"តើគួរធ្វើយ៉ាងណាជាមួយ API key?",
+   c:["ដាក់ក្នុងកូដ HTML ឱ្យងាយស្រួល", "ផ្ញើក្នុងក្រុម Telegram", "ថតរូបដាក់ហ្វេសប៊ុក", "រក្សាទុកជាការសម្ងាត់ កុំដាក់ក្នុងកូដដែលអ្នកដទៃមើលឃើញ"], a:3,
+   e:"អ្នកណាមាន API key អាចប្រើគណនីរបស់អ្នក ហើយអ្នកអាចត្រូវបង់ប្រាក់ជំនួសគេ។"},
+  {q:"«Mobile first» មានន័យថាអ្វី?",
+   c:["រចនាសម្រាប់អេក្រង់ទូរស័ព្ទមុន រួចពង្រីកទៅអេក្រង់ធំ", "ធ្វើតែកម្មវិធីទូរស័ព្ទ", "ទិញទូរស័ព្ទថ្មីជាមុន", "ដាក់លេខទូរស័ព្ទលើគេហទំព័រ"], a:0,
+   e:"អ្នកចូលមើលភាគច្រើនប្រើទូរស័ព្ទ ដូច្នេះយើងរចនាសម្រាប់អេក្រង់តូចជាមុន។"},
+  {q:"Git commit គឺជាអ្វី?",
+   c:["ការលុបគម្រោងទាំងមូល", "ការរក្សាទុកការផ្លាស់ប្តូរ ជាមួយសារខ្លី ដើម្បីត្រឡប់មកវិញបាន", "ការបើកគេហទំព័រក្នុង browser", "ការផ្ញើអ៊ីមែលទៅភ្ញៀវ"], a:1,
+   e:"Commit នីមួយៗ ជាចំណុចរក្សាទុក ដែលយើងអាចមើល ឬត្រឡប់ទៅវិញបាន ពេលក្រោយ។"}
+];
+const QUIZ = {
+  title: "AI ថ្នាក់ដំបូង",
+  intro: "សំណួរ ១០ អំពីពាក្យមូលដ្ឋាន ក្នុងវគ្គធ្វើគេហទំព័រជាមួយ AI។ ជ្រើសចម្លើយមួយ ហើយអានការពន្យល់។",
+  topics: ["Prompt", "HTML", "CSS", "JavaScript", "GitHub Pages", "Domain", "localStorage", "API key", "Mobile first", "Git commit"],
+  bands: [   // min = ពិន្ទុតិចបំផុត (ភាគរយ)
+    {min:90, t:"អ្នកយល់ពាក្យមូលដ្ឋានច្បាស់ហើយ", m:"អ្នកត្រៀមខ្លួនរួច សម្រាប់ធ្វើគេហទំព័រដំបូង។"},
+    {min:60, t:"ល្អ អ្នកយល់ច្រើនហើយ", m:"អានការពន្យល់នៃសំណួរដែលខុស ហើយសាកម្តងទៀត។"},
+    {min:30, t:"ចាប់ផ្តើមបានល្អ", m:"អានមេរៀនម្តងទៀត ហើយសាកល្បងថ្មី។"},
+    {min:0,  t:"មិនអីទេ ពាក្យទាំងនេះនៅថ្មី", m:"រៀនម្តងមួយពាក្យ ហើយសាកម្តងទៀត។ អ្នកនឹងចាំបានឆាប់។"}
+  ]
+};
+/* ================================================ */
+const $ = id => document.getElementById(id);
+const KEYS = ["A", "B", "C", "D"];
+const BEST_KEY = "cohub-quiz-best";
+let order = [], idx = 0, score = 0, answered = false, missed = [];
+let shown = null;    // current question with shuffled choices: {q, c, a, e}
+
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const show = id => ["startScreen", "quizScreen", "resultScreen"].forEach(s => $(s).hidden = s !== id);
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title + " · គំរូកម្មវិធីសំណួរ | coHub";
+$("intro").textContent = QUIZ.intro;
+$("topics").innerHTML = QUIZ.topics.map(t => `<li class="lat">${t}</li>`).join("");
+$("qTotal").textContent = QUESTIONS.length;
+$("progress").setAttribute("aria-valuemax", QUESTIONS.length);
+
+function start(){
+  order = shuffle(QUESTIONS.map((_, i) => i));
+  idx = 0; score = 0; missed = [];
+  show("quizScreen");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const src = QUESTIONS[order[idx]];
+  const mix = shuffle(src.c.map((text, i) => ({text, right: i === src.a})));   // shuffle the 4 answers too
+  shown = {q: src.q, c: mix.map(m => m.text), a: mix.findIndex(m => m.right), e: src.e};
+  answered = false;
+  $("qNum").textContent = idx + 1;
+  $("score").textContent = score;
+  $("barFill").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("progress").setAttribute("aria-valuenow", idx);
+  $("question").textContent = shown.q;
+  $("choices").innerHTML = shown.c.map((t, i) =>
+    `<li><button type="button" class="choice" data-c="${i}"><span class="k">${KEYS[i]}</span><span></span></button></li>`).join("");
+  $("choices").querySelectorAll(".choice span:last-child").forEach((s, i) => s.textContent = shown.c[i]);
+  $("explain").hidden = true;
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "មើលលទ្ធផល" : "បន្ទាប់";
+  $("question").focus({preventScroll: true});
+}
+
+function choose(i){
+  if (answered) return;
+  answered = true;
+  const right = i === shown.a;
+  if (right) score++; else missed.push({q: shown.q, a: shown.c[shown.a]});
+  $("choices").querySelectorAll(".choice").forEach((b, j) => {
+    b.disabled = true;
+    if (j === shown.a) b.classList.add("right");
+    else if (j === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const ex = $("explain");
+  ex.className = "explain " + (right ? "ok" : "bad");
+  ex.innerHTML = `<b>${right ? "ត្រូវហើយ" : "មិនទាន់ត្រូវ"}</b><span></span>`;
+  ex.querySelector("span").textContent = (right ? "" : "ចម្លើយត្រូវ៖ " + shown.c[shown.a] + "។ ") + shown.e;
+  ex.hidden = false;
+  $("score").textContent = score;
+  $("barFill").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+  $("progress").setAttribute("aria-valuenow", idx + 1);
+  $("nextBtn").disabled = false;
+  $("nextBtn").focus({preventScroll: true});
+}
+
+function next(){
+  if (!answered) return;
+  idx++;
+  if (idx < QUESTIONS.length) renderQuestion(); else finish();
+}
+
+function finish(){
+  const total = QUESTIONS.length, pct = Math.round(score / total * 100);
+  const band = QUIZ.bands.find(b => pct >= b.min) || QUIZ.bands[QUIZ.bands.length - 1];
+  let best = 0;
+  try { best = Math.max(+localStorage.getItem(BEST_KEY) || 0, score); localStorage.setItem(BEST_KEY, best); } catch (e) { best = score; }
+  show("resultScreen");
+  $("ring").style.setProperty("--p", pct);
+  $("final").textContent = score + "/" + total;
+  $("band").textContent = band.t;
+  $("bandMsg").textContent = band.m;
+  $("best").textContent = "ពិន្ទុខ្ពស់បំផុតរបស់អ្នក៖ " + best + "/" + total;
+  $("review").innerHTML = missed.map(() => `<li><b></b>ចម្លើយត្រូវ៖ <span></span></li>`).join("");
+  $("review").querySelectorAll("li").forEach((li, i) => {
+    li.querySelector("b").textContent = missed[i].q;
+    li.querySelector("span").textContent = missed[i].a;
+  });
+  $("band").focus({preventScroll: true});
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+$("startBtn").addEventListener("click", start);
+$("againBtn").addEventListener("click", start);   // new random order every time
+$("nextBtn").addEventListener("click", next);
+$("choices").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) choose(+b.dataset.c); });
+/* keyboard: 1–4 or A–D to answer, Enter for next */
+document.addEventListener("keydown", e => {
+  if ($("quizScreen").hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key.toUpperCase();
+  const n = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : KEYS.indexOf(k);
+  if (n >= 0 && n < (shown ? shown.c.length : 0) && !answered) { e.preventDefault(); choose(n); }
+  else if (e.key === "Enter" && answered && document.activeElement !== $("nextBtn")) { e.preventDefault(); next(); }
+});
+}
+</script>
+</body>
+</html>

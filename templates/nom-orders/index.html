@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<!-- Khmer text written by AI: needs native-speaker review -->
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nom Sovann · គំរូតាមដានការកុម្ម៉ង់នំ | coHub</title>
+<meta name="description" content="គំរូកម្មវិធីតាមដានការកុម្ម៉ង់ សម្រាប់ហាងនំខេកតូច។ បន្ថែមការកុម្ម៉ង់ ប្តូរស្ថានភាព ស្វែងរក និងទាញយកជា CSV។ ធ្វើដោយ coHub ជាមួយ AI។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website"><meta property="og:site_name" content="coHub">
+<meta property="og:title" content="Nom Sovann · គំរូតាមដានការកុម្ម៉ង់នំ | coHub">
+<meta property="og:description" content="បន្ថែមការកុម្ម៉ង់ ប្តូរស្ថានភាព ស្វែងរក និងទាញយក CSV។ គំរូពី coHub Learn។">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== ពណ៌ម៉ាក · Brand colours (60-30-10) ===== */
+:root{
+ --bg:#fff7f2;     /* 60% ផ្ទៃ · peach white */
+ --main:#7a2e3a;   /* 30% ចម្បង · wine */
+ --accent:#2bb3a3; /* 10% សង្កត់ · mint */
+ --ink:#3a1a20;
+ --soft:#7d6468;
+ --line:#7a2e3a24;
+ --card:#ffffff;
+ --bad:#b3261e;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.lat{font-family:Outfit,system-ui,sans-serif}
+.small{font-size:14px;color:var(--soft)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--main);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:filter .2s}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main)}
+.btn.ghost:hover{background:#7a2e3a0d;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* ===== Header ===== */
+.top{background:var(--main);color:#fff;padding:18px max(4vw,16px)}
+.top .in{max-width:1240px;margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+.top h1{font-size:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.top h1 b{font-family:Outfit,sans-serif;font-weight:800;font-size:24px}
+.top h1 span{font-weight:400;font-size:15px;opacity:.8}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:#ffffff1a;border-radius:12px;padding:6px 14px;font-size:14px;line-height:1.4}
+.stats b{display:block;font-family:Outfit,sans-serif;font-size:22px}
+
+/* ===== Layout ===== */
+.app{max-width:1240px;margin-inline:auto;padding:20px max(4vw,16px);display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{font-size:19px;margin-bottom:12px}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+
+/* ===== Form ===== */
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input,select{min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.line-total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-radius:12px;background:#2bb3a314}
+.line-total b{font-family:Outfit,sans-serif;font-size:22px;color:var(--main)}
+.err{color:var(--bad);font-size:14px;min-height:1.6em}
+.form-panel{position:sticky;top:16px}
+@media(max-width:900px){.form-panel{position:static}}
+@media(max-width:360px){.two{grid-template-columns:1fr}}
+
+/* ===== Toolbar ===== */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.tabs button span{font-family:Outfit,sans-serif;font-size:13px;opacity:.75}
+.search{flex:1 1 220px;max-width:340px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 4px}
+
+/* ===== Orders ===== */
+.orders{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.9fr) auto auto;gap:6px 16px;align-items:center}
+.order.done{opacity:.62}
+.order .who b{font-size:17px;font-weight:600;display:block;line-height:1.4}
+.order .who a{font-family:Outfit,sans-serif;font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px dotted currentColor}
+.order .what{line-height:1.45}
+.order .what small{display:block;font-family:Outfit,sans-serif;color:var(--soft);font-size:14px}
+.order .when{font-size:15px;line-height:1.45}
+.order .when small{display:block;font-size:13px;color:var(--soft)}
+.order .when small.late{color:var(--bad)}
+.order .when small.soon{color:#147a6e}
+.sample{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:500;padding:0 8px;border-radius:999px;background:#7a2e3a14;color:var(--main);vertical-align:middle}
+.chip{min-height:44px;min-width:112px;padding:0 14px;border-radius:999px;border:1px solid transparent;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.s-new{background:#eef1f6;color:#3c4a66;border-color:#3c4a6633}
+.chip.s-making{background:#fff1d6;color:#8a5a00;border-color:#8a5a0033}
+.chip.s-ready{background:#2bb3a31f;color:#0f6f64;border-color:#0f6f6440}
+.chip.s-done{background:#f1eded;color:#6b5f61;border-color:#6b5f6133}
+.del{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);display:grid;place-items:center}
+.del:hover{color:var(--bad);border-color:var(--bad)}
+.del svg{width:18px;height:18px}
+.empty{padding:28px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:1080px){
+ .order{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who chip" "what what" "when del"}
+ .order .who{grid-area:who}.order .what{grid-area:what}.order .when{grid-area:when}.order .chip{grid-area:chip}.order .del{grid-area:del;justify-self:end}
+}
+footer{max-width:1240px;margin-inline:auto;padding:8px max(4vw,16px) 32px;font-size:14px;color:var(--soft)}
+footer a{color:var(--main)}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="in">
+  <h1><b id="shop">Nom Sovann</b><span>តាមដានការកុម្ម៉ង់នំ · គំរូ</span></h1>
+  <div class="stats" aria-live="polite">
+   <div>ការកុម្ម៉ង់ <b id="sCount">0</b></div>
+   <div>តម្លៃសរុប <b id="sTotal">$0</b></div>
+   <div>មិនទាន់ប្រគល់ <b id="sOpen">0</b></div>
+  </div>
+ </div>
+</header>
+
+<main class="app">
+ <section class="panel form-panel" aria-labelledby="addH">
+  <h2 id="addH">បន្ថែមការកុម្ម៉ង់</h2>
+  <form id="f" novalidate>
+   <label for="fName">ឈ្មោះភ្ញៀវ<input id="fName" autocomplete="off" placeholder="ឧ. សុភា"></label>
+   <label for="fPhone">លេខទូរស័ព្ទ<input id="fPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="ឧ. 012 345 678"></label>
+   <label for="fCake">នំ<select id="fCake"></select></label>
+   <div class="two">
+    <label for="fQty">ចំនួន<input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    <label for="fPrice">តម្លៃមួយ (USD)<input id="fPrice" type="number" inputmode="decimal" min="0" step="0.5"></label>
+   </div>
+   <label for="fDate">ថ្ងៃមកយក<input id="fDate" type="date"></label>
+   <div class="line-total"><span>សរុប</span><b id="fTotal">$0</b></div>
+   <p class="err" id="fErr" role="alert"></p>
+   <button class="btn" type="submit">រក្សាទុកការកុម្ម៉ង់</button>
+  </form>
+  <p class="small" style="margin-top:12px">តម្លៃដាក់ឱ្យស្វ័យប្រវត្តិ ពេលជ្រើសនំ។ អ្នកអាចកែបាន។</p>
+ </section>
+
+ <section aria-labelledby="listH">
+  <h2 id="listH" class="small" style="font-size:15px;margin-bottom:8px">បញ្ជីការកុម្ម៉ង់</h2>
+  <div class="tools">
+   <div class="tabs" id="tabs" role="group" aria-label="ច្រោះតាមស្ថានភាព"></div>
+   <input class="search" id="q" type="search" placeholder="ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ" aria-label="ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ">
+  </div>
+  <div class="row2">
+   <span class="small" id="showing"></span>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" type="button" id="clearSamples" hidden>លុបការកុម្ម៉ង់គំរូ</button>
+    <button class="btn ghost" type="button" id="csv">ទាញយក CSV</button>
+   </div>
+  </div>
+  <ul class="orders" id="list" aria-live="polite"></ul>
+  <p class="small" style="margin-top:12px">ចុចលើស្ថានភាព ដើម្បីប្តូរ៖ ថ្មី → កំពុងធ្វើ → រួចរាល់ → បានយកហើយ។</p>
+ </section>
+</main>
+
+<footer>
+ ទំព័រគំរូ ដែលធ្វើដោយ coHub · <a href="../../learn/#sites">មើលគំរូផ្សេងទៀត</a>
+ <br>ទិន្នន័យរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (localStorage)។ ការកុម្ម៉ង់ដែលមានស្លាក «គំរូ» ជាទិន្នន័យសាកល្បង។
+</footer>
+
+<script>
+{
+/* ===== សិស្សកែតែផ្នែកនេះ · Edit this part only ===== */
+const CONFIG = {
+  shopName: "Nom Sovann",
+  cakes: [
+    {km:"នំខេកសូកូឡា",       en:"Chocolate cake",      usd:18},
+    {km:"នំខេកស្ត្របឺរី",      en:"Strawberry cake",     usd:20},
+    {km:"នំខេកតែបៃតង",       en:"Green tea cake",      usd:22},
+    {km:"នំខួបកំណើតតូច",      en:"Small birthday cake", usd:12},
+    {km:"នំខាប់ខេក ៦ ដុំ",     en:"Cupcakes, box of 6",  usd:9},
+    {km:"នំប័រ",              en:"Butter cake",         usd:10}
+  ],
+  statuses: [
+    {id:"new",    km:"ថ្មី"},
+    {id:"making", km:"កំពុងធ្វើ"},
+    {id:"ready",  km:"រួចរាល់"},
+    {id:"done",   km:"បានយកហើយ"}
+  ]
+};
+/* ================================================ */
+const $ = id => document.getElementById(id);
+const KEY = "nom-orders";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => { const r = Math.round(n * 100) / 100; return "$" + (Number.isInteger(r) ? r : r.toFixed(2)); };
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const statusOf = id => CONFIG.statuses.find(s => s.id === id) || CONFIG.statuses[0];
+
+let filter = "all", query = "";
+let orders = [];
+
+/* ផ្ទុកទិន្នន័យ · Load (first open = 4 sample orders) */
+function load(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw === null) {
+    const c = CONFIG.cakes;
+    orders = [
+      {id:newId(), name:"សុភា",    phone:"012 111 222", cake:c[0].km, qty:1, price:c[0].usd, date:addDays(0),  status:"ready",  sample:true},
+      {id:newId(), name:"ដារ៉ា",    phone:"010 333 444", cake:c[4].km, qty:2, price:c[4].usd, date:addDays(1),  status:"making", sample:true},
+      {id:newId(), name:"ចាន់ណា",  phone:"099 555 666", cake:c[1].km, qty:1, price:c[1].usd, date:addDays(3),  status:"new",    sample:true},
+      {id:newId(), name:"វិសាល",   phone:"087 777 888", cake:c[3].km, qty:1, price:c[3].usd, date:addDays(-1), status:"done",   sample:true}
+    ].map(o => ({...o, created: Date.now()}));
+    persist();
+  } else {
+    try { orders = JSON.parse(raw); } catch (e) { orders = []; }
+    if (!Array.isArray(orders)) orders = [];
+  }
+}
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch (e) {} }
+
+/* ទម្រង់ · Form */
+$("shop").textContent = CONFIG.shopName;
+$("fCake").innerHTML = CONFIG.cakes.map((c, i) => `<option value="${i}">${esc(c.km)} · ${money(c.usd)}</option>`).join("");
+const resetForm = () => {
+  $("f").reset();
+  $("fQty").value = 1;
+  $("fPrice").value = CONFIG.cakes[0].usd;
+  $("fDate").value = addDays(1);
+  $("fDate").min = addDays(0);
+  formTotal();
+};
+const formTotal = () => {
+  const t = Math.max(0, +$("fQty").value || 0) * Math.max(0, +$("fPrice").value || 0);
+  $("fTotal").textContent = money(t);
+};
+$("fCake").addEventListener("change", () => { $("fPrice").value = CONFIG.cakes[+$("fCake").value].usd; formTotal(); });
+$("fQty").addEventListener("input", formTotal);
+$("fPrice").addEventListener("input", formTotal);
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
+  const qty = Math.floor(+$("fQty").value), price = +$("fPrice").value, date = $("fDate").value;
+  const miss = [];
+  if (!name) miss.push("ឈ្មោះ");
+  if (!/\d{6,}/.test(phone.replace(/\D/g, ""))) miss.push("លេខទូរស័ព្ទ");
+  if (!(qty >= 1)) miss.push("ចំនួន");
+  if (!(price >= 0) || $("fPrice").value === "") miss.push("តម្លៃ");
+  if (!date) miss.push("ថ្ងៃមកយក");
+  if (miss.length) { $("fErr").textContent = "សូមបំពេញ៖ " + miss.join(" · "); return; }
+  $("fErr").textContent = "";
+  orders.push({id:newId(), name, phone, cake:CONFIG.cakes[+$("fCake").value].km, qty, price, date, status:"new", sample:false, created:Date.now()});
+  persist();
+  filter = "all"; query = ""; $("q").value = "";
+  resetForm();
+  render();
+  $("fName").focus();
+});
+
+/* បង្ហាញ · Render */
+function whenHint(o){
+  const diff = Math.round((parseISO(o.date) - parseISO(addDays(0))) / 86400000);
+  if (o.status === "done") return "";
+  if (diff < 0) return `<small class="late">ហួសថ្ងៃ ${-diff} ថ្ងៃ</small>`;
+  if (diff === 0) return `<small class="soon">ថ្ងៃនេះ</small>`;
+  if (diff === 1) return `<small class="soon">ស្អែក</small>`;
+  return `<small>ទៀត ${diff} ថ្ងៃ</small>`;
+}
+const fmtDate = s => { try { return parseISO(s).toLocaleDateString("km-KH", {day:"numeric", month:"short", year:"numeric"}); } catch (e) { return s; } };
+
+function visible(){
+  const q = query.toLowerCase(), qd = query.replace(/\D/g, "");
+  return orders.filter(o => (filter === "all" || o.status === filter) &&
+    (!q || o.name.toLowerCase().includes(q) || (qd && o.phone.replace(/\D/g, "").includes(qd))));
+}
+
+function render(){
+  const list = visible().sort((a, b) =>
+    (a.status === "done") - (b.status === "done") || a.date.localeCompare(b.date) || a.created - b.created);
+
+  /* top stats: for the current filter + search */
+  $("sCount").textContent = list.length;
+  $("sTotal").textContent = money(list.reduce((s, o) => s + o.qty * o.price, 0));
+  $("sOpen").textContent = list.filter(o => o.status !== "done").length;
+  $("showing").textContent = (filter === "all" && !query) ? "បង្ហាញការកុម្ម៉ង់ទាំងអស់" : "បង្ហាញ " + list.length + " ក្នុងចំណោម " + orders.length;
+
+  const counts = s => orders.filter(o => s === "all" || o.status === s).length;
+  $("tabs").innerHTML = [{id:"all", km:"ទាំងអស់"}, ...CONFIG.statuses].map(s =>
+    `<button type="button" data-f="${s.id}" aria-pressed="${filter === s.id}">${esc(s.km)} <span>${counts(s.id)}</span></button>`).join("");
+
+  $("clearSamples").hidden = !orders.some(o => o.sample);
+
+  $("list").innerHTML = list.length ? list.map(o => {
+    const st = statusOf(o.status);
+    return `<li class="order${o.status === "done" ? " done" : ""}">
+      <div class="who"><b>${esc(o.name)}${o.sample ? '<span class="sample">គំរូ</span>' : ""}</b><a href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}">${esc(o.phone)}</a></div>
+      <div class="what">${esc(o.cake)} × ${o.qty}<small>${money(o.price)} × ${o.qty} = ${money(o.qty * o.price)}</small></div>
+      <div class="when">${esc(fmtDate(o.date))}${whenHint(o)}</div>
+      <button type="button" class="chip s-${st.id}" data-st="${o.id}" aria-label="ស្ថានភាព ${esc(st.km)} · ចុចដើម្បីប្តូរ">${esc(st.km)}</button>
+      <button type="button" class="del" data-del="${o.id}" aria-label="លុបការកុម្ម៉ង់របស់ ${esc(o.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    </li>`;
+  }).join("") : `<li class="empty">${orders.length ? "រកមិនឃើញការកុម្ម៉ង់ ដែលត្រូវនឹងការស្វែងរក។" : "មិនទាន់មានការកុម្ម៉ង់។ បន្ថែមការកុម្ម៉ង់ដំបូង នៅក្នុងទម្រង់។"}</li>`;
+}
+
+/* សកម្មភាព · Actions */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-f],[data-st],[data-del]"); if (!t) return;
+  if (t.dataset.f) { filter = t.dataset.f; render(); return; }
+  if (t.dataset.st) {
+    const o = orders.find(x => x.id === t.dataset.st); if (!o) return;
+    const ids = CONFIG.statuses.map(s => s.id);
+    o.status = ids[(ids.indexOf(o.status) + 1) % ids.length];
+    persist(); render();
+    const again = document.querySelector(`[data-st="${o.id}"]`); if (again) again.focus();
+    return;
+  }
+  if (t.dataset.del) {
+    const o = orders.find(x => x.id === t.dataset.del); if (!o) return;
+    if (!confirm("លុបការកុម្ម៉ង់របស់ " + o.name + "? មិនអាចយកមកវិញបានទេ។")) return;
+    orders = orders.filter(x => x.id !== o.id);
+    persist(); render();
+  }
+});
+$("q").addEventListener("input", () => { query = $("q").value.trim(); render(); });
+$("clearSamples").addEventListener("click", () => {
+  if (!confirm("លុបការកុម្ម៉ង់គំរូទាំងអស់?")) return;
+  orders = orders.filter(o => !o.sample);
+  persist(); render();
+});
+
+/* ទាញយក CSV · Export (UTF-8 with BOM so Excel shows Khmer) */
+$("csv").addEventListener("click", () => {
+  const cell = v => {
+    let s = String(v ?? "");
+    if (/^[=+\-@]/.test(s)) s = "'" + s;            // stop spreadsheet formulas
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const head = ["customer", "phone", "cake", "qty", "unit_usd", "total_usd", "pickup_date", "status", "sample"];
+  const rows = orders.map(o => [o.name, o.phone, o.cake, o.qty, o.price, o.qty * o.price, o.date, statusOf(o.status).km, o.sample ? "yes" : "no"]);
+  const csv = "\ufeff" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = "nom-orders-" + addDays(0) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+load();
+resetForm();
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<!-- Khmer text written by AI: needs native-speaker review -->
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafe Mlob · គំរូម៉ាស៊ីនគិតលុយ | coHub</title>
+<meta name="description" content="គំរូកម្មវិធីគិតលុយ សម្រាប់ហាងកាហ្វេតូច។ ចុចភេសជ្ជៈ គិតសរុបជាដុល្លារ និងរៀល គិតប្រាក់អាប់ និងរាប់ការលក់ប្រចាំថ្ងៃ។ ធ្វើដោយ coHub ជាមួយ AI។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website"><meta property="og:site_name" content="coHub">
+<meta property="og:title" content="Kafe Mlob · គំរូម៉ាស៊ីនគិតលុយ | coHub">
+<meta property="og:description" content="ចុចភេសជ្ជៈ គិតសរុប ដុល្លារ និងរៀល។ គំរូពី coHub Learn។">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== ពណ៌ម៉ាក · Brand colours (60-30-10) ===== */
+:root{
+ --bg:#f1f3f6;     /* 60% ផ្ទៃ · cool grey */
+ --main:#0f4c5c;   /* 30% ចម្បង · petrol blue */
+ --accent:#ffb703; /* 10% សង្កត់ · amber */
+ --ink:#14232b;
+ --soft:#5e6b73;
+ --line:#0f4c5c22;
+ --card:#ffffff;
+ --ok:#16794c;
+ --bad:#b3261e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:600}
+p{margin:0}
+button,input{font:inherit}
+.lat{font-family:Outfit,system-ui,sans-serif}
+.small{font-size:14px;color:var(--soft)}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;border:0;background:var(--main);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.98)}
+.btn.accent{background:var(--accent);color:#14232b}
+.btn.ghost{background:transparent;color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Header + daily tally ===== */
+.top{background:var(--main);color:#fff;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:Outfit,sans-serif;font-size:22px;font-weight:800}
+.brand span{font-size:14px;opacity:.8}
+.tally{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
+.tally .box{background:#ffffff1a;border-radius:12px;padding:6px 14px;line-height:1.4}
+.tally .box b{font-family:Outfit,sans-serif;font-size:18px}
+.tally button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:14px}
+.tally button:hover{background:#ffffff1a}
+
+/* ===== Layout ===== */
+.pos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;padding:20px max(4vw,16px);max-width:1320px;margin-inline:auto;align-items:start}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.panel-h h2{font-size:20px}
+
+/* ===== Drinks ===== */
+.drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.drink{position:relative;min-height:128px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:16px;text-align:start;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 0 var(--line);transition:transform .1s,box-shadow .2s}
+.drink:hover{box-shadow:0 10px 24px -16px #0f4c5c88}
+.drink:active{transform:scale(.97)}
+.drink .km{font-size:17px;font-weight:600;line-height:1.4;padding-inline-end:30px;overflow-wrap:anywhere}
+.drink .en{font-family:Outfit,sans-serif;font-size:13px;color:var(--soft)}
+.drink .pr{margin-top:auto;padding-top:8px;font-family:Outfit,sans-serif;font-weight:700;font-size:22px;color:var(--main)}
+.drink .pr small{font-family:"Kantumruy Pro",sans-serif;font-weight:400;font-size:13px;color:var(--soft);margin-inline-start:6px}
+.drink .n{position:absolute;top:10px;right:10px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--accent);color:#14232b;font-family:Outfit,sans-serif;font-weight:800;display:grid;place-items:center}
+.drink .n[hidden]{display:none}
+.drink.on{border-color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main)}
+
+/* ===== Bill ===== */
+.bill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:16px}
+.lines{list-style:none;margin:0;padding:0;max-height:38vh;overflow:auto}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines li.empty{display:block;color:var(--soft);font-size:15px;padding:18px 0}
+.lines .nm{line-height:1.4;overflow-wrap:anywhere}
+.lines .nm small{display:block;font-family:Outfit,sans-serif;color:var(--soft);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-family:Outfit,sans-serif}
+.qty output{min-width:26px;text-align:center;font-family:Outfit,sans-serif;font-weight:700}
+.lines .lt{font-family:Outfit,sans-serif;font-weight:600;min-width:62px;text-align:end}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:var(--main);color:#fff}
+.total b{font-family:Outfit,sans-serif;font-size:32px;line-height:1.1}
+.total .khr{display:block;text-align:end;font-size:15px;opacity:.85}
+.cash{margin-top:16px;display:grid;gap:10px}
+.cash label{font-size:15px;color:var(--soft)}
+.cash .row{display:flex;gap:8px}
+.cash input{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);padding:0 14px;font-family:Outfit,sans-serif;font-size:20px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-width:56px;min-height:52px;border:0;background:var(--card);color:var(--ink);font-family:Outfit,sans-serif;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--main);color:#fff}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:Outfit,"Kantumruy Pro",sans-serif;font-size:15px}
+.quick button:hover{border-color:var(--main)}
+.change{border-radius:12px;padding:12px 14px;background:var(--bg);font-size:16px;line-height:1.5}
+.change b{font-family:Outfit,sans-serif;font-size:24px;display:block}
+.change.ok{background:#16794c14;color:var(--ok)}
+.change.bad{background:#b3261e12;color:var(--bad)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+
+/* ===== Phone bar ===== */
+.bar{display:none}
+@media(max-width:900px){
+ .pos{grid-template-columns:1fr}
+ .drinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bill{position:static}
+ .lines{max-height:none}
+ body{padding-bottom:84px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:var(--main);color:#fff;box-shadow:0 -8px 24px -12px #0007}
+ .bar b{font-family:Outfit,sans-serif;font-size:26px;line-height:1.1;display:block}
+ .bar span{font-size:14px;opacity:.85}
+}
+@media(max-width:380px){.drink{min-height:116px;padding:12px}.drink .km{font-size:16px}}
+
+footer{padding:20px max(4vw,16px) 28px;max-width:1320px;margin-inline:auto;font-size:14px;color:var(--soft)}
+footer a{color:var(--main)}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-200%);visibility:hidden;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:60;transition:transform .3s,visibility .3s;max-width:92vw}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="brand"><b id="shop">Kafe Mlob</b><span>ម៉ាស៊ីនគិតលុយ · គំរូ</span></div>
+ <div class="tally" aria-live="polite">
+  <div class="box">ថ្ងៃនេះ <b id="tCount">0</b> វិក្កយបត្រ · <b id="tTotal">$0.00</b></div>
+  <button type="button" id="tReset">លុបការរាប់ថ្ងៃនេះ</button>
+ </div>
+</header>
+
+<main class="pos">
+ <section aria-labelledby="menuH">
+  <div class="panel-h"><h2 id="menuH">ភេសជ្ជៈ</h2><span class="small">ចុចដើម្បីបន្ថែម</span></div>
+  <div class="drinks" id="drinks"></div>
+  <p class="small" style="margin-top:12px">ឈ្មោះ និងតម្លៃភេសជ្ជៈជាគំរូ។ កែបានក្នុង CONFIG។</p>
+ </section>
+
+ <aside class="bill" id="bill" aria-labelledby="billH">
+  <div class="panel-h"><h2 id="billH">វិក្កយបត្រ <span class="lat" id="billNo">#1</span></h2><span class="small" id="today"></span></div>
+  <ul class="lines" id="lines" aria-live="polite"></ul>
+  <div class="total"><span>សរុប</span><div><b id="totUsd">$0.00</b><span class="khr" id="totKhr">0៛</span></div></div>
+
+  <div class="cash">
+   <label for="cash">ប្រាក់ដែលភ្ញៀវឱ្យ</label>
+   <div class="row">
+    <input id="cash" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+    <div class="seg" role="group" aria-label="រូបិយប័ណ្ណ">
+     <button type="button" id="curUsd" aria-pressed="true">$</button>
+     <button type="button" id="curKhr" aria-pressed="false">៛</button>
+    </div>
+   </div>
+   <div class="quick" id="quick"></div>
+   <div class="change" id="change" aria-live="polite"></div>
+  </div>
+
+  <div class="acts">
+   <button type="button" class="btn accent" id="paid">ទូទាត់រួច</button>
+   <button type="button" class="btn ghost" id="clear">វិក្កយបត្រថ្មី</button>
+  </div>
+  <p class="small" style="margin-top:10px">«ទូទាត់រួច» រក្សាទុកក្នុងការរាប់ថ្ងៃនេះ។ «វិក្កយបត្រថ្មី» លុបចោលដោយមិនរក្សាទុក។</p>
+ </aside>
+</main>
+
+<div class="bar" id="bar">
+ <div><b id="barUsd">$0.00</b><span id="barKhr">0៛</span></div>
+ <a class="btn accent" href="#bill">មើលវិក្កយបត្រ (<span class="lat" id="barCount">0</span>)</a>
+</div>
+
+<footer>
+ ទំព័រគំរូ ដែលធ្វើដោយ coHub · <a href="../../learn/#sites">មើលគំរូផ្សេងទៀត</a>
+ <br><span>ទិន្នន័យរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ (localStorage)។</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== សិស្សកែតែផ្នែកនេះ · Edit this part only ===== */
+const CONFIG = {
+  shopName: "Kafe Mlob",
+  usdToKhr: 4100,          // អត្រាប្តូរប្រាក់ · 1 USD = ? riel
+  drinks: [
+    {km:"កាហ្វេទឹកដោះគោទឹកកក", en:"Iced milk coffee",  usd:1.50},
+    {km:"កាហ្វេខ្មៅទឹកកក",      en:"Iced black coffee", usd:1.25},
+    {km:"កាហ្វេឡាតេ",          en:"Latte",             usd:2.50},
+    {km:"តែបៃតងទឹកដោះគោ",      en:"Green tea latte",   usd:2.25},
+    {km:"តែក្រូចឆ្មា",          en:"Lemon tea",         usd:1.50},
+    {km:"សូកូឡាទឹកកក",         en:"Iced chocolate",    usd:2.00}
+  ]
+};
+/* ================================================ */
+const $ = id => document.getElementById(id);
+const K_BILL = "kafe-pos-bill", K_TALLY = "kafe-pos-tally";
+const cents = usd => Math.round(usd * 100);
+const money = c => "$" + (c / 100).toFixed(2);
+const toKhr = c => Math.round(c / 100 * CONFIG.usdToKhr / 100) * 100;   // riel rounded to 100
+const riel = n => n.toLocaleString("en-US") + "៛";
+const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch (e) { return fallback; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let bill = load(K_BILL, []);                       // [{i: drinkIndex, n: qty}]
+bill = Array.isArray(bill) ? bill.filter(l => CONFIG.drinks[l.i] && l.n > 0) : [];
+let tally = load(K_TALLY, null);
+if (!tally || tally.date !== todayKey()) tally = {date: todayKey(), count: 0, cents: 0};
+let currency = "usd";
+
+$("shop").textContent = CONFIG.shopName;
+document.title = CONFIG.shopName + " · គំរូម៉ាស៊ីនគិតលុយ | coHub";
+$("today").textContent = new Date().toLocaleDateString("km-KH", {day:"numeric", month:"long", year:"numeric"});
+
+const totalCents = () => bill.reduce((s, l) => s + cents(CONFIG.drinks[l.i].usd) * l.n, 0);
+const itemCount = () => bill.reduce((s, l) => s + l.n, 0);
+
+function add(i, d){
+  const line = bill.find(l => l.i === i);
+  if (line) line.n += d; else if (d > 0) bill.push({i, n: d});
+  bill = bill.filter(l => l.n > 0);
+  save(K_BILL, bill);
+  render();
+}
+
+function renderDrinks(){
+  $("drinks").innerHTML = CONFIG.drinks.map((d, i) => {
+    const n = (bill.find(l => l.i === i) || {}).n || 0;
+    return `<button type="button" class="drink${n ? " on" : ""}" data-add="${i}" aria-label="បន្ថែម ${d.km}">
+      <span class="n" ${n ? "" : "hidden"}>${n}</span>
+      <span class="km">${d.km}</span><span class="en">${d.en}</span>
+      <span class="pr">${money(cents(d.usd))}<small>${riel(toKhr(cents(d.usd)))}</small></span></button>`;
+  }).join("");
+}
+
+function renderBill(){
+  $("lines").innerHTML = bill.length ? bill.map(l => {
+    const d = CONFIG.drinks[l.i];
+    return `<li><span class="nm">${d.km}<small>${money(cents(d.usd))} × ${l.n}</small></span>
+      <span class="qty"><button type="button" data-i="${l.i}" data-d="-1" aria-label="ដកមួយ ${d.km}">−</button><output>${l.n}</output><button type="button" data-i="${l.i}" data-d="1" aria-label="បន្ថែមមួយ ${d.km}">+</button></span>
+      <span class="lt">${money(cents(d.usd) * l.n)}</span></li>`;
+  }).join("") : `<li class="empty">មិនទាន់មានភេសជ្ជៈ។ ចុចលើភេសជ្ជៈ ដើម្បីបន្ថែម។</li>`;
+  const t = totalCents();
+  $("totUsd").textContent = $("barUsd").textContent = money(t);
+  $("totKhr").textContent = $("barKhr").textContent = riel(toKhr(t));
+  $("barCount").textContent = itemCount();
+  $("billNo").textContent = "#" + (tally.count + 1);
+  $("paid").disabled = !bill.length;
+  renderChange();
+}
+
+function renderQuick(){
+  const t = totalCents();
+  const opts = currency === "usd" ? [5, 10, 20] : [10000, 20000, 50000];
+  const exact = currency === "usd" ? (t / 100).toFixed(2) : toKhr(t);
+  $("quick").innerHTML = `<button type="button" data-cash="${exact}">គ្រប់ចំនួន</button>` +
+    opts.map(v => `<button type="button" data-cash="${v}">${currency === "usd" ? "$" + v : riel(v)}</button>`).join("");
+}
+
+function renderChange(){
+  const box = $("change"), t = totalCents(), raw = $("cash").value.trim();
+  box.className = "change";
+  if (!bill.length) { box.textContent = "បន្ថែមភេសជ្ជៈ ជាមុនសិន។"; return; }
+  if (raw === "" || isNaN(+raw) || +raw <= 0) { box.textContent = "បញ្ចូលប្រាក់ដែលភ្ញៀវឱ្យ ដើម្បីគិតប្រាក់អាប់។"; return; }
+  let diffKhr, diffCents;
+  if (currency === "usd") { diffCents = cents(+raw) - t; diffKhr = Math.round(diffCents / 100 * CONFIG.usdToKhr / 100) * 100; }
+  else { diffKhr = Math.round(+raw) - toKhr(t); diffCents = Math.round(diffKhr / CONFIG.usdToKhr * 100); }
+  if (diffKhr < 0 || (currency === "usd" && diffCents < 0)) {
+    box.classList.add("bad");
+    box.innerHTML = `ប្រាក់នៅខ្វះ <b>${money(Math.abs(diffCents))} · ${riel(Math.abs(diffKhr))}</b>`;
+  } else {
+    box.classList.add("ok");
+    box.innerHTML = `ប្រាក់អាប់ឱ្យភ្ញៀវ <b>${money(diffCents)} · ${riel(diffKhr)}</b>`;
+  }
+}
+
+function renderTally(){
+  $("tCount").textContent = tally.count;
+  $("tTotal").textContent = money(tally.cents);
+}
+
+function render(){ renderDrinks(); renderBill(); renderQuick(); renderTally(); }
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function newBill(){
+  bill = []; save(K_BILL, bill);
+  $("cash").value = "";
+  render();
+}
+
+function setCurrency(c){
+  currency = c;
+  $("curUsd").setAttribute("aria-pressed", c === "usd");
+  $("curKhr").setAttribute("aria-pressed", c === "khr");
+  $("cash").value = "";
+  $("cash").step = c === "usd" ? "any" : "100";
+  renderQuick(); renderChange();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-add],[data-i],[data-cash]"); if (!t) return;
+  if (t.dataset.add !== undefined) add(+t.dataset.add, 1);
+  else if (t.dataset.cash !== undefined) { $("cash").value = t.dataset.cash; renderChange(); }
+  else add(+t.dataset.i, +t.dataset.d);
+});
+$("cash").addEventListener("input", renderChange);
+$("curUsd").addEventListener("click", () => setCurrency("usd"));
+$("curKhr").addEventListener("click", () => setCurrency("khr"));
+$("paid").addEventListener("click", () => {
+  if (!bill.length) return;
+  if (tally.date !== todayKey()) tally = {date: todayKey(), count: 0, cents: 0};   // a new day started
+  const t = totalCents();
+  tally.count += 1; tally.cents += t;
+  save(K_TALLY, tally);
+  toast("បានរក្សាទុកវិក្កយបត្រ " + money(t));
+  newBill();
+});
+$("clear").addEventListener("click", () => {
+  if (bill.length && !confirm("លុបវិក្កយបត្រនេះចោល ដោយមិនរក្សាទុក?")) return;
+  newBill();
+});
+$("tReset").addEventListener("click", () => {
+  if (!confirm("លុបការរាប់វិក្កយបត្រ និងការលក់ថ្ងៃនេះ?")) return;
+  tally = {date: todayKey(), count: 0, cents: 0};
+  save(K_TALLY, tally);
+  render();
+  toast("បានលុបការរាប់ថ្ងៃនេះ");
+});
+
+render();
+}
+</script>
+</body>
+</html>

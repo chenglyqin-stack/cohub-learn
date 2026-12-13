@@ -405,7 +405,7 @@ function start(){
 function home(){
   if (!T()) return start();
   const t = T(), cs = tCourses(), ps = tPrompts();
-  const pics = [...ps.filter(p => p.img), ...ps.filter(p => !p.img)].slice(0, 4);
+  const pics = (t.feat ? t.feat.map(promptById).filter(p => p && ps.includes(p)) : [...ps.filter(p => p.img), ...ps.filter(p => !p.img)]).slice(0, 4);
   const stat = (n, x) => `<div><b>${n}</b><span>${x}</span></div>`;
   return `<div class="wrap"><section class="hero"><p class="small" style="margin:0 auto 6px;color:var(--gindeep);font-weight:500">ផ្លូវរៀន</p><h1>${esc(t.name)}</h1>
    <p>${esc(t.about)}</p>
@@ -514,7 +514,7 @@ function openPrompt(id){
   const im = p.img ? `<img src="${p.img}" alt="">` : `<div class="art ${p.art||"a1"}" style="width:100%;height:100%;min-height:340px;font-size:90px">${ICON[p.cat]||"AI"}</div>`;
   const locked = !p.free && !member;
   modal(`<div class="vw">${im}</div><div class="info"><div class="mt" style="display:flex;gap:6px">${tag(p.cat)}${tag(p.tool,1)}</div><h2>${esc(p.t)}</h2>
-   ${promptCard(p)}${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : ""}
+   ${p.demo ? `<a class="btn line" href="${p.demo}" target="_blank" rel="noopener" style="margin-bottom:12px;display:inline-flex">មើលគំរូពិត · Open demo ↗</a>` : ""}${promptCard(p)}${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : ""}
    <p class="small" style="margin-top:14px">ប្រើក្នុងមេរៀន៖ ${lessonsUsing(p.id) || "—"}</p></div>`);
 }
 function lessonsUsing(id){
