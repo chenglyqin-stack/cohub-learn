@@ -167,6 +167,13 @@ main{min-height:70vh;padding-bottom:80px}
 .pr .act .cp{min-height:44px;padding:0 20px;font-size:15px}
 .pr .act .btn{min-height:44px}
 .pr .use{font-size:13px;color:var(--soft);margin:0}
+.pr.tall{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.pr.tall .pim{background:#EFEBE4;align-items:flex-start}
+.pr.tall .pim img{aspect-ratio:4/5}
+.pr.vid .pim{background:#FBFAF7}
+.pr.vid .pim img{height:auto;object-fit:contain}
+.subh{margin:44px 0 6px;font-size:22px}
+@container (max-width:760px){.pr.tall{grid-template-columns:1fr}.pr.tall .pim img{aspect-ratio:auto;height:auto}}
 @container (max-width:760px){.pr{grid-template-columns:1fr}.pr .pim{min-height:0}.pr .pin{padding:16px}}
 .masonry{columns:4 260px;column-gap:18px}
 .masonry>*{break-inside:avoid;margin-bottom:18px;display:block}
@@ -318,6 +325,7 @@ footer a{color:var(--hub);text-decoration:none}
 <script src="catalog.js"></script>
 <script src="sites.js"></script>
 <script src="tips.js"></script>
+<script src="styles.js"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -383,9 +391,9 @@ paintTick();
 $("#tickX").addEventListener("click", () => $("#tick").remove());
 
 /* ===== 导航 ===== */
-const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["tips","គន្លឹះ AI"],["slides","Slide"],["posters","Poster"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
+const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["tips","គន្លឹះ AI"],["slides","Slide"],["posters","Poster"],["edits","ស្ទីលវីដេអូ"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
 /* 手机底部菜单：图标 + 短名（短名的高棉文请母语者检查） */
-const SHORT = {sites:"គំរូ", tips:"គន្លឹះ", keywords:"ពាក្យ"};
+const SHORT = {sites:"គំរូ", tips:"គន្លឹះ", keywords:"ពាក្យ", edits:"វីដេអូ"};
 const NI = {
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  lessons:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/>',
@@ -395,6 +403,7 @@ const NI = {
  sites:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
  keywords:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
  tips:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ edits:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/>',
  kb:'<path d="M5 3h3v18H5zM10 3h3v18h-3z"/><path d="M15.5 4l3-.8 3.4 16.6-3 .8z"/>'};
 const nico = h => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[h]||""}</svg>`;
 function paintNav(cur){
@@ -417,11 +426,11 @@ function promptCard(p){
   return `<div class="pc ${locked?"locked":""}"><div class="top"><span>${esc(p.t)} · ${esc(p.tool)}</span>${locked ? `<button class="cp" type="button" data-join>${LOCK} សមាជិក</button>` : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</div><pre>${hl(p.p)}</pre></div>`;
 }
 /* 一行一个 Prompt：左边效果图，右边 Prompt 全文 + 复制，不用弹窗 */
-function promptRow(p){
+function promptRow(p, cls = ""){
   const locked = !p.free && !member;
   const im = p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
   const used = lessonsUsing(p.id);
-  return `<article class="pr" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
+  return `<article class="pr${cls ? " "+cls : ""}" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
    <div class="pin"><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div><h3>${esc(p.t)}</h3>
    <p class="how">ចម្លង ហើយប្តូរពាក្យពណ៌ទឹកក្រូចក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p>
    ${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : `<pre>${hl(p.p)}</pre>`}
@@ -468,12 +477,13 @@ function home(){
   return `<div class="wrap"><section class="hero"><p class="small" style="margin:0 auto 6px;color:var(--gindeep);font-weight:500">ផ្លូវរៀន</p><h1>${esc(t.name)}</h1>
    <p>${esc(t.about)}</p>
    <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
-   <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat(C.posters.length, "Poster គំរូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
+   <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat((window.STYLES||{posters:[]}).posters.length, "Poster គំរូ") : ""}${has("edits") ? stat((window.STYLES||{edits:[]}).edits.length, "ស្ទីលវីដេអូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
    ${cs[0] && cs[0].intro ? `<div class="cintro" style="margin-top:28px"><h2>${esc(cs[0].intro.h)}</h2><ul>${cs[0].intro.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
    <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
     <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||"a6"}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
    <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
-   ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${C.posters.slice(0,4).map(posterTile).join("")}</div></section>` : ""}
+   ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ ចម្លងបាន</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${(window.STYLES||{posters:[]}).posters.filter((_,i) => i%5===0).map(x => `<a class="c" href="#posters"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3></div></a>`).join("")}</div></section>` : ""}
+   ${has("edits") ? `<section class="sec"><div class="hd"><h2>ស្ទីលកាត់តវីដេអូ</h2><a href="#edits">មើលទាំង ១៣ →</a></div><div class="grid wide">${(window.STYLES||{edits:[]}).edits.slice(0,3).map(x => `<a class="c" href="#edits"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3><div class="mt">${tag(x.en,1)}</div></div></a>`).join("")}</div></section>` : ""}
    ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
    ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide">${(window.SITES||[]).slice(0,3).map(s => `<a class="c" href="#sites"><div class="im"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"></div><div class="bd"><h3>${esc(s.name)}</h3><div class="mt">${s.tags.map((t,i) => tag(t, i===s.tags.length-1)).join("")}</div></div></a>`).join("")}</div></section>` : ""}
    </div>`;
@@ -489,15 +499,19 @@ function search(q){
   const ss = has("slides") ? C.slides.filter(s => hit(s.n+s.c)) : [];
   const ls = []; tCourses().forEach(c => c.lessons.forEach((l,i) => { if (hit(l.t+l.goal+l.steps.join(" ")+(l.tips||[]).join(" ")+(l.slides||[]).map(x=>x.h+(x.b||[]).join(" ")).join(" "))) ls.push([c,l,i]); }));
   const po = has("posters") ? C.posters.map((p,i)=>[p,i]).filter(([p]) => hit(p.t+p.tag+p.c)) : [];
+  const SX = window.STYLES || {posters:[], edits:[]};
+  const sp = has("posters") ? SX.posters.filter(x => hit(x.t+x.p)) : [], se = has("edits") ? SX.edits.filter(x => hit(x.t+x.en+x.p)) : [];
   const X = window.TIPS || {code:[],content:[]};
   const tp = [...X.code.map(x=>["code",x]), ...X.content.map(x=>["content",x])].filter(([,x]) => hit(x.t+x.d+(x.ex||"")));
-  const n = ps.length+ks.length+kb2.length+ss.length+ls.length+po.length+tp.length;
+  const n = ps.length+ks.length+kb2.length+ss.length+ls.length+po.length+tp.length+sp.length+se.length;
   return `<div class="wrap"><div class="ptitle"><h1>លទ្ធផល «${esc(q)}»</h1><p>${n} លទ្ធផល</p></div>
    ${ls.length?`<section class="sec"><div class="hd"><h2>មេរៀន</h2></div><div class="lgrid">${ls.map(([c,l,i])=>lessonCard(c,l,i)).join("")}</div></section>`:""}
    ${ps.length?`<section class="sec"><div class="hd"><h2>Prompt</h2></div><div class="grid">${ps.map(promptTile).join("")}</div></section>`:""}
    ${tp.length?`<section class="sec"><div class="hd"><h2>គន្លឹះ AI</h2></div><div class="kbl">${tp.map(([k,x])=>`<a href="#tips/${k}">${esc(x.t)}</a>`).join("")}</div></section>`:""}
    ${ks.length?`<section class="sec"><div class="hd"><h2>ពាក្យគន្លឹះ</h2></div><div class="kgrid">${ks.map(kwCard).join("")}</div></section>`:""}
    ${kb2.length?`<section class="sec"><div class="hd"><h2>បណ្ណាល័យ</h2></div><div class="kbl">${kb2.map(k=>`<a href="#kb/${k.id}">${esc(k.t)}</a>`).join("")}</div></section>`:""}
+   ${sp.length?`<section class="sec"><div class="hd"><h2>Poster គំរូ ចម្លងបាន</h2></div><div class="plist">${sp.map(x => styleRow(x,"poster")).join("")}</div></section>`:""}
+   ${se.length?`<section class="sec"><div class="hd"><h2>ស្ទីលកាត់តវីដេអូ</h2></div><div class="plist">${se.map(x => styleRow(x,"edit")).join("")}</div></section>`:""}
    ${po.length?`<section class="sec"><div class="hd"><h2>Poster</h2></div><div class="grid">${po.map(([p,i])=>posterTile(p,i)).join("")}</div></section>`:""}
    ${ss.length?`<section class="sec"><div class="hd"><h2>Slide</h2></div><div class="grid">${ss.map(slideTile).join("")}</div></section>`:""}
    ${n?"":`<p class="empty">រកមិនឃើញក្នុងផ្លូវ ${esc(T().name)}។ សាកពាក្យផ្សេង។</p>`}</div>`;
@@ -601,9 +615,23 @@ function openSlide(id, k = 1){
 }
 
 /* ===== Poster ===== */
+let pSub = "all";
+const PSUB = [["all","ទាំងអស់"],["sale","ការលក់"],["event","ព្រឹត្តិការណ៍"],["congrats","អបអរសាទរ"],["other","ផ្សេងៗ"]];
+const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: kind === "edit" ? "Claude + ffmpeg" : "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p}, kind === "edit" ? "vid" : "tall");
 function posters(){
-  return `<div class="wrap"><div class="ptitle"><h1>Poster គំរូ</h1><p>ស្នាដៃពិតរបស់ក្រុម coHub។ ចុចមើល Prompt ដែលស្រដៀង។</p></div>
-   <div class="masonry" style="margin-top:28px">${C.posters.map(posterTile).join("")}</div></div>`;
+  const S = (window.STYLES || {posters:[]}).posters, list = S.filter(x => pSub === "all" || x.sub === pSub);
+  return `<div class="wrap"><div class="ptitle"><h1>Poster គំរូ ចម្លងបាន</h1><p>ចូលចិត្តស្ទីលណា ចម្លង Prompt នោះ ហើយប្តូរ Logo ពណ៌ និងអក្សរក្នុង [ ] ជារបស់អ្នក។ ចុចរូប ដើម្បីបើកគំរូពិត។</p></div>
+   <div class="tabs">${PSUB.map(([k,x]) => `<button type="button" data-psub="${k}" aria-pressed="${k===pSub}">${x}</button>`).join("")}</div>
+   <div class="bar"><span class="small">${list.length} ស្ទីល Poster</span></div>
+   <div class="plist">${list.map(x => styleRow(x, "poster")).join("")}</div>
+   ${C.posters.length ? `<h2 class="subh">ស្នាដៃក្រុម coHub</h2><p class="small" style="margin:0">Poster ពិតដែលក្រុមយើងធ្វើ ដោយ AI។</p><div class="masonry" style="margin-top:18px">${C.posters.map(posterTile).join("")}</div>` : ""}</div>`;
+}
+/* ===== 视频剪辑风格：左边原片 → 成片动图，右边 Prompt ===== */
+function edits(){
+  const E = (window.STYLES || {edits:[]}).edits;
+  return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ភ្ជាប់វីដេអូ និង SRT របស់អ្នក ហើយប្តូរពាក្យក្នុង [ ]។</p></div>
+   <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></div>`;
 }
 function openPoster(i, k = 0){
   const p = C.posters[i]; if (!p) return;
@@ -687,7 +715,7 @@ $("#ov").addEventListener("click", e => { if (e.target.id === "ov") close(); });
 
 /* ===== 事件 ===== */
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-copy],[data-join],[data-prompt],[data-slide],[data-poster],[data-sl],[data-po],[data-close],[data-go],[data-pcat],[data-scat],[data-kcat],[data-kbcat],[data-openprompt]");
+  const t = e.target.closest("[data-copy],[data-join],[data-prompt],[data-slide],[data-poster],[data-sl],[data-po],[data-close],[data-go],[data-pcat],[data-psub],[data-scat],[data-kcat],[data-kbcat],[data-openprompt]");
   if (!t) return;
   const d = t.dataset;
   if (d.copy !== undefined) { try { await navigator.clipboard.writeText(d.copy); t.textContent = "បានចម្លង ✓"; } catch { t.textContent = "ចម្លងមិនបាន"; } setTimeout(() => t.textContent = "ចម្លង Prompt", 1600); return; }
@@ -700,6 +728,7 @@ document.addEventListener("click", async e => {
   if (d.poster) return openPoster(+d.poster);
   if (d.po) { const [i,k] = d.po.split("|"); return openPoster(+i, +k); }
   if (d.go) { location.hash = d.go; return; }
+  if (d.psub) { pSub = d.psub; return route(); }
   if (d.pcat) { pCat = d.pcat; if (location.hash.startsWith("#prompts/")) history.replaceState(null, "", "#prompts"); return route(); }
   if (d.scat) { sCat = d.scat; return route(); }
   if (d.kbcat) { kbCat = d.kbcat; $("#main").innerHTML = kb(); return; }
@@ -724,7 +753,7 @@ function route(){
   if (a === "t") { setTrack(b); history.replaceState(null, "", "#home"); a = cur = "home"; }
   if ((a === "lesson" || a === "lessons") && trackOfCourse(b)) setTrack(trackOfCourse(b).id);
   if (!T() && a !== "search") { a = "start"; }
-  else if (["prompts","tips","slides","posters","sites","keywords","kb"].includes(a) && !has(a) && !(a === "kb" && b)) { a = cur = "home"; }
+  else if (["prompts","tips","slides","posters","edits","sites","keywords","kb"].includes(a) && !has(a) && !(a === "kb" && b)) { a = cur = "home"; }
   if (a === "start") { html = start(); cur = ""; }
   else if (!T()) { html = start(); cur = ""; }
   else if (a === "lessons") html = lessons(b);
@@ -733,6 +762,7 @@ function route(){
   else if (a === "tips") html = tips(b);
   else if (a === "slides") html = slides();
   else if (a === "posters") html = posters();
+  else if (a === "edits") html = edits();
   else if (a === "sites") html = sites();
   else if (a === "keywords") html = keywords(b);
   else if (a === "kb") html = b ? kbItem(b) : kb();

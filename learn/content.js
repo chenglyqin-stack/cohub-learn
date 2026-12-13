@@ -20,7 +20,7 @@ tracks: [
   kbtags:["កូដ","AI","រចនា","ដាក់អនឡាញ","3D","Vibe Coding"], kbextra:[]},
  {id:"content", name:"Content Creator", km:"Poster · វីដេអូច្នៃប្រឌិត · កាត់តវីដេអូ", art:"a6", find:"ស្វែងរក៖ Poster, Hook, 9:16, CapCut...",
   about:"ពីរូបថតផលិតផល ដល់ Poster វីដេអូ AI សំឡេងខ្មែរ និងវីដេអូកាត់តរួចសម្រាប់បង្ហោះ។",
-  courses:["content"], pages:["lessons","prompts","tips","posters","slides","keywords","kb"],
+  courses:["content"], pages:["lessons","prompts","tips","posters","edits","slides","keywords","kb"],
   pcats:["រូបភាព · Poster","វីដេអូ","សរសេរ","Slide"], feat:["edit-plan","caption","vid-2d","img-product"], kcats:["មាតិកា"], kextra:["Prompt","Skill","Brand kit","Mood board"],
   kbtags:["មាតិកា"], kbextra:["prompt","color","font"]}
 ],
