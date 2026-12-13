@@ -447,6 +447,10 @@ function posterTile(p, i){
 function start(){
   return `<div class="wrap"><section class="hero" style="padding-bottom:30px"><h1>រៀន AI ហើយធ្វើបានភ្លាម។</h1>
    <p>ជ្រើសផ្លូវរៀនមួយ។ អ្នកនឹងឃើញតែមេរៀន Prompt និងចំណេះដឹងនៃផ្លូវនោះ ដើម្បីផ្តោតបានពេញលេញ។</p></section>
+   <div class="cintro" style="max-width:980px;margin:0 auto 28px"><h2>ហេតុអ្វីរៀនជាមួយ coHub?</h2><ul>
+    <li>មុន៖ ត្រូវរៀនកូដ ឬរចនា រាប់ឆ្នាំ។ ឥឡូវ AI ជួយធ្វើ ហើយអ្នកដឹកនាំការងារ៖ ផែនការ រចនា បង្កើត សាកល្បង និងដាក់ឱ្យប្រើ។</li>
+    <li>AI ខុសបាន។ ដូច្នេះមេរៀននីមួយៗ នៅតែបង្រៀនមូលដ្ឋាន និងពាក្យគន្លឹះដែលអ្នកត្រូវដឹង។</li>
+    <li>យើងស្រាវជ្រាវ សាកផ្ទាល់ ហើយចងក្រងអ្វីដែលធ្វើបានពិត ជាមេរៀនមានគុណភាព ជាមួយក្រុមជួយ ដើម្បីអ្នកសន្សំពេល។</li></ul></div>
    <div class="paths">${L.tracks.map(t => { const cs = tCourses(t); return `<a class="path" href="#t/${t.id}"><div class="art ${t.art}"></div><div class="bd">
      <span class="k">ផ្លូវរៀន</span><h2>${esc(t.name)}</h2><p class="km">${esc(t.km)}</p><p>${esc(t.about)}</p>
      <ul>${cs.map(c => `<li>${esc(c.name)} · ${c.lessons.length} មេរៀន</li>`).join("")}</ul>
@@ -465,6 +469,7 @@ function home(){
    <p>${esc(t.about)}</p>
    <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
    <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat(C.posters.length, "Poster គំរូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
+   ${cs[0] && cs[0].intro ? `<div class="cintro" style="margin-top:28px"><h2>${esc(cs[0].intro.h)}</h2><ul>${cs[0].intro.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
    <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
     <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||"a6"}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
    <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
