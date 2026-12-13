@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!-- Khmer text written by AI: needs native-speaker review -->
+<html lang="km">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psar Mini Mart · ម៉ាស៊ីនគិតលុយ | coHub</title>
+<meta name="description" content="គំរូម៉ាស៊ីនគិតលុយសម្រាប់ហាងលក់ទំនិញតូច៖ ស្វែងរកតាមឈ្មោះ ឬកូដ ស្តុក បញ្ចុះតម្លៃ ប្រាក់អាប់ដុល្លារ និងរៀល វិក្កយបត្រ និងរបាយការណ៍ប្រចាំថ្ងៃ។ ធ្វើដោយ coHub ជាមួយ AI។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fk,"Kantumruy Pro"),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:var(--fe,Outfit),var(--fk,"Kantumruy Pro"),system-ui,sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+img,svg{display:block;max-width:100%}svg{flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.lat{font-family:var(--fe,Outfit),system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.k-lang{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:6px;opacity:.85;white-space:nowrap}
+.k-lang span{opacity:.55}.k-lang span.on{opacity:1;font-weight:700}
+.k-foot{padding:22px 16px 30px;text-align:center;font-size:13px;opacity:.75}
+.k-foot a{font-weight:600}
+.k-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#16161a;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:calc(100vw - 32px);text-align:center}
+.k-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.nw{white-space:nowrap}
+
+:root{--bg:#eef2ee;--card:#fff;--main:#14532d;--accent:#f59e0b;--ink:#10231a;--soft:#5b6b62;--line:#10231a1a;--red:#c2410c}
+.mono{font-family:"IBM Plex Mono","Kantumruy Pro",monospace}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--main);color:#fff;padding:10px max(3vw,14px)}
+.top .b{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.top .b i{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--main);display:grid;place-items:center}
+.top .b b{font:700 20px Outfit,"Kantumruy Pro",sans-serif;display:block;line-height:1.1}
+.top .b span{font-size:13px;opacity:.8}
+.tabs{display:flex;gap:4px;background:#ffffff1a;border-radius:12px;padding:4px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:#fff;font-size:15px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--main);font-weight:700}
+.top .k-lang{color:#fff}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px max(3vw,14px);max-width:1400px;margin-inline:auto;align-items:start}
+.find{display:flex;gap:8px;margin-bottom:10px}
+.find label{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.find input{border:0;outline:0;min-height:50px;width:100%;background:transparent;font-size:17px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.cats button{flex:none;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.cats button[aria-pressed=true]{border-color:var(--main);background:#dcfce7;color:var(--main);font-weight:700}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pr{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:150px;transition:transform .08s}
+.pr:active{transform:scale(.97)}
+.pr .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
+.pr b{font-size:15px;font-weight:600;line-height:1.35}
+.pr .code{font-size:12px;color:var(--soft)}
+.pr .p{margin-top:auto;font:600 19px "IBM Plex Mono","Kantumruy Pro",monospace;color:var(--main)}
+.pr .st{position:absolute;right:10px;top:10px;font-size:12px;padding:2px 8px;border-radius:8px;background:#f1f5f2;color:var(--soft)}
+.pr .st.low{background:#ffedd5;color:var(--red);font-weight:700}
+.pr:disabled{opacity:.45;cursor:not-allowed}
+.bill{background:var(--card);border-radius:20px;border:1.5px solid var(--line);display:flex;flex-direction:column;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}
+.bill h2{font-size:18px;padding:14px 16px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
+.bill h2 button{min-height:36px;border:0;background:transparent;color:var(--red);font-size:14px}
+.lines{padding:6px 16px;flex:none;min-height:120px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln .n{font-weight:600;font-size:15px}
+.ln .s{font:500 14px "IBM Plex Mono","Kantumruy Pro",monospace;text-align:end}
+.ln .q{display:flex;align-items:center;gap:6px}
+.ln .q button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.ln .q b{min-width:22px;text-align:center;font-family:"IBM Plex Mono","Kantumruy Pro",monospace}
+.ln .u{font-size:13px;color:var(--soft);align-self:center;text-align:end}
+.empty{color:var(--soft);text-align:center;padding:30px 0;font-size:15px}
+.pay{padding:12px 16px 16px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.r .mono{font-weight:600}
+.r select,.r input{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:0 10px;width:110px;text-align:end}
+.big{font-size:18px}.big .mono{font-size:26px;color:var(--main)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--main);background:var(--main);color:#fff}
+.cash{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cash label{font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:2px}
+.cash input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);padding:0 10px;font:600 16px "IBM Plex Mono","Kantumruy Pro",monospace;width:100%}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:#f6f8f6;font:500 13px "IBM Plex Mono","Kantumruy Pro",monospace}
+.chg{background:#dcfce7;color:var(--main);border-radius:12px;padding:10px 12px}
+.chg.bad{background:#ffedd5;color:var(--red)}
+.done{min-height:56px;border-radius:14px;border:0;background:var(--accent);color:#10231a;font-size:18px;font-weight:700}
+.done:disabled{opacity:.45;cursor:not-allowed}
+.rep{padding:16px max(3vw,14px);max-width:1100px;margin-inline:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:16px;padding:14px 16px;border:1.5px solid var(--line)}
+.kpi span{font-size:14px;color:var(--soft)}.kpi b{display:block;font:600 24px "IBM Plex Mono","Kantumruy Pro",monospace;color:var(--main)}
+.tbl{background:var(--card);border-radius:16px;border:1.5px solid var(--line);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.num{font-family:"IBM Plex Mono","Kantumruy Pro",monospace;text-align:end}
+.rep h3{margin:20px 0 10px;font-size:18px}
+.rep .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rep .acts button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.rcpt{position:fixed;inset:0;z-index:50;background:#10231a99;display:none;place-items:center;padding:16px}
+.rcpt.on{display:grid}
+.paper{background:#fff;width:min(340px,100%);border-radius:4px;padding:20px 18px;font:500 14px/1.6 "IBM Plex Mono","Kantumruy Pro",monospace;max-height:calc(100dvh - 32px);overflow:auto}
+.paper h3{text-align:center;font-family:Outfit,"Kantumruy Pro",sans-serif;font-size:20px}
+.paper .c{text-align:center;color:var(--soft);font-size:12px}
+.paper hr{border:0;border-top:1px dashed #999;margin:10px 0}
+.paper .r{font-size:14px}
+.paper .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.paper .btns button{min-height:44px;border-radius:10px;border:0;background:var(--main);color:#fff;font-family:"Kantumruy Pro",sans-serif}
+.paper .btns button+button{background:#eee;color:#111}
+.mbar{display:none}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:fixed;left:0;top:0}.paper .btns{display:none}}
+@media(max-width:900px){.pos{grid-template-columns:minmax(0,1fr)}.bill{position:static;max-height:none}.kpis{grid-template-columns:1fr 1fr}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:58px;border-radius:16px;border:0;background:var(--main);color:#fff;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700;box-shadow:0 8px 20px -8px #0007}
+ .mbar.hide{display:none}body{padding-bottom:84px}}
+@media(max-width:480px){.top .b span{display:none}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="b"><i id="lg"></i><div><b id="shop"></b><span id="clock" class="mono"></span></div></div>
+ <div class="tabs" role="tablist"><button type="button" data-view="sell" aria-pressed="true" data-k="លក់" data-e="Sell"></button><button type="button" data-view="rep" aria-pressed="false" data-k="របាយការណ៍" data-e="Report"></button></div><button class="k-lang" type="button" data-ka="ប្តូរភាសា" data-ea="Switch language"><span data-l="km">ខ្មែរ</span>/<span data-l="en" class="lat">EN</span></button></header>
+<main id="sell" class="pos">
+ <section>
+  <div class="find"><label><span id="si"></span><input id="q" type="search" autocomplete="off" data-kp="ស្វែងរកឈ្មោះ ឬកូដ ឧ. 1001" data-ep="Search name or code, e.g. 1001" data-ka="ស្វែងរក" data-ea="Search"></label></div>
+  <div class="cats" id="cats"></div>
+  <div class="prods" id="prods"></div>
+ </section>
+ <aside class="bill" id="bill"></aside>
+</main>
+<main id="rep" class="rep" hidden></main>
+<button class="mbar" type="button" id="mbar"></button>
+<footer class="k-foot"><span data-k="គំរូពី coHub Learn · ទិន្នន័យគំរូទាំងអស់" data-e="A sample from coHub Learn · all data is sample data">គំរូពី coHub Learn · ទិន្នន័យគំរូទាំងអស់</span> · <a href="https://chenglyqin-stack.github.io/cohub-learn/learn/#sites">coHub Learn</a></footer>
+<div class="rcpt" id="rcpt" role="dialog" aria-modal="true"><div class="paper" id="paper"></div></div>
+<script>
+const IC={
+cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/>',
+boba:'<path d="M6 7h12l-1.6 13a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M5 7h14M13 7l2-5"/><circle cx="10" cy="17" r=".9"/><circle cx="13" cy="18" r=".9"/><circle cx="11.5" cy="15" r=".9"/>',
+bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8"/><path d="M9 11c0-3 2-4 2-7M13 11c0-3 2-4 2-7"/>',
+rice:'<path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M6 12a6 4 0 0 1 12 0"/><path d="M9 20h6"/>',
+cake:'<rect x="4" y="11" width="16" height="9" rx="2"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0"/><path d="M12 11V7"/><path d="M12 3.5c1 1 1 2 0 3-1-1-1-2 0-3z"/>',
+bread:'<path d="M5 20V11a4 4 0 0 1-1-7.5C6 2 9 3 12 3s6-1 8 .5A4 4 0 0 1 19 11v9z"/><path d="M9 10v3M13 9v4"/>',
+pizza:'<path d="M12 21 3 6a15 15 0 0 1 18 0z"/><path d="M5 9.5a12 12 0 0 1 14 0"/><circle cx="12" cy="11" r="1.2"/><circle cx="9.5" cy="14" r="1"/><circle cx="14" cy="15.5" r="1"/>',
+skewer:'<path d="M3 21 21 3"/><rect x="7" y="9" width="5" height="5" rx="1.5" transform="rotate(-45 9.5 11.5)"/><rect x="12" y="4" width="5" height="5" rx="1.5" transform="rotate(-45 14.5 6.5)"/>',
+fish:'<path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".9"/>',
+fruit:'<path d="M12 7c-4-2-8 1-8 6 0 5 3 8 5 8 1.3 0 2-.6 3-.6s1.7.6 3 .6c2 0 5-3 5-8 0-5-4-8-8-6z"/><path d="M12 7c0-2 1-4 3-4"/>',
+leaf:'<path d="M5 19C5 9 10 4 20 4c0 10-5 15-15 15z"/><path d="M5 19 13 11"/>',
+plant:'<path d="M7 14h10l-1.5 7h-7z"/><path d="M12 14V8"/><path d="M12 9c0-3-2-5-5-5 0 3 2 5 5 5zM12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/>',
+flower:'<circle cx="12" cy="9" r="2.2"/><path d="M12 6.8a2.6 2.6 0 1 1 2.2-3.6 2.6 2.6 0 1 1 2.3 4.4 2.6 2.6 0 1 1-1.2 4.6 2.6 2.6 0 1 1-4.6 0 2.6 2.6 0 1 1-1.2-4.6A2.6 2.6 0 1 1 9.8 3.2 2.6 2.6 0 0 1 12 6.8z"/><path d="M12 13v8M12 18c-2 0-3-1-4-2"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+charger:'<rect x="7" y="3" width="10" height="9" rx="2"/><path d="M10 3V1M14 3V1M12 12v5a3 3 0 0 1-3 3H7"/><path d="m12.5 5-2 3h3l-2 3"/>',
+watch:'<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 9.5V12l1.5 1.5"/>',
+laptop:'<rect x="5" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 18h19l-1.5-4H4z"/>',
+shirt:'<path d="m8 3-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-1.5 3-4 3S8 5 8 3z"/>',
+bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+shoe:'<path d="M3 17V9l4 1c1 2 3 3 6 3l7 2a2 2 0 0 1 1.5 2v1H3z"/><path d="M3 20h18.5"/><path d="M9 12l1-1.5M12 13l1-1.5"/>',
+gem:'<path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/>',
+bottle:'<path d="M9 2h6v3H9z"/><path d="M8 8a2 2 0 0 1 2-3h4a2 2 0 0 1 2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M8 12h8"/>',
+soap:'<rect x="3" y="10" width="18" height="10" rx="4"/><circle cx="8" cy="6" r="2"/><circle cx="13.5" cy="4.5" r="1.5"/><path d="M7 15h5"/>',
+lipstick:'<rect x="7" y="13" width="10" height="8" rx="1"/><path d="M9 13V8l6-4v9"/>',
+book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9 7h7"/>',
+pen:'<path d="M15 4l5 5L9 20H4v-5z"/><path d="m13 6 5 5"/>',
+camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>',
+film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+home:'<path d="M3 11 12 3l9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+building:'<rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6M7 7h2M7 11h2M7 15h2M17 13h1M17 17h1"/>',
+box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',
+tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+heart:'<path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15.5 12 20 12 20z"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+cart:'<path d="M3 4h2.5l2 11h10.5l2-8H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.4"/>',
+note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 12h7M8.5 16h5"/>',
+pin:'<path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v9"/>',
+wallet:'<path d="M4 7h15a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3"/><circle cx="16.5" cy="13.5" r="1.3"/>',
+chart:'<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+call:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+map:'<path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+send:'<path d="M21 3 3 10.5l7 3 3 7.5z"/><path d="m10 13.5 4-4"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+upload:'<path d="M12 16V5M7 10l5-5 5 5M4 20h16"/>',
+filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+moon:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',
+gift:'<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-3 3-5 3z"/>',
+sparkle:'<path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z"/><path d="M19 15c.3 1.8 1 2.5 2.5 2.8-1.5.3-2.2 1-2.5 2.7-.3-1.7-1-2.4-2.5-2.7 1.5-.3 2.2-1 2.5-2.8z"/>',
+printer:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+plane:'<path d="M2 13.5 22 4l-6 17-4-7z"/><path d="m12 14 10-10"/>',
+dumbbell:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17c0-3 2-5 4.5-5s4.5 2.5 4 5-3 3-4.5 2-3 1-4-2z"/>',
+car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
+ring:'<circle cx="12" cy="14.5" r="6.5"/><path d="m9 8-2-3 2-2h6l2 2-2 3"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+egg:'<path d="M12 3c3.5 0 6.5 6 6.5 10.5A6.5 6.5 0 0 1 5.5 13.5C5.5 9 8.5 3 12 3z"/>',
+ice:'<path d="M8 11a4 4 0 0 1 8 0"/><path d="M7 11h10l-5 11z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+noodle:'<path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M7 12c0-2 1-3 1-6M11 12c0-2 1-3 1-6M15 12c0-2 1-3 1-6"/><path d="m17 2-4 8"/>',
+glass:'<path d="M6 3h12l-1.5 17a1.5 1.5 0 0 1-1.5 1.3H9A1.5 1.5 0 0 1 7.5 20z"/><path d="M6.5 9h11"/>',
+students:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
+heartpulse:'<path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15.5 12 20 12 20z"/><path d="M4 12h4l2-3 2 5 2-2h6"/>'
+};
+const ico=(n,s=24,w=1.8)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||IC.star}</svg>`;
+
+/* ===== កែព័ត៌មានហាងនៅទីនេះ · Edit your shop here ===== */
+const APP="psar-mini-mart";
+const CONFIG={shop:"Psar Mini Mart",rate:4100,lowStock:5,address:["ផ្សារដើមថ្កូវ ភ្នំពេញ (គំរូ)","Doeum Thkov market, Phnom Penh (sample)"]};
+const CATS=[["all","ទាំងអស់","All"],["drink","ភេសជ្ជៈ","Drinks"],["snack","នំ","Snacks"],["food","គ្រឿងទេស","Kitchen"],["home","ប្រើប្រាស់","Household"]];
+/* ទំនិញគំរូ · Sample products: code, price in USD, starting stock */
+const ITEMS=[
+ {code:"1001",cat:"drink",km:"ទឹកសុទ្ធ 500ml",en:"Water 500ml",usd:.25,stock:48,icon:"bottle",c:"#e0f2fe"},
+ {code:"1002",cat:"drink",km:"ភេសជ្ជៈកំប៉ុង",en:"Soft drink can",usd:.6,stock:36,icon:"glass",c:"#fee2e2"},
+ {code:"1003",cat:"drink",km:"ទឹកដោះគោ 1L",en:"Milk 1L",usd:1.75,stock:12,icon:"bottle",c:"#f1f5f9"},
+ {code:"1004",cat:"drink",km:"កាហ្វេកំប៉ុង",en:"Canned coffee",usd:.75,stock:4,icon:"cup",c:"#fde68a"},
+ {code:"2001",cat:"snack",km:"នំបុ័ង",en:"Bread loaf",usd:1,stock:15,icon:"bread",c:"#fef3c7"},
+ {code:"2002",cat:"snack",km:"នំកញ្ចប់",en:"Crisps",usd:.5,stock:30,icon:"bag",c:"#fce7f3"},
+ {code:"2003",cat:"snack",km:"ការ៉េម",en:"Ice cream",usd:.8,stock:20,icon:"ice",c:"#ede9fe"},
+ {code:"3001",cat:"food",km:"អង្ករ 5 គីឡូ",en:"Rice 5kg",usd:5.5,stock:9,icon:"rice",c:"#f5f5f4"},
+ {code:"3002",cat:"food",km:"មីកញ្ចប់",en:"Instant noodles",usd:.3,stock:60,icon:"noodle",c:"#ffedd5"},
+ {code:"3003",cat:"food",km:"ពងមាន់ ១០ គ្រាប់",en:"Eggs x10",usd:1.6,stock:3,icon:"egg",c:"#fef9c3"},
+ {code:"4001",cat:"home",km:"សាប៊ូដុំ",en:"Bar soap",usd:.7,stock:25,icon:"soap",c:"#dcfce7"},
+ {code:"4002",cat:"home",km:"ក្រដាសអនាម័យ",en:"Tissue pack",usd:1.2,stock:18,icon:"box",c:"#e0e7ff"}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ===== ទិន្នន័យរក្សាទុក · Saved data =====
+   នៅលើគេហទំព័រ៖ localStorage (ចុច Refresh ទិន្នន័យនៅដដែល)។
+   On a website this uses localStorage, so data stays after a refresh.
+   (Claude artifact: ask Claude to swap these two functions to its artifact storage.) */
+const MEM={};
+const DB={
+ get(k,d){try{const v=localStorage.getItem(APP+":"+k);return v==null?(k in MEM?MEM[k]:d):JSON.parse(v)}catch(e){return k in MEM?MEM[k]:d}},
+ set(k,v){MEM[k]=v;try{localStorage.setItem(APP+":"+k,JSON.stringify(v))}catch(e){}}
+};
+/* ===== ភាសា · Language (ខ្មែរ / English) ===== */
+const QS=new URLSearchParams(location.search);
+let LANG=["km","en"].includes(QS.get("lang"))?QS.get("lang"):DB.get("lang","km");
+const tt=(km,en)=>LANG==="en"?(en??km):km;
+const T=o=>o==null?"":typeof o==="string"?o:tt(o[0],o[1]);
+function applyLang(){
+ document.documentElement.lang=LANG;
+ $$("[data-k]").forEach(e=>e.textContent=LANG==="en"?e.dataset.e:e.dataset.k);
+ $$("[data-kp]").forEach(e=>e.placeholder=LANG==="en"?e.dataset.ep:e.dataset.kp);
+ $$("[data-ka]").forEach(e=>e.setAttribute("aria-label",LANG==="en"?e.dataset.ea:e.dataset.ka));
+ $$(".k-lang span[data-l]").forEach(s=>s.classList.toggle("on",s.dataset.l===LANG));
+ if(typeof render==="function")render();
+}
+document.addEventListener("click",e=>{if(e.target.closest(".k-lang")){LANG=LANG==="km"?"en":"km";DB.set("lang",LANG);applyLang();}});
+/* ===== លុយ · Money ===== */
+const usd=n=>"$"+(Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const riel=n=>(Math.round(n*(CONFIG.rate||4100)/100)*100).toLocaleString("en-US")+"៛";
+let _tt;function toast(m){let e=$(".k-toast");if(!e){e=document.createElement("div");e.className="k-toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=m;e.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove("on"),1800)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+let stock=DB.get("stock",Object.fromEntries(ITEMS.map(i=>[i.code,i.stock]))), cart=DB.get("cart",[]), sales=DB.get("sales",[]), cat="all", view="sell";
+let st=DB.get("pay",{disc:0,method:"cash",gu:"",gr:""});
+const I=c=>ITEMS.find(i=>i.code===c);
+const nm=i=>tt(i.km,i.en);
+const r2=n=>Math.round(n*100)/100;
+function totals(){const sub=cart.reduce((s,l)=>s+I(l.c).usd*l.q,0);const disc=r2(sub*st.disc/100);const tot=r2(sub-disc);const paid=(+st.gu||0)+(+st.gr||0)/CONFIG.rate;return{sub,disc,tot,paid,chg:r2(paid-tot)}}
+function render(){
+ $("#shop").textContent=CONFIG.shop;
+ $$(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+ $("#sell").hidden=view!=="sell";$("#rep").hidden=view!=="rep";
+ if(view==="sell")drawSell();else drawRep();
+}
+function drawSell(){
+ $("#cats").innerHTML=CATS.map(([v,k,e])=>`<button type="button" data-cat="${v}" aria-pressed="${v===cat}">${tt(k,e)}</button>`).join("");
+ const q=$("#q").value.trim().toLowerCase();
+ const list=ITEMS.filter(i=>(cat==="all"||i.cat===cat)&&(!q||(i.code+i.km+i.en).toLowerCase().includes(q)));
+ $("#prods").innerHTML=list.map(i=>{const s=stock[i.code];return `<button class="pr" type="button" data-add="${i.code}" ${s<=0?"disabled":""}><span class="st ${s<=CONFIG.lowStock?"low":""}">${s<=0?tt("អស់","Out"):tt("ស្តុក","Stock")+" "+s}</span><span class="ic" style="background:${i.c}">${ico(i.icon,24)}</span><b>${esc(nm(i))}</b><span class="code mono">#${i.code}</span><span class="p">${usd(i.usd)}</span></button>`}).join("")||`<p class="empty">${tt("រកមិនឃើញ","Nothing found")}</p>`;
+ const t=totals();
+ $("#bill").innerHTML=`<h2><span>${tt("វិក្កយបត្រ","Current bill")} <span class="mono" style="color:var(--soft);font-size:14px">#${String(sales.length+1).padStart(4,"0")}</span></span>${cart.length?`<button type="button" id="clr">${tt("លុប","Clear")}</button>`:""}</h2>
+ <div class="lines">${cart.length?cart.map((l,k)=>{const i=I(l.c);return `<div class="ln"><span class="n">${esc(nm(i))}</span><span class="s">${usd(i.usd*l.q)}</span><div class="q"><button type="button" data-q="${k}|-1" aria-label="-">${ico("minus",16)}</button><b>${l.q}</b><button type="button" data-q="${k}|1" aria-label="+">${ico("plus",16)}</button></div><span class="u">${usd(i.usd)} / ${tt("មួយ","each")}</span></div>`}).join(""):`<p class="empty">${tt("ចុចទំនិញ ឬវាយកូដ ហើយចុច Enter","Tap a product, or type a code and press Enter")}</p>`}</div>
+ <div class="pay"><div class="r"><span>${tt("សរុបរង","Subtotal")}</span><span class="mono">${usd(t.sub)}</span></div>
+ <div class="r"><label for="disc">${tt("បញ្ចុះតម្លៃ","Discount")}</label><select id="disc">${[0,5,10,15,20].map(d=>`<option value="${d}" ${+st.disc===d?"selected":""}>${d}%</option>`).join("")}</select></div>
+ <div class="r big"><b>${tt("ត្រូវបង់","To pay")}</b><span style="text-align:end"><span class="mono">${usd(t.tot)}</span><br><small class="mono" style="color:var(--soft)">${riel(t.tot)}</small></span></div>
+ <div class="seg"><button type="button" data-m="cash" aria-pressed="${st.method==="cash"}">${tt("សាច់ប្រាក់","Cash")}</button><button type="button" data-m="khqr" aria-pressed="${st.method==="khqr"}">KHQR</button></div>
+ ${st.method==="cash"?`<div class="cash"><label>${tt("ទទួល ដុល្លារ","Got USD")}<input id="gu" inputmode="decimal" value="${esc(st.gu)}"></label><label>${tt("ទទួល រៀល","Got riel")}<input id="gr" inputmode="numeric" value="${esc(st.gr)}"></label></div>
+ <div class="quick">${[1,5,10,20].map(v=>`<button type="button" data-gu="${v}">$${v}</button>`).join("")}<button type="button" data-gr="10000">10,000៛</button><button type="button" data-exact style="font-family:'Kantumruy Pro',sans-serif">${tt("ចំល្មម","Exact")}</button></div>
+ ${t.paid>0&&cart.length?`<div class="chg ${t.chg<0?"bad":""}">${t.chg<0?`${tt("នៅខ្វះ","Still owed")}: <b class="mono">${usd(-t.chg)}</b> · <span class="mono">${riel(-t.chg)}</span>`:`${tt("ប្រាក់អាប់","Change")}: <b class="mono">${usd(t.chg)}</b> ${tt("ឬ","or")} <b class="mono">${riel(t.chg)}</b>`}</div>`:""}`:`<div class="chg">${tt("ឱ្យអតិថិជនស្កេន KHQR ហើយពិនិត្យថាប្រាក់ចូលកម្មវិធីធនាគារ មុនចុចបញ្ចប់","Customer scans KHQR. Check the money arrived in your bank app before you finish")}</div>`}
+ <button class="done" type="button" id="done" ${!cart.length||(st.method==="cash"&&t.chg<0)?"disabled":""}>${tt("បញ្ចប់ការលក់","Complete sale")} · ${usd(t.tot)}</button></div>`;
+ const n=cart.reduce((s,l)=>s+l.q,0);$("#mbar").innerHTML=`<span>${n} ${tt("មុខ","items")} · ${tt("មើលវិក្កយបត្រ","View bill")}</span><span class="mono">${usd(t.tot)}</span>`;$("#mbar").classList.toggle("hide",!n||view!=="sell");
+}
+function todays(){const d=today();return sales.filter(s=>s.day===d)}
+function drawRep(){
+ const T2=todays(),rev=T2.reduce((s,x)=>s+x.tot,0),items=T2.reduce((s,x)=>s+x.lines.reduce((a,l)=>a+l.q,0),0);
+ const cnt={};T2.forEach(s=>s.lines.forEach(l=>cnt[l.c]=(cnt[l.c]||0)+l.q));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const low=ITEMS.filter(i=>stock[i.code]<=CONFIG.lowStock);
+ $("#rep").innerHTML=`<h2 style="font-size:24px;margin-bottom:12px">${tt("របាយការណ៍ថ្ងៃនេះ","Today's report")} <span class="mono" style="font-size:15px;color:var(--soft)">${today()}</span></h2>
+ <div class="kpis"><div class="kpi"><span>${tt("ចំណូល","Revenue")}</span><b>${usd(rev)}</b><small class="mono">${riel(rev)}</small></div><div class="kpi"><span>${tt("ចំនួនវិក្កយបត្រ","Bills")}</span><b>${T2.length}</b></div><div class="kpi"><span>${tt("ទំនិញលក់","Items sold")}</span><b>${items}</b></div><div class="kpi"><span>${tt("លក់ដាច់ជាងគេ","Best seller")}</span><b style="font-size:17px;font-family:inherit">${top?esc(nm(I(top[0])))+" ×"+top[1]:"—"}</b></div></div>
+ <div class="tbl"><table><thead><tr><th>#</th><th>${tt("ម៉ោង","Time")}</th><th>${tt("ទំនិញ","Items")}</th><th>${tt("បង់តាម","Paid by")}</th><th style="text-align:end">${tt("សរុប","Total")}</th><th></th></tr></thead><tbody>${T2.length?T2.slice().reverse().map(s=>`<tr><td class="mono">${s.no}</td><td class="mono">${s.time}</td><td>${s.lines.reduce((a,l)=>a+l.q,0)}</td><td>${s.method==="cash"?tt("សាច់ប្រាក់","Cash"):"KHQR"}</td><td class="num">${usd(s.tot)}</td><td><button type="button" data-rc="${s.no}" style="min-height:36px;border:0;background:none;color:var(--main);font-weight:700">${tt("វិក្កយបត្រ","Receipt")}</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${tt("មិនទាន់មានការលក់ថ្ងៃនេះ","No sales yet today")}</td></tr>`}</tbody></table></div>
+ <h3>${tt("ស្តុកជិតអស់","Low stock")}</h3><div class="tbl"><table><tbody>${low.length?low.map(i=>`<tr><td>${esc(nm(i))}</td><td class="mono">#${i.code}</td><td class="num" style="color:var(--red);font-weight:700">${stock[i.code]}</td><td><button type="button" data-restock="${i.code}" style="min-height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;padding:0 10px">+24 ${tt("បន្ថែមស្តុក","restock")}</button></td></tr>`).join(""):`<tr><td class="empty">${tt("ស្តុកគ្រប់គ្រាន់","All stock is fine")}</td></tr>`}</tbody></table></div>
+ <div class="acts"><button type="button" id="csv">${ico("download",18)} CSV</button><button type="button" id="reset" style="color:var(--red)">${tt("លុបទិន្នន័យគំរូ","Reset sample data")}</button></div>`;
+}
+function addItem(c){if(stock[c]<=0)return;const inCart=cart.filter(l=>l.c===c).reduce((s,l)=>s+l.q,0);if(inCart>=stock[c])return toast(tt("ស្តុកមិនគ្រប់","Not enough stock"));const l=cart.find(x=>x.c===c);l?l.q++:cart.push({c,q:1});DB.set("cart",cart);render()}
+function receipt(s){$("#paper").innerHTML=`<h3>${esc(CONFIG.shop)}</h3><p class="c">${esc(T(CONFIG.address))}</p><p class="c">#${s.no} · ${s.day} ${s.time}</p><hr>${s.lines.map(l=>`<div class="r"><span>${l.q} × ${esc(I(l.c).km)}</span><span>${usd(l.p*l.q)}</span></div>`).join("")}<hr>${s.disc?`<div class="r"><span>${tt("បញ្ចុះ","Discount")} ${s.discP}%</span><span>-${usd(s.disc)}</span></div>`:""}<div class="r" style="font-weight:700"><span>${tt("សរុប","Total")}</span><span>${usd(s.tot)}</span></div><div class="r"><span></span><span>${riel(s.tot)}</span></div>${s.method==="cash"?`<div class="r"><span>${tt("ប្រាក់អាប់","Change")}</span><span>${usd(s.chg)}</span></div>`:`<div class="r"><span>${tt("បង់តាម","Paid by")}</span><span>KHQR</span></div>`}<hr><p class="c">${tt("អរគុណ! សូមអញ្ជើញមកម្តងទៀត","Thank you! Please come again")}</p><div class="btns"><button type="button" id="prt">${tt("បោះពុម្ព","Print")}</button><button type="button" id="rx">${tt("បិទ","Close")}</button></div>`;$("#rcpt").classList.add("on")}
+function complete(){const t=totals();const n=new Date();const s={no:String(sales.length+1).padStart(4,"0"),day:today(),time:n.toTimeString().slice(0,5),lines:cart.map(l=>({c:l.c,q:l.q,p:I(l.c).usd})),discP:+st.disc,disc:t.disc,tot:t.tot,method:st.method,chg:Math.max(0,t.chg)};
+ cart.forEach(l=>stock[l.c]-=l.q);sales.push(s);cart=[];st={disc:0,method:st.method,gu:"",gr:""};DB.set("sales",sales);DB.set("stock",stock);DB.set("cart",cart);DB.set("pay",st);render();receipt(s)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.view){view=d.view;render()}else if(d.cat){cat=d.cat;render()}else if(d.add)addItem(d.add);
+ else if(d.q){const[k,x]=d.q.split("|");if(+x>0)return addItem(cart[k].c);cart[k].q--;if(cart[k].q<1)cart.splice(k,1);DB.set("cart",cart);render()}
+ else if(d.m){st.method=d.m;DB.set("pay",st);render()}
+ else if(d.gu){st.gu=String((+st.gu||0)+ +d.gu);DB.set("pay",st);render()}else if(d.gr){st.gr=String((+st.gr||0)+ +d.gr);DB.set("pay",st);render()}
+ else if("exact" in d){st.gu=String(totals().tot);st.gr="";DB.set("pay",st);render()}
+ else if(b.id==="clr"){cart=[];DB.set("cart",cart);render()}else if(b.id==="done")complete();
+ else if(b.id==="mbar")$("#bill").scrollIntoView({behavior:"smooth"});
+ else if(d.rc)receipt(sales.find(s=>s.no===d.rc));else if(b.id==="rx")$("#rcpt").classList.remove("on");else if(b.id==="prt")print();
+ else if(d.restock){stock[d.restock]+=24;DB.set("stock",stock);render()}
+ else if(b.id==="csv"){const rows=[["no","date","time","items","method","total_usd"],...sales.map(s=>[s.no,s.day,s.time,s.lines.map(l=>l.q+"x"+I(l.c).en).join(" "),s.method,s.tot])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="sales-"+today()+".csv";a.click()}
+ else if(b.id==="reset"){if(confirm(tt("លុបការលក់ និងស្តុកទាំងអស់?","Delete all sales and reset stock?"))){sales=[];cart=[];stock=Object.fromEntries(ITEMS.map(i=>[i.code,i.stock]));DB.set("sales",sales);DB.set("cart",cart);DB.set("stock",stock);render()}}
+});
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="q")drawSell();if(id==="gu"||id==="gr"){st[id]=e.target.value.replace(/[^\d.]/g,"");DB.set("pay",st);const p=e.target.selectionStart;drawSell();const el=$("#"+id);el.focus();try{el.setSelectionRange(p,p)}catch(x){}}if(id==="disc"){st.disc=+e.target.value;DB.set("pay",st);drawSell()}});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const v=e.target.value.trim();const i=ITEMS.find(x=>x.code===v);if(i){addItem(i.code);e.target.value="";drawSell()}}});
+$("#rcpt").addEventListener("click",e=>{if(e.target.id==="rcpt")e.target.classList.remove("on")});
+const tick=()=>$("#clock").textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});tick();setInterval(tick,30000);
+$("#lg").innerHTML=ico("cart",22,2);$("#si").innerHTML=ico("search",20);
+applyLang();
+</script>
+</body>
+</html>
