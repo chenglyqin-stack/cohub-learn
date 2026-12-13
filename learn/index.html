@@ -129,6 +129,23 @@ main{min-height:70vh;padding-bottom:80px}
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.plist{display:grid;gap:22px;margin-top:22px;container-type:inline-size}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:90px}
+.pr.flash{outline:3px solid var(--gin);outline-offset:2px}
+.pr .pim{background:#15120F;display:flex;align-items:center;justify-content:center;min-height:240px}
+.pr .pim img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.pr .pim .art{width:100%;height:100%;min-height:260px;font-size:70px}
+.pr .pin{padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pr .pin h3{margin:0;font-size:21px;line-height:1.4}
+.pr .mt{display:flex;gap:6px;flex-wrap:wrap}
+.pr .how{margin:0;font-size:14px;color:var(--soft)}
+.pr pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.75 "Kantumruy Pro",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:380px;overflow:auto}
+.pr pre mark,.pc pre mark{background:#FBE3C9;color:var(--ink);border-radius:5px;padding:0 3px}
+.pr .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pr .act .cp{min-height:44px;padding:0 20px;font-size:15px}
+.pr .act .btn{min-height:44px}
+.pr .use{font-size:13px;color:var(--soft);margin:0}
+@container (max-width:760px){.pr{grid-template-columns:1fr}.pr .pim{min-height:0}.pr .pin{padding:16px}}
 .masonry{columns:4 260px;column-gap:18px}
 .masonry>*{break-inside:avoid;margin-bottom:18px;display:block}
 .c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;text-align:start;padding:0;width:100%}
@@ -370,9 +387,22 @@ function paintNav(cur){
 const tag = (t, g) => `<span class="pill${g?" g":""}">${esc(t)}</span>`;
 const allPrompts = L.prompts;
 const promptById = id => allPrompts.find(p => p.id === id);
+const hl = t => esc(t).replace(/\[([^\]\n]{1,80})\]/g, "<mark>[$1]</mark>");
 function promptCard(p){
   const locked = !p.free && !member;
-  return `<div class="pc ${locked?"locked":""}"><div class="top"><span>${esc(p.t)} · ${esc(p.tool)}</span>${locked ? `<button class="cp" type="button" data-join>${LOCK} សមាជិក</button>` : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</div><pre>${esc(p.p)}</pre></div>`;
+  return `<div class="pc ${locked?"locked":""}"><div class="top"><span>${esc(p.t)} · ${esc(p.tool)}</span>${locked ? `<button class="cp" type="button" data-join>${LOCK} សមាជិក</button>` : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</div><pre>${hl(p.p)}</pre></div>`;
+}
+/* 一行一个 Prompt：左边效果图，右边 Prompt 全文 + 复制，不用弹窗 */
+function promptRow(p){
+  const locked = !p.free && !member;
+  const im = p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
+  const used = lessonsUsing(p.id);
+  return `<article class="pr" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
+   <div class="pin"><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div><h3>${esc(p.t)}</h3>
+   <p class="how">ចម្លង ហើយប្តូរពាក្យពណ៌ទឹកក្រូចក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p>
+   ${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : `<pre>${hl(p.p)}</pre>`}
+   <div class="act">${locked ? "" : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}${p.demo ? `<a class="btn line" href="${p.demo}" target="_blank" rel="noopener">មើលគំរូពិត ↗</a>` : ""}</div>
+   ${used ? `<p class="use">ប្រើក្នុងមេរៀន៖ ${used}</p>` : ""}</div></article>`;
 }
 function promptTile(p){
   const im = p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
@@ -460,7 +490,7 @@ function lesson(cid, n){
     <h2>ធ្វើជាមួយគ្នា</h2>
     <ol class="steps" style="margin-top:0">${l.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     ${(l.tips||l.mistakes) ? `<div class="tm">${l.tips?`<div class="ok"><h4>✓ គន្លឹះ</h4><ul>${l.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}${l.mistakes?`<div class="no"><h4>✗ កំហុសញឹកញាប់</h4><ul>${l.mistakes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>` : ""}
-    ${ps.length ? `<h2>Prompt សម្រាប់មេរៀននេះ</h2>${ps.map(promptCard).join("")}` : ""}
+    ${ps.length ? `<h2>Prompt សម្រាប់មេរៀននេះ</h2><div class="plist">${ps.map(promptRow).join("")}</div>` : ""}
     <div class="hw"><b>កិច្ចការ</b><br>${esc(l.hw)}</div>
     <div class="pn">${i>0?`<a class="btn line" href="#lesson/${c.id}/${i}">← មេរៀនមុន</a>`:"<span></span>"}${i<c.lessons.length-1?`<a class="btn hub" href="#lesson/${c.id}/${i+2}">មេរៀនបន្ទាប់ →</a>`:""}</div>
    </article>
@@ -501,21 +531,14 @@ document.addEventListener("keydown", e => { const d = document.activeElement?.cl
 
 /* ===== Prompt ===== */
 let pCat = "ទាំងអស់";
-function prompts(){
+function prompts(focus){
+  if (focus && promptById(focus)) pCat = "ទាំងអស់";
   const cats = ["ទាំងអស់", ...new Set(tPrompts().map(p => p.cat))];
   const list = tPrompts().filter(p => pCat==="ទាំងអស់" || p.cat===pCat);
-  return `<div class="wrap"><div class="ptitle"><h1>Prompt ចម្លងបានភ្លាម</h1><p>ចុចកាត ហើយចម្លង។ ប្តូរពាក្យក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p></div>
+  return `<div class="wrap"><div class="ptitle"><h1>Prompt ចម្លងបានភ្លាម</h1><p>មើលលទ្ធផល ចម្លង Prompt ហើយប្តូរពាក្យក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p></div>
    <div class="tabs">${cats.map(c => `<button type="button" data-pcat="${c}" aria-pressed="${c===pCat}">${c}</button>`).join("")}</div>
    <div class="bar"><span class="small">${list.length} Prompt${OPEN_ALL?"":` · <span class="pill g">${LOCK} សមាជិក</span> = សម្រាប់សមាជិក`}</span></div>
-   <div class="masonry">${list.map(promptTile).join("")}</div></div>`;
-}
-function openPrompt(id){
-  const p = promptById(id); if (!p || !shownPrompt(p)) return;
-  const im = p.img ? `<img src="${p.img}" alt="">` : `<div class="art ${p.art||"a1"}" style="width:100%;height:100%;min-height:340px;font-size:90px">${ICON[p.cat]||"AI"}</div>`;
-  const locked = !p.free && !member;
-  modal(`<div class="vw">${im}</div><div class="info"><div class="mt" style="display:flex;gap:6px">${tag(p.cat)}${tag(p.tool,1)}</div><h2>${esc(p.t)}</h2>
-   ${p.demo ? `<a class="btn line" href="${p.demo}" target="_blank" rel="noopener" style="margin-bottom:12px;display:inline-flex">មើលគំរូពិត · Open demo ↗</a>` : ""}${promptCard(p)}${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : ""}
-   <p class="small" style="margin-top:14px">ប្រើក្នុងមេរៀន៖ ${lessonsUsing(p.id) || "—"}</p></div>`);
+   <div class="plist">${list.map(promptRow).join("")}</div></div>`;
 }
 function lessonsUsing(id){
   const out = []; tCourses().forEach(c => c.lessons.forEach((l,i) => { if (l.prompts.includes(id)) out.push(`<a href="#lesson/${c.id}/${i+1}" style="color:var(--hub)">${esc(c.name.split(" ")[0])} ${i+1}</a>`); }));
@@ -616,14 +639,14 @@ document.addEventListener("click", async e => {
   if (d.copy !== undefined) { try { await navigator.clipboard.writeText(d.copy); t.textContent = "បានចម្លង ✓"; } catch { t.textContent = "ចម្លងមិនបាន"; } setTimeout(() => t.textContent = "ចម្លង Prompt", 1600); return; }
   if (d.join !== undefined) { close(); setMember(true); return; }
   if (d.close !== undefined) return close();
-  if (d.openprompt) { e.preventDefault(); return openPrompt(d.openprompt); }
-  if (d.prompt) return openPrompt(d.prompt);
+  if (d.openprompt) { e.preventDefault(); location.hash = "prompts/" + d.openprompt; return; }
+  if (d.prompt) { location.hash = "prompts/" + d.prompt; return; }
   if (d.slide) return openSlide(d.slide);
   if (d.sl) { const [id,k] = d.sl.split("|"); return openSlide(id, +k); }
   if (d.poster) return openPoster(+d.poster);
   if (d.po) { const [i,k] = d.po.split("|"); return openPoster(+i, +k); }
   if (d.go) { location.hash = d.go; return; }
-  if (d.pcat) { pCat = d.pcat; return route(); }
+  if (d.pcat) { pCat = d.pcat; if (location.hash.startsWith("#prompts/")) history.replaceState(null, "", "#prompts"); return route(); }
   if (d.scat) { sCat = d.scat; return route(); }
   if (d.kbcat) { kbCat = d.kbcat; $("#main").innerHTML = kb(); return; }
   if (d.kcat) { kCat = d.kcat; document.querySelectorAll("[data-kcat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kcat===kCat)); return drawKw(); }
@@ -652,7 +675,7 @@ function route(){
   else if (!T()) { html = start(); cur = ""; }
   else if (a === "lessons") html = lessons(b);
   else if (a === "lesson") { html = lesson(b, +c); cur = "lessons"; }
-  else if (a === "prompts") html = prompts();
+  else if (a === "prompts") html = prompts(b);
   else if (a === "slides") html = slides();
   else if (a === "posters") html = posters();
   else if (a === "sites") html = sites();
@@ -661,7 +684,8 @@ function route(){
   else if (a === "search") { html = search(b || ""); cur = ""; }
   else { html = home(); cur = "home"; }
   $("#main").innerHTML = html; paintNav(cur);
-  if (a !== "keywords" || !b) scrollTo(0, 0);
+  if (a === "prompts" && b && document.getElementById("p-"+b)) { const el = document.getElementById("p-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
+  else if (a !== "keywords" || !b) scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { close(); route(); });
 paintMem(); route();
