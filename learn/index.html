@@ -173,6 +173,10 @@ main{min-height:70vh;padding-bottom:80px}
 .pr.vid .pim{background:#FBFAF7}
 .pr.vid .pim img{height:auto;object-fit:contain}
 .subh{margin:44px 0 6px;font-size:22px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.jobs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.jobs span{font-size:15px;color:var(--soft)}
+.jobs b{font:600 17px/1.4 "Outfit","Kantumruy Pro",sans-serif;color:var(--hubdeep,#11514D)}
 @container (max-width:760px){.pr.tall{grid-template-columns:1fr}.pr.tall .pim img{aspect-ratio:auto;height:auto}}
 @container (max-width:760px){.pr{grid-template-columns:1fr}.pr .pim{min-height:0}.pr .pin{padding:16px}}
 .masonry{columns:4 260px;column-gap:18px}
@@ -643,7 +647,7 @@ function openPoster(i, k = 0){
 }
 
 /* ===== 技巧：AI 写代码 · 内容创作 · GitHub Skill/Plugin（数据在 tips.js）===== */
-const TIPTABS = [["code","AI សរសេរកូដ"],["content","បង្កើតមាតិកា"],["skills","Skill & Plugin"]];
+const TIPTABS = [["code","AI សរសេរកូដ"],["content","បង្កើតមាតិកា"],["mix","AI ច្រើនរួមគ្នា"],["skills","Skill & Plugin"]];
 function tips(tab){
   const X = window.TIPS || {code:[],content:[],repos:[]};
   if (!TIPTABS.some(([k]) => k === tab)) tab = T() && T().id === "content" ? "content" : "code";
@@ -658,6 +662,9 @@ function tips(tab){
   if (tab === "skills") body = `<div class="note">Skill និង Plugin ទាំងនេះ មិនមែនជារបស់ coHub ទេ។ ចំនួនផ្កាយ (★) គិតត្រឹមថ្ងៃ ${esc(X.asof)}។ មុនដំឡើង សូមអាន README និង SKILL.md ព្រោះវាអាចដំណើរការកូដលើកុំព្យូទ័ររបស់អ្នក។</div>
      <section class="sec"><div class="hd"><h2>សម្រាប់សរសេរកូដ</h2></div><div class="rgrid">${byStars("code").map(repo).join("")}</div></section>
      <section class="sec"><div class="hd"><h2>សម្រាប់អ្នកបង្កើតមាតិកា</h2></div><div class="rgrid">${byStars("content").map(repo).join("")}</div></section>`;
+  else if (tab === "mix") body = `<div class="note">AI នីមួយៗពូកែរៀងខ្លួន។ ប្រើច្រើនរួមគ្នា ការងារល្អជាង។ កម្មវិធី AI ប្តូរលឿន៖ តារាងនេះគិតត្រឹមខែធ្នូ ២០២៦ ហើយសាកខ្លួនឯងម្តងទៀតជានិច្ច។</div>
+     <section class="sec"><div class="hd"><h2>ការងារណា ប្រើ AI ណា</h2></div><div class="jobs">${(X.jobs||[]).map(([j,a]) => `<div><span>${esc(j)}</span><b>${esc(a)}</b></div>`).join("")}</div></section>
+     <section class="sec"><div class="hd"><h2>របៀបប្រើរួមគ្នា</h2></div><div class="tipg">${(X.mix||[]).map(tipCard).join("")}</div></section>`;
   else body = `<div class="tipg">${X[tab].map(tipCard).join("")}</div>`;
   return `<div class="wrap"><div class="ptitle"><h1>គន្លឹះប្រើ AI</h1><p>គន្លឹះខ្លីៗ ដែលប្រើបានភ្លាម។ ពាក្យក្នុង [ ] ប្តូរជាព័ត៌មានរបស់អ្នក។</p></div>
    <div class="tabs">${TIPTABS.map(([k,x]) => `<button type="button" data-go="tips/${k}" aria-pressed="${k===tab}">${x}</button>`).join("")}</div>${body}</div>`;
