@@ -177,6 +177,7 @@ main{min-height:70vh;padding-bottom:80px}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .jobs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .jobs span{font-size:15px;color:var(--soft)}
+.jobs a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}.jobs a:hover{border-color:var(--hub)}
 .jobs b{font:600 17px/1.4 "Outfit","Kantumruy Pro",sans-serif;color:var(--hubdeep,#11514D)}
 @container (max-width:760px){.pr.tall{grid-template-columns:1fr}.pr.tall .pim img{aspect-ratio:auto;height:auto}}
 @container (max-width:760px){.pr{grid-template-columns:1fr}.pr .pim{min-height:0}.pr .pin{padding:16px}}
@@ -291,6 +292,8 @@ main{min-height:70vh;padding-bottom:80px}
 .kw h3{font:600 24px/1.2 "Outfit","Kantumruy Pro",sans-serif;color:var(--hubdeep)}
 .kw p{margin:8px 0 0}.kw .en{font-size:14px;color:var(--soft)}
 .kw.hl{border-color:var(--gin);box-shadow:0 0 0 3px var(--cocosoft)}
+.kw .ba{display:block;height:auto;width:calc(100% + 36px);max-width:none;margin:-18px -18px 14px;aspect-ratio:6/7;object-fit:cover;border-radius:16px 16px 0 0;background:#FBFAF7}
+.kbba{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:6/7;margin:0 auto;border-radius:16px;border:1px solid var(--line);background:#FBFAF7}
 .sw{display:flex;gap:8px;margin:10px 0}.sw span{height:60px;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:12.5px;color:#fff}
 </style>
 
@@ -622,7 +625,7 @@ function openSlide(id, k = 1){
 /* ===== Poster ===== */
 let pSub = "all";
 const PSUB = [["all","ទាំងអស់"],["sale","ការលក់"],["event","ព្រឹត្តិការណ៍"],["congrats","អបអរសាទរ"],["other","ផ្សេងៗ"]];
-const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: kind === "edit" ? "Claude + ffmpeg" : "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p}, kind === "edit" ? "vid" : "tall");
+const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p}, kind === "edit" ? "vid" : "tall");
 function posters(){
   const S = (window.STYLES || {posters:[]}).posters, list = S.filter(x => pSub === "all" || x.sub === pSub);
   return `<div class="wrap"><div class="ptitle"><h1>Poster គំរូ ចម្លងបាន</h1><p>ចូលចិត្តស្ទីលណា ចម្លង Prompt នោះ ហើយប្តូរ Logo ពណ៌ និងអក្សរក្នុង [ ] ជារបស់អ្នក។ ចុចរូប ដើម្បីបើកគំរូពិត។</p></div>
@@ -634,7 +637,7 @@ function posters(){
 /* ===== 视频剪辑风格：左边原片 → 成片动图，右边 Prompt ===== */
 function edits(){
   const E = (window.STYLES || {edits:[]}).edits;
-  return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ភ្ជាប់វីដេអូ និង SRT របស់អ្នក ហើយប្តូរពាក្យក្នុង [ ]។</p></div>
+  return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ហើយផ្ញើទៅ Claude ជាមួយវីដេអូ និង SRT របស់អ្នក។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>
    <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
    <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></div>`;
 }
@@ -664,6 +667,7 @@ function tips(tab){
      <section class="sec"><div class="hd"><h2>សម្រាប់សរសេរកូដ</h2></div><div class="rgrid">${byStars("code").map(repo).join("")}</div></section>
      <section class="sec"><div class="hd"><h2>សម្រាប់អ្នកបង្កើតមាតិកា</h2></div><div class="rgrid">${byStars("content").map(repo).join("")}</div></section>`;
   else if (tab === "mix") body = `<div class="note">AI នីមួយៗពូកែរៀងខ្លួន។ ប្រើច្រើនរួមគ្នា ការងារល្អជាង។ កម្មវិធី AI ប្តូរលឿន៖ តារាងនេះគិតត្រឹមខែធ្នូ ២០២៦ ហើយសាកខ្លួនឯងម្តងទៀតជានិច្ច។</div>
+     <section class="sec"><div class="hd"><h2>ស្គាល់ AI នីមួយៗ</h2></div><div class="jobs ais">${(X.ais||[]).map(x => x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)} ↗</b><span>${esc(x.d)}</span></a>` : `<div><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div>`).join("")}</div></section>
      <section class="sec"><div class="hd"><h2>ការងារណា ប្រើ AI ណា</h2></div><div class="jobs">${(X.jobs||[]).map(([j,a]) => `<div><span>${esc(j)}</span><b>${esc(a)}</b></div>`).join("")}</div></section>
      <section class="sec"><div class="hd"><h2>របៀបប្រើរួមគ្នា</h2></div><div class="tipg">${(X.mix||[]).map(tipCard).join("")}</div></section>`;
   else body = `<div class="tipg">${X[tab].map(tipCard).join("")}</div>`;
@@ -684,7 +688,8 @@ function sites(){
 
 /* ===== 关键词 ===== */
 let kCat = "ទាំងអស់", kQ = "";
-const kwCard = (k, hl) => `<div class="kw ${hl?"hl":""}" id="kw-${esc(k.k)}"><span class="pill">${esc(k.c)}</span><h3 style="margin-top:8px">${esc(k.k)}</h3><p>${esc(k.km)}</p><p class="en">${esc(k.en)}</p></div>`;
+const kwSlug = k => k.k.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const kwCard = (k, hl) => `<div class="kw ${hl?"hl":""}" id="kw-${esc(k.k)}"><img class="ba" src="../img/keywords/${kwSlug(k)}.webp" alt="ឧទាហរណ៍ មុន និងក្រោយប្រើពាក្យ ${esc(k.k)}" loading="lazy" width="600" height="700" onerror="this.remove()"><span class="pill">${esc(k.c)}</span><h3 style="margin-top:8px">${esc(k.k)}</h3><p>${esc(k.km)}</p><p class="en">${esc(k.en)}</p></div>`;
 function keywords(focus){
   const cats = ["ទាំងអស់", ...new Set(tKeywords().map(k => k.c))];
   if (focus) { kCat = "ទាំងអស់"; kQ = ""; }
@@ -711,7 +716,7 @@ function kb(){
 }
 function kbItem(id){
   const k = L.knowledge.find(x => x.id === id) || L.knowledge[0];
-  return `<div class="wrap" style="max-width:820px"><div class="crumb"><a href="#kb">បណ្ណាល័យចំណេះដឹង</a> · ${esc(k.tag)}</div><h1 style="font-size:clamp(28px,4vw,40px);margin:8px 0 16px">${esc(k.t)}</h1><div class="art ${k.art}" style="border-radius:16px"></div>
+  return `<div class="wrap" style="max-width:820px"><div class="crumb"><a href="#kb">បណ្ណាល័យចំណេះដឹង</a> · ${esc(k.tag)}</div><h1 style="font-size:clamp(28px,4vw,40px);margin:8px 0 16px">${esc(k.t)}</h1><img class="kbba" src="../img/kb/${k.id}.webp" alt="ឧទាហរណ៍ មុន និងក្រោយដឹងរឿងនេះ" width="600" height="700" onerror="this.outerHTML='<div class=&quot;art ${k.art}&quot; style=&quot;border-radius:16px&quot;></div>'">
    ${member ? `<div class="kbb" style="margin-top:18px">${k.body}</div>` : `<div style="position:relative;margin-top:18px;min-height:260px"><div class="kbb" style="filter:blur(6px);user-select:none;opacity:.6">${k.body}</div><div style="position:absolute;inset:0;display:grid;place-items:center"><div class="gate" style="text-align:center;max-width:380px;background:var(--card);border:1px solid var(--line)"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ចូលបណ្ណាល័យនេះដោយឥតគិតថ្លៃ។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div></div></div>`}
    <div class="pn"><a class="btn line" href="#kb">← ត្រឡប់</a></div></div>`;
 }
