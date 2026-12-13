@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coHub Learn</title>
+<meta name="claude:search" content="coHub Learn, a Khmer learning library for making websites, posters, slides and videos with AI. Visitors follow short practical lessons, copy ready-made prompts, browse 112 slide templates and poster samples, look up keywords, and open a members-only knowledge library. Clean paper-white layout with teal and ginger accents, like a design inspiration site.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Kantumruy+Pro:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* coHub brand kit v1 · paper 60 · teal + ink 30 · ginger 10 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFAF7,#15120F);--card:light-dark(#FFFFFF,#1E1915);--ink:light-dark(#241B17,#F1EBE4);--soft:light-dark(#6B5F57,#A89C92);
+ --line:light-dark(#E6E0D8,#332B26);--hub:light-dark(#1E7A74,#5CC2B8);--on:light-dark(#FFFFFF,#15120F);--hubsoft:light-dark(#DCEFEC,#163A37);
+ --hubdeep:light-dark(#11514D,#9ADDD5);--gin:light-dark(#D67A34,#E8955A);--gindeep:light-dark(#A8551C,#F2B98A);--cocosoft:light-dark(#FBE8D8,#3B2516);--fur:#583D2C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.35;font-family:"Outfit","Kantumruy Pro",sans-serif;font-weight:700}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gin);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+.small{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 更新条 -->
+<style>
+.tick{background:var(--hubsoft);color:var(--hubdeep);display:flex;align-items:center;height:36px;font-size:14px;overflow:hidden;border-top:4px solid;border-image:linear-gradient(90deg,#1E7A74 0 60%,#D67A34 60% 80%,#583D2C 80%) 1}
+.tick b{background:var(--hub);color:var(--on);height:100%;display:flex;align-items:center;padding:0 16px;flex:none;font-weight:500}
+.tick .run{flex:1;overflow:hidden;white-space:nowrap}
+.tick .run div{display:inline-flex;gap:56px;padding-left:24px;animation:tk 40s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tick button{flex:none;border:0;background:transparent;padding:0 14px;height:100%}
+</style>
+<div class="tick" id="tick"><b>ថ្មីៗ</b><div class="run"><div id="tickRun"></div></div><button type="button" id="tickX" aria-label="Close updates">✕</button></div>
+
+<!-- 导航 -->
+<style>
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.logo .wm{font:600 22px/1 "Outfit",sans-serif;letter-spacing:-.01em}.logo .wm b{font-weight:600;color:var(--hub)}
+.logo small{font-size:13px;color:var(--soft);border-inline-start:1px solid var(--line);padding-inline-start:9px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+nav a:hover{background:var(--hubsoft)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.mem{margin-inline-start:auto;flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500;white-space:nowrap}
+.mem.on{background:var(--hub);color:var(--on)}
+.trk{flex:none;text-decoration:none;font-size:13.5px;line-height:1.4;padding:6px 12px;border-radius:999px;background:var(--hubsoft);color:var(--hubdeep);white-space:nowrap}.trk[hidden]{display:none}
+.trk span{color:var(--soft);margin-inline-start:6px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.path:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px #241B1766}
+.path .art{height:170px}.path .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.path .k{font:600 12px "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gindeep)}
+.path h2{font:600 clamp(28px,3.6vw,38px)/1.2 "Outfit","Kantumruy Pro",sans-serif;margin:0}
+.path .km{color:var(--hubdeep);font-weight:500;margin:0}.path p{margin:0;color:var(--soft)}
+.path ul{margin:6px 0 10px;padding-left:20px;display:grid;gap:4px}
+.path .nums{display:flex;gap:22px;margin:4px 0 14px}.path .nums b{display:block;font:600 26px/1.1 "Outfit",sans-serif;color:var(--ink)}.path .nums span{font-size:13px;color:var(--soft)}
+.path .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
+@media(max-width:980px){header .wrap{flex-wrap:wrap;height:auto;padding-block:10px;row-gap:8px}nav{order:3;width:100%}.logo small{display:none}}
+</style>
+<header><div class="wrap">
+ <a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span class="wm"><b>co</b>Hub</span><small>Learn</small></a>
+ <a class="trk" id="trk" href="#start" hidden></a>
+ <nav id="nav" aria-label="Sections"></nav>
+ <button class="mem" id="mem" type="button">ចូលជាសមាជិក</button>
+</div></header>
+
+<!-- 通用样式 -->
+<style>
+main{min-height:70vh;padding-bottom:80px}
+.hero{text-align:center;padding:clamp(40px,7vw,90px) 0 24px}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero p{color:var(--soft);font-size:18px;margin:12px auto 0;max-width:36em}
+.search{display:flex;align-items:center;gap:10px;max-width:640px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 10px 30px -18px #241B1740}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;min-height:44px;color:var(--ink);outline:0}
+.search kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--soft)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin-top:30px}
+.stats div{text-align:center}.stats b{display:block;font:600 34px/1.1 "Outfit",sans-serif}.stats span{font-size:14px;color:var(--soft)}
+.ptitle{text-align:center;padding:clamp(34px,5vw,64px) 0 8px}
+.ptitle h1{font-size:clamp(30px,4.4vw,48px)}
+.ptitle p{color:var(--soft);margin:8px auto 0;max-width:40em}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:26px 0 22px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:transparent;padding:10px 0;white-space:nowrap;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:500}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-6px 0 18px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 11px;border-radius:999px;background:var(--hubsoft);color:var(--hubdeep)}
+.pill.g{background:var(--cocosoft);color:var(--gindeep)}
+.sec{margin-top:54px}
+.sec .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.sec .hd h2{font-size:26px}
+.sec .hd a{color:var(--hub);font-weight:500;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:500;text-decoration:none}
+.btn.ink{background:var(--ink);color:var(--bg)}.btn.hub{background:var(--hub);color:var(--on)}.btn.line{background:transparent;border:1px solid var(--line)}
+.empty{color:var(--soft);padding:40px 0;text-align:center}
+.lockico{display:inline-block;width:12px;height:12px}
+</style>
+
+<!-- 卡片网格 -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.masonry{columns:4 260px;column-gap:18px}
+.masonry>*{break-inside:avoid;margin-bottom:18px;display:block}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;text-align:start;padding:0;width:100%}
+.c:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px #241B1766}
+.c .im{position:relative;background:var(--hubsoft)}
+.c .im img{display:block;width:100%;height:auto}
+.c .im.r169{aspect-ratio:16/9}.c .im.r169 img{height:100%;object-fit:cover}
+.c .lk{position:absolute;top:10px;right:10px;background:#241B17cc;color:#FBFAF7;font-size:12.5px;padding:3px 10px;border-radius:999px;display:flex;gap:5px;align-items:center}
+.c .bd{padding:13px 15px 15px}
+.c h3{font-size:17px;line-height:1.45}
+.c .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.art{height:150px;display:grid;place-items:center;font:600 46px "Outfit",sans-serif;color:#FBFAF7}
+.a1{background:linear-gradient(135deg,#1E7A74 0 50%,#241B17 50%)}
+.a2{background:repeating-linear-gradient(0deg,#11514D 0 18px,#1E7A74 18px 36px)}
+.a3{background:linear-gradient(90deg,#F0B670 0 60%,#1E7A74 60% 90%,#D67A34 90%)}
+.a4{background:#583D2C}
+.a5{background:radial-gradient(circle at 30% 50%,#D67A34 0 22%,transparent 23%),radial-gradient(circle at 70% 50%,#1E7A74 0 22%,transparent 23%),#DCEFEC}
+.a6{background:conic-gradient(from 45deg,#241B17,#1E7A74,#583D2C,#D67A34,#241B17)}
+</style>
+
+<!-- 课程 -->
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.lc{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;transition:border-color .2s}
+.lc:hover{border-color:var(--hub)}
+.lc b{font:600 30px/1 "Outfit",sans-serif;color:var(--gin)}
+.lc h3{font-size:17px;line-height:1.45}.lc p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:20px}
+.crumb{font-size:14px;color:var(--soft);margin-top:30px}.crumb a{color:var(--hub);text-decoration:none}
+.lesson h1{font-size:clamp(28px,4vw,42px);margin:8px 0 10px}
+.lesson .goal{font-size:19px;color:var(--soft);margin:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:26px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--hub);color:var(--on);display:grid;place-items:center;font:600 18px "Outfit",sans-serif}
+.lesson h2{font-size:22px;margin:30px 0 12px}
+.hw{background:var(--fur);color:#FBFAF7;border-radius:16px;padding:18px 22px;margin-top:30px}.hw b{color:#F0B670}
+.side{position:sticky;top:110px;align-self:start;display:grid;gap:14px}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.side h4{margin:0 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{text-decoration:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+@media(max-width:900px){.lesson{grid-template-columns:1fr}.side{position:static}}
+/* 课内幻灯片 · tips · 常见错误 */
+.deck{margin:26px 0 0;border-radius:18px;overflow:hidden;background:#241B17;color:#FBFAF7;outline:none}
+.deck .sl{display:none;aspect-ratio:16/9;padding:clamp(22px,4.5vw,54px);flex-direction:column;justify-content:center;gap:14px;position:relative}
+.deck .sl.on{display:flex}
+.deck .sl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gin)}
+.deck .sl h3{font-size:clamp(22px,3.2vw,36px);line-height:1.4;color:#FBFAF7;margin:0}
+.deck .sl p{margin:0;font-size:clamp(16px,1.9vw,21px);color:#E8DCCF}
+.deck .sl ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.deck .sl li{font-size:clamp(15px,1.8vw,20px);line-height:1.6;padding-left:22px;position:relative}
+.deck .sl li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:9px;border-radius:50%;background:#F0B670}
+.deck .sl pre{margin:0;background:#FBFAF712;border:1px solid #FBFAF722;border-radius:12px;padding:14px 16px;white-space:pre-wrap;font:400 clamp(13px,1.6vw,17px)/1.8 "JetBrains Mono","Kantumruy Pro",monospace;color:#F0E6DA}
+.deck .sl.cover{background:linear-gradient(135deg,#11514D,#1E7A74 55%,#241B17);align-items:flex-start}
+.deck .sl.cover h3{font-size:clamp(34px,6vw,64px)}
+.deck .sl.cover .k{font:600 13px "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F0B670}
+.deck .sl .big{font-size:clamp(24px,3.6vw,40px);line-height:1.5;font-weight:700;color:#F0B670}
+.dkbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#2F241E;color:#E8DCCF;font-size:14px}
+.dkbar button{min-width:44px;min-height:40px;border-radius:999px;border:1px solid #FBFAF733;background:transparent;color:#FBFAF7;font-size:18px}
+.dkbar button:disabled{opacity:.3}
+.dkbar .dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dkbar .dots button{min-width:0;min-height:0;width:9px;height:9px;padding:0;border:0;background:#FBFAF744}
+.dkbar .dots button[aria-current=true]{background:#F0B670;width:22px}
+.dkbar .n{font:500 13px "JetBrains Mono",monospace;min-width:44px;text-align:center}
+@media(max-width:600px){.deck .sl{aspect-ratio:auto;min-height:300px}}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.tm div{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.tm h4{margin:0 0 8px;font-size:15px}.tm ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.tm .ok h4{color:var(--hub)}.tm .no h4{color:var(--gindeep)}
+@media(max-width:700px){.tm{grid-template-columns:1fr}}
+.kbl{display:grid;gap:8px}.kbl a{display:block;text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--hubsoft);color:var(--hubdeep);font-size:14.5px;line-height:1.5}
+/* 知识库正文 */
+.kbb h3{font-size:19px;margin:26px 0 10px}
+.kbb table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.kbb th,.kbb td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+.kbb th{background:var(--hubsoft);color:var(--hubdeep);font-weight:500}
+.kbb pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font:400 15px/1.8 "Kantumruy Pro",sans-serif}
+.kbb code{font:500 13.5px "JetBrains Mono",monospace;background:var(--cocosoft);color:var(--gindeep);padding:1px 6px;border-radius:6px}
+.kbb .note{border-left:4px solid var(--gin);background:var(--cocosoft);padding:12px 16px;border-radius:0 12px 12px 0}
+.kbb li{margin:4px 0}
+</style>
+
+<!-- Prompt 卡和关键词 -->
+<style>
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:var(--hubsoft);color:var(--hubdeep);font-size:14px}
+.pc pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.75 "Kantumruy Pro",sans-serif;background:var(--card)}
+.cp{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;flex:none}
+.locked pre{filter:blur(5px);user-select:none}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.kw{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kw h3{font:600 24px/1.2 "Outfit","Kantumruy Pro",sans-serif;color:var(--hubdeep)}
+.kw p{margin:8px 0 0}.kw .en{font-size:14px;color:var(--soft)}
+.kw.hl{border-color:var(--gin);box-shadow:0 0 0 3px var(--cocosoft)}
+.sw{display:flex;gap:8px;margin:10px 0}.sw span{height:60px;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:12.5px;color:#fff}
+</style>
+
+<!-- 弹窗 -->
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:#241B17b3;display:none;place-items:center;padding:20px}
+.ov.open{display:grid}
+.modal{background:var(--card);border-radius:20px;width:min(1100px,100%);max-height:calc(100svh - 40px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);position:relative}
+.modal .vw{background:#15120F;display:grid;place-items:center;position:relative;min-height:300px}
+.modal .vw img{max-width:100%;max-height:calc(100svh - 40px);display:block}
+.modal .info{padding:28px;overflow:auto;max-height:calc(100svh - 40px)}
+.modal .info h2{font-size:24px;margin:8px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);z-index:2;box-shadow:0 4px 14px #0003}
+.nav2{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#FBFAF7e6;color:#241B17;font-size:20px}
+.nav2.l{left:12px}.nav2.r{right:12px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.strip button{flex:none;width:96px;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;background:none}
+.strip button[aria-current=true]{border-color:var(--hub)}
+.strip img{display:block;width:100%}
+.gate{background:var(--cocosoft);border-radius:14px;padding:16px;margin-top:14px}
+.gate b{display:block;margin-bottom:6px}
+@media(max-width:820px){.modal{grid-template-columns:1fr;overflow:auto}.modal .vw img{max-height:50svh}.modal .info{max-height:none}}
+</style>
+
+<main id="main"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--hub);text-decoration:none}
+</style>
+<footer><div class="wrap"><span>© 2026 coHub · ភ្នំពេញ · រៀន AI ជាភាសាខ្មែរ ម្តងមួយជំហាន</span><span><a href="../index.html">គេហទំព័រ coHub</a> · <a href="https://t.me/coHubkh">Telegram</a></span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script src="content.js"></script>
+<script src="catalog.js"></script>
+<script>
+{
+const L = window.LEARN, C = window.CATALOG;
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LOCK = '<svg class="lockico" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+const FREE_SLIDES = 4;   /* 非会员每套 Slide 可看的页数 */
+/* 本地运行：如果电脑上没有 ppt_previews/ 或 posters/ 文件夹，图片自动改从线上网站读取 */
+const REMOTE = "https://chenglyqin-stack.github.io/coHub/";
+document.addEventListener("error", e => {
+  const im = e.target;
+  if (im.tagName !== "IMG" || im.dataset.remote) return;
+  const src = im.getAttribute("src") || "";
+  if (!src.startsWith("../")) return;
+  im.dataset.remote = "1"; im.src = REMOTE + src.slice(3);
+}, true);
+const ICON = {"Vibe Coding":"{ }","គេហទំព័រ":"</>","វីដេអូ":"▶","រូបភាព · Poster":"Aa","Slide":"▭","សរសេរ":"¶"};
+
+/* ===== 会员（原型：外观锁） ===== */
+/* OPEN_ALL = true：所有内容对所有人开放（不分会员）。以后要恢复会员锁，改成 false 即可。
+   OPEN_ALL = true: everything is open to everyone. Set to false later to bring back the member locks. */
+const OPEN_ALL = true;
+let member = OPEN_ALL;
+if (!OPEN_ALL) { try { member = localStorage.getItem("cohub-member") === "1"; } catch {} }
+const setMember = v => { member = v; try { localStorage.setItem("cohub-member", v ? "1" : "0"); } catch {} paintMem(); route(); };
+function paintMem(){ $("#mem").textContent = member ? "សមាជិក ✓" : "ចូលជាសមាជិក"; $("#mem").classList.toggle("on", member); }
+$("#mem").addEventListener("click", () => setMember(!member));
+if (OPEN_ALL) $("#mem").style.display = "none";
+
+/* ===== 两条学习路线（tracks，定义在 content.js）：选一条后，只显示这条路线的内容 ===== */
+let track = null;
+try { track = localStorage.getItem("cohub-track"); } catch {}
+if (!L.tracks.some(t => t.id === track)) track = null;
+const T = () => L.tracks.find(t => t.id === track);
+const trackOfCourse = cid => L.tracks.find(t => t.courses.includes(cid));
+const tCourses = (t = T()) => L.courses.filter(c => t.courses.includes(c.id));
+const tLessons = (t = T()) => tCourses(t).flatMap(c => c.lessons);
+const tPrompts = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.prompts)); return L.prompts.filter(p => t.pcats.includes(p.cat) || used.has(p.id)); };
+const tKeywords = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.kw)); return L.keywords.filter(k => t.kcats.includes(k.c) || t.kextra.includes(k.k) || used.has(k.k)); };
+const tKnowledge = (t = T()) => { const used = new Set(tLessons(t).flatMap(l => l.kb || [])); return L.knowledge.filter(k => t.kbtags.includes(k.tag) || t.kbextra.includes(k.id) || used.has(k.id)); };
+const has = pg => !!T() && T().pages.includes(pg);
+function setTrack(id){
+  if (!L.tracks.some(t => t.id === id) || id === track) return;
+  track = id; try { localStorage.setItem("cohub-track", id); } catch {}
+  pCat = "ទាំងអស់"; kCat = "ទាំងអស់"; kbCat = "ទាំងអស់"; kQ = "";
+  paintTick();
+}
+
+/* ===== 更新条 ===== */
+function paintTick(){
+  const run = $("#tickRun"); if (!run) return;
+  const u = L.updates.map(x => typeof x === "string" ? {t:x} : x).filter(x => !track || !x.track || x.track === track).map(x => x.t);
+  run.innerHTML = [...u, ...u].map(t => `<span>${esc(t)}</span>`).join("");
+}
+paintTick();
+$("#tickX").addEventListener("click", () => $("#tick").remove());
+
+/* ===== 导航 ===== */
+const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["slides","Slide"],["posters","Poster"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
+function paintNav(cur){
+  const t = T(), pages = t ? ["home", ...t.pages] : [];
+  $("#nav").innerHTML = NAV.filter(([h]) => pages.includes(h)).map(([h,x]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${x}</a>`).join("");
+  const k = $("#trk"); k.hidden = !t;
+  if (t) { k.innerHTML = `${esc(t.name)}<span>ប្តូរផ្លូវ ⇄</span>`; k.setAttribute("aria-label", `ផ្លូវរៀន ${t.name}៖ ចុចដើម្បីប្តូរ`); }
+}
+
+/* ===== 小部件 ===== */
+const tag = (t, g) => `<span class="pill${g?" g":""}">${esc(t)}</span>`;
+const allPrompts = L.prompts;
+const promptById = id => allPrompts.find(p => p.id === id);
+function promptCard(p){
+  const locked = !p.free && !member;
+  return `<div class="pc ${locked?"locked":""}"><div class="top"><span>${esc(p.t)} · ${esc(p.tool)}</span>${locked ? `<button class="cp" type="button" data-join>${LOCK} សមាជិក</button>` : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</div><pre>${esc(p.p)}</pre></div>`;
+}
+function promptTile(p){
+  const im = p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
+  return `<button class="c" type="button" data-prompt="${p.id}"><div class="im">${im}${!p.free && !member ? `<span class="lk">${LOCK}សមាជិក</span>` : ""}</div>
+   <div class="bd"><h3>${esc(p.t)}</h3><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div></div></button>`;
+}
+const slideImg = (s, i) => `../ppt_previews/${s.id}/s_${String(i).padStart(2,"0")}.jpg`;
+function slideTile(s){
+  return `<button class="c" type="button" data-slide="${s.id}"><div class="im r169"><img src="${slideImg(s,1)}" alt="" loading="lazy"></div>
+   <div class="bd"><h3>${esc(s.n)}</h3><div class="mt">${tag(s.c)}<span class="pill g">${s.s} ទំព័រ</span></div></div></button>`;
+}
+function posterTile(p, i){
+  return `<button class="c" type="button" data-poster="${i}"><div class="im"><img src="${p.th[0]}" alt="" loading="lazy"></div>
+   <div class="bd"><h3>${esc(p.t)}</h3><div class="mt">${tag(p.c)}${p.img.length>1?`<span class="pill g">${p.img.length} សន្លឹក</span>`:""}</div></div></button>`;
+}
+
+/* ===== 开始页：选择学习路线 ===== */
+function start(){
+  return `<div class="wrap"><section class="hero" style="padding-bottom:30px"><h1>រៀន AI ហើយធ្វើបានភ្លាម។</h1>
+   <p>ជ្រើសផ្លូវរៀនមួយ។ អ្នកនឹងឃើញតែមេរៀន Prompt និងចំណេះដឹងនៃផ្លូវនោះ ដើម្បីផ្តោតបានពេញលេញ។</p></section>
+   <div class="paths">${L.tracks.map(t => { const cs = tCourses(t); return `<a class="path" href="#t/${t.id}"><div class="art ${t.art}"></div><div class="bd">
+     <span class="k">ផ្លូវរៀន</span><h2>${esc(t.name)}</h2><p class="km">${esc(t.km)}</p><p>${esc(t.about)}</p>
+     <ul>${cs.map(c => `<li>${esc(c.name)} · ${c.lessons.length} មេរៀន</li>`).join("")}</ul>
+     <div class="nums"><div><b>${tLessons(t).length}</b><span>មេរៀន</span></div><div><b>${tPrompts(t).length}</b><span>Prompt</span></div><div><b>${tKnowledge(t).length}</b><span>អត្ថបទបណ្ណាល័យ</span></div></div>
+     <span class="btn hub">ចាប់ផ្តើម ${esc(t.name)} →</span></div></a>`; }).join("")}</div>
+   <p class="small" style="text-align:center;margin-top:22px">អាចប្តូរផ្លូវរៀនពេលណាក៏បាន ពីប៊ូតុងនៅខាងលើ។</p></div>`;
+}
+
+/* ===== 路线首页 ===== */
+function home(){
+  if (!T()) return start();
+  const t = T(), cs = tCourses(), ps = tPrompts();
+  const pics = [...ps.filter(p => p.img), ...ps.filter(p => !p.img)].slice(0, 4);
+  const stat = (n, x) => `<div><b>${n}</b><span>${x}</span></div>`;
+  return `<div class="wrap"><section class="hero"><p class="small" style="margin:0 auto 6px;color:var(--gindeep);font-weight:500">ផ្លូវរៀន</p><h1>${esc(t.name)}</h1>
+   <p>${esc(t.about)}</p>
+   <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
+   <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat(C.posters.length, "Poster គំរូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
+   <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
+    <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||(c.id==="web"?"a1":"a6")}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
+   <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
+   ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${C.posters.slice(0,4).map(posterTile).join("")}</div></section>` : ""}
+   ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
+   ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide"><a class="c" href="#sites"><div class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></div><div class="bd"><h3>Kafe Mlob · ហាងកាហ្វេប្រណីត</h3><div class="mt">${tag("ចលនារំកិល")}${tag("Telegram")}${tag("KHQR",1)}</div></div></a></div></section>` : ""}
+   </div>`;
+}
+
+/* ===== 搜索 ===== */
+function search(q){
+  q = q.trim().toLowerCase();
+  const hit = s => String(s).toLowerCase().includes(q);
+  const ps = tPrompts().filter(p => hit(p.t+p.cat+p.tool+p.p));
+  const ks = tKeywords().filter(k => hit(k.k+k.km+k.en));
+  const kb2 = tKnowledge().filter(k => hit(k.t+k.tag+k.body.replace(/<[^>]+>/g," ")));
+  const ss = has("slides") ? C.slides.filter(s => hit(s.n+s.c)) : [];
+  const ls = []; tCourses().forEach(c => c.lessons.forEach((l,i) => { if (hit(l.t+l.goal+l.steps.join(" ")+(l.tips||[]).join(" ")+(l.slides||[]).map(x=>x.h+(x.b||[]).join(" ")).join(" "))) ls.push([c,l,i]); }));
+  const po = has("posters") ? C.posters.map((p,i)=>[p,i]).filter(([p]) => hit(p.t+p.tag+p.c)) : [];
+  const n = ps.length+ks.length+kb2.length+ss.length+ls.length+po.length;
+  return `<div class="wrap"><div class="ptitle"><h1>លទ្ធផល «${esc(q)}»</h1><p>${n} លទ្ធផល</p></div>
+   ${ls.length?`<section class="sec"><div class="hd"><h2>មេរៀន</h2></div><div class="lgrid">${ls.map(([c,l,i])=>lessonCard(c,l,i)).join("")}</div></section>`:""}
+   ${ps.length?`<section class="sec"><div class="hd"><h2>Prompt</h2></div><div class="grid">${ps.map(promptTile).join("")}</div></section>`:""}
+   ${ks.length?`<section class="sec"><div class="hd"><h2>ពាក្យគន្លឹះ</h2></div><div class="kgrid">${ks.map(kwCard).join("")}</div></section>`:""}
+   ${kb2.length?`<section class="sec"><div class="hd"><h2>បណ្ណាល័យ</h2></div><div class="kbl">${kb2.map(k=>`<a href="#kb/${k.id}">${esc(k.t)}</a>`).join("")}</div></section>`:""}
+   ${po.length?`<section class="sec"><div class="hd"><h2>Poster</h2></div><div class="grid">${po.map(([p,i])=>posterTile(p,i)).join("")}</div></section>`:""}
+   ${ss.length?`<section class="sec"><div class="hd"><h2>Slide</h2></div><div class="grid">${ss.map(slideTile).join("")}</div></section>`:""}
+   ${n?"":`<p class="empty">រកមិនឃើញក្នុងផ្លូវ ${esc(T().name)}។ សាកពាក្យផ្សេង។</p>`}</div>`;
+}
+
+/* ===== 课程 ===== */
+const lessonCard = (c,l,i) => `<a class="lc" href="#lesson/${c.id}/${i+1}"><b>${i+1}</b><div><h3>${esc(l.t)}</h3><p>${esc(l.goal)}</p></div></a>`;
+function lessons(cid){
+  const c = tCourses().find(x => x.id === cid) || tCourses()[0];
+  return `<div class="wrap"><div class="ptitle"><h1>មេរៀន</h1><p>មេរៀននីមួយៗ ចាប់ផ្តើមធ្វើភ្លាម។ ទ្រឹស្តីមានក្នុងបណ្ណាល័យ សម្រាប់អ្នកចង់ដឹងបន្ថែម។</p></div>
+   <div class="tabs">${tCourses().map(x => `<button type="button" data-go="lessons/${x.id}" aria-pressed="${x.id===c.id}">${esc(x.name)}</button>`).join("")}</div>
+   <div class="lgrid">${c.lessons.map((l,i) => lessonCard(c,l,i)).join("")}</div></div>`;
+}
+function lesson(cid, n){
+  const c = L.courses.find(x => x.id === cid) || L.courses[0];
+  const i = Math.min(c.lessons.length, Math.max(1, n)) - 1, l = c.lessons[i];
+  const ps = l.prompts.map(promptById).filter(Boolean);
+  return `<div class="wrap"><div class="crumb"><a href="#lessons/${c.id}">${esc(c.name)}</a> · មេរៀនទី ${i+1}</div>
+   <div class="lesson"><article>
+    <h1>${esc(l.t)}</h1><p class="goal">${esc(l.goal)}</p>
+    ${l.slides && l.slides.length ? deck(l.slides, `មេរៀនទី ${i+1}`, c.name.split(" · ")[0]) : ""}
+    <h2>ធ្វើជាមួយគ្នា</h2>
+    <ol class="steps" style="margin-top:0">${l.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    ${(l.tips||l.mistakes) ? `<div class="tm">${l.tips?`<div class="ok"><h4>✓ គន្លឹះ</h4><ul>${l.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}${l.mistakes?`<div class="no"><h4>✗ កំហុសញឹកញាប់</h4><ul>${l.mistakes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>` : ""}
+    ${ps.length ? `<h2>Prompt សម្រាប់មេរៀននេះ</h2>${ps.map(promptCard).join("")}` : ""}
+    <div class="hw"><b>កិច្ចការ</b><br>${esc(l.hw)}</div>
+    <div class="pn">${i>0?`<a class="btn line" href="#lesson/${c.id}/${i}">← មេរៀនមុន</a>`:"<span></span>"}${i<c.lessons.length-1?`<a class="btn hub" href="#lesson/${c.id}/${i+2}">មេរៀនបន្ទាប់ →</a>`:""}</div>
+   </article>
+   <aside class="side">
+    ${l.kw.length ? `<div class="box"><h4>ពាក្យគន្លឹះ</h4><div class="chips">${l.kw.map(k => `<a href="#keywords/${encodeURIComponent(k)}" class="pill">${esc(k)}</a>`).join("")}</div></div>` : ""}
+    <div class="box"><h4>ចង់ដឹងស៊ីជម្រៅ?</h4>${(l.kb||[]).map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).length ? `<div class="kbl" style="margin-bottom:10px">${l.kb.map(id => L.knowledge.find(k => k.id===id)).filter(Boolean).map(k => `<a href="#kb/${k.id}">${member?"":LOCK+" "}${esc(k.t)}</a>`).join("")}</div>` : `<p class="small" style="margin:0 0 10px">ទ្រឹស្តីខ្លីៗ${OPEN_ALL?"":" សម្រាប់សមាជិក"}។</p>`}<a class="btn line" href="#kb">បណ្ណាល័យចំណេះដឹង</a></div>
+    ${c.id==="web" ? `<div class="box"><h4>គំរូពិត</h4><a href="#sites" class="c" style="border:0"><div class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></div></a></div>` : ""}
+   </aside></div></div>`;
+}
+
+/* ===== 课内幻灯片 ===== */
+function deck(sl, label, course){
+  const one = (s, j) => `<div class="sl${s.cover?" cover":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">
+    ${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}<h3>${esc(s.h)}</h3>
+    ${s.p?`<p>${esc(s.p)}</p>`:""}${s.b?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${s.code?`<pre>${esc(s.code)}</pre>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}</div>`;
+  return `<div class="deck" tabindex="0" aria-label="ស្លាយមេរៀន">${sl.map(one).join("")}
+   <div class="dkbar"><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button>
+    <div class="dots">${sl.map((_,j)=>`<button type="button" data-dk="=${j}" aria-label="Slide ${j+1}" aria-current="${j===0}"></button>`).join("")}</div>
+    <span class="n">1 / ${sl.length}</span><button type="button" data-dk="1" aria-label="Next slide">›</button></div></div>`;
+}
+function deckGo(d, how){
+  const s = [...d.querySelectorAll(".sl")], cur = s.findIndex(x => x.classList.contains("on"));
+  const k = how[0]==="=" ? +how.slice(1) : Math.min(s.length-1, Math.max(0, cur + (+how)));
+  s.forEach((x,j) => x.classList.toggle("on", j===k));
+  d.querySelectorAll(".dots button").forEach((b,j) => b.setAttribute("aria-current", j===k));
+  d.querySelector(".n").textContent = `${k+1} / ${s.length}`;
+  d.querySelector('[data-dk="-1"]').disabled = k===0; d.querySelector('[data-dk="1"]').disabled = k===s.length-1;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-dk]"); if (b) deckGo(b.closest(".deck"), b.dataset.dk); });
+document.addEventListener("keydown", e => { const d = document.activeElement?.closest?.(".deck"); if (!d) return;
+  if (e.key==="ArrowRight") { e.preventDefault(); deckGo(d,"1"); } else if (e.key==="ArrowLeft") { e.preventDefault(); deckGo(d,"-1"); } });
+
+/* ===== Prompt ===== */
+let pCat = "ទាំងអស់";
+function prompts(){
+  const cats = ["ទាំងអស់", ...new Set(tPrompts().map(p => p.cat))];
+  const list = tPrompts().filter(p => pCat==="ទាំងអស់" || p.cat===pCat);
+  return `<div class="wrap"><div class="ptitle"><h1>Prompt ចម្លងបានភ្លាម</h1><p>ចុចកាត ហើយចម្លង។ ប្តូរពាក្យក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p></div>
+   <div class="tabs">${cats.map(c => `<button type="button" data-pcat="${c}" aria-pressed="${c===pCat}">${c}</button>`).join("")}</div>
+   <div class="bar"><span class="small">${list.length} Prompt${OPEN_ALL?"":` · <span class="pill g">${LOCK} សមាជិក</span> = សម្រាប់សមាជិក`}</span></div>
+   <div class="masonry">${list.map(promptTile).join("")}</div></div>`;
+}
+function openPrompt(id){
+  const p = promptById(id); if (!p) return;
+  const im = p.img ? `<img src="${p.img}" alt="">` : `<div class="art ${p.art||"a1"}" style="width:100%;height:100%;min-height:340px;font-size:90px">${ICON[p.cat]||"AI"}</div>`;
+  const locked = !p.free && !member;
+  modal(`<div class="vw">${im}</div><div class="info"><div class="mt" style="display:flex;gap:6px">${tag(p.cat)}${tag(p.tool,1)}</div><h2>${esc(p.t)}</h2>
+   ${promptCard(p)}${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : ""}
+   <p class="small" style="margin-top:14px">ប្រើក្នុងមេរៀន៖ ${lessonsUsing(p.id) || "—"}</p></div>`);
+}
+function lessonsUsing(id){
+  const out = []; tCourses().forEach(c => c.lessons.forEach((l,i) => { if (l.prompts.includes(id)) out.push(`<a href="#lesson/${c.id}/${i+1}" style="color:var(--hub)">${esc(c.name.split(" ")[0])} ${i+1}</a>`); }));
+  return out.join(" · ");
+}
+
+/* ===== Slide ===== */
+let sCat = "ទាំងអស់";
+function slides(){
+  const cats = ["ទាំងអស់", ...new Set(C.slides.map(s => s.c))];
+  const list = C.slides.filter(s => sCat==="ទាំងអស់" || s.c===sCat);
+  return `<div class="wrap"><div class="ptitle"><h1>Slide គំរូ</h1><p>${C.slides.length} ឈុត សម្រាប់យកទៅកែជាមួយ AI។ ${member ? "" : `មិនទាន់ជាសមាជិក មើលបាន ${FREE_SLIDES} ទំព័រដំបូងនៃឈុតនីមួយៗ។`}</p></div>
+   <div class="tabs">${cats.map(c => `<button type="button" data-scat="${c}" aria-pressed="${c===sCat}">${c}</button>`).join("")}</div>
+   <div class="bar"><span class="small">${list.length} ឈុត</span><a class="btn line" href="#prompt-slide-restyle" data-openprompt="slide-restyle">Prompt កែ Slide ចាស់</a></div>
+   <div class="grid">${list.map(slideTile).join("")}</div></div>`;
+}
+function openSlide(id, k = 1){
+  const s = C.slides.find(x => x.id === id); if (!s) return;
+  const max = member ? s.s : Math.min(FREE_SLIDES, s.s);
+  k = Math.min(max, Math.max(1, k));
+  const nums = Array.from({length:max}, (_,i) => i+1);
+  modal(`<div class="vw"><img src="${slideImg(s,k)}" alt="Slide ${k}">${k>1?`<button class="nav2 l" type="button" data-sl="${id}|${k-1}" aria-label="Previous">‹</button>`:""}${k<max?`<button class="nav2 r" type="button" data-sl="${id}|${k+1}" aria-label="Next">›</button>`:""}</div>
+   <div class="info"><div style="display:flex;gap:6px">${tag(s.c)}<span class="pill g">${s.s} ទំព័រ</span></div><h2>${esc(s.n)}</h2><p class="small mono">${k} / ${s.s}</p>
+   <div class="strip">${nums.map(i => `<button type="button" data-sl="${id}|${i}" aria-current="${i===k}"><img src="${slideImg(s,i)}" alt="" loading="lazy"></button>`).join("")}</div>
+   ${member ? "" : `<div class="gate"><b>${LOCK} មើលទាំង ${s.s} ទំព័រ</b>សមាជិកមើលបានគ្រប់ទំព័រ និងទាញយកឯកសារ។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>`}
+   ${promptCard(promptById("slide-restyle"))}</div>`);
+}
+
+/* ===== Poster ===== */
+function posters(){
+  return `<div class="wrap"><div class="ptitle"><h1>Poster គំរូ</h1><p>ស្នាដៃពិតរបស់ក្រុម coHub។ ចុចមើល Prompt ដែលស្រដៀង។</p></div>
+   <div class="masonry" style="margin-top:28px">${C.posters.map(posterTile).join("")}</div></div>`;
+}
+function openPoster(i, k = 0){
+  const p = C.posters[i]; if (!p) return;
+  const rel = allPrompts.filter(x => x.cat.includes("Poster")).slice(0,2);
+  modal(`<div class="vw"><img src="${p.img[k]}" alt="">${k>0?`<button class="nav2 l" type="button" data-po="${i}|${k-1}" aria-label="Previous">‹</button>`:""}${k<p.img.length-1?`<button class="nav2 r" type="button" data-po="${i}|${k+1}" aria-label="Next">›</button>`:""}</div>
+   <div class="info"><div style="display:flex;gap:6px">${tag(p.c)}${tag(p.tag,1)}</div><h2>${esc(p.t)}</h2>${p.img.length>1?`<p class="small mono">${k+1} / ${p.img.length}</p>`:""}
+   ${p.th.length>1?`<div class="strip">${p.th.map((t,j) => `<button type="button" data-po="${i}|${j}" aria-current="${j===k}"><img src="${t}" alt=""></button>`).join("")}</div>`:""}
+   <h3 style="font-size:17px;margin-top:18px">Prompt ស្រដៀង</h3>${rel.map(promptCard).join("")}</div>`);
+}
+
+/* ===== 网站模板 ===== */
+function sites(){
+  return `<div class="wrap"><div class="ptitle"><h1>គេហទំព័រគំរូ</h1><p>គេហទំព័រពិតដែលយើងធ្វើជាមួយ AI។ បើកមើល ហើយយក Prompt ទៅធ្វើរបស់អ្នក។</p></div>
+   <div class="grid wide" style="margin-top:28px">
+    <div class="c"><a href="../templates/kafe-mlob/" target="_blank" rel="noopener" class="im"><img src="../img/kafe_mlob.jpg" alt="Kafe Mlob" loading="lazy"></a>
+     <div class="bd"><h3>Kafe Mlob · ហាងកាហ្វេប្រណីត</h3><div class="mt">${tag("ចលនារំកិល")}${tag("Telegram")}${tag("KHQR",1)}</div>
+     <p class="small">វីដេអូ Google Flow ក្លាយជាចលនាពេលរំកិល។ ម៉ឺនុយ កុម្ម៉ង់តាម Telegram និង ABA KHQR។</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn hub" href="../templates/kafe-mlob/" target="_blank" rel="noopener">បើកមើល</a><button class="btn line" type="button" data-prompt="web-shop">Prompt</button><button class="btn line" type="button" data-prompt="web-scroll">Prompt ចលនា</button></div></div></div>
+    <div class="c" style="justify-content:center;align-items:center;min-height:260px;border-style:dashed"><div class="bd" style="text-align:center"><h3>គំរូបន្ទាប់កំពុងរៀបចំ</h3><p class="small">ប្រវត្តិរូប · វគ្គសិក្សា · ហាងអនឡាញ</p></div></div>
+   </div></div>`;
+}
+
+/* ===== 关键词 ===== */
+let kCat = "ទាំងអស់", kQ = "";
+const kwCard = (k, hl) => `<div class="kw ${hl?"hl":""}" id="kw-${esc(k.k)}"><span class="pill">${esc(k.c)}</span><h3 style="margin-top:8px">${esc(k.k)}</h3><p>${esc(k.km)}</p><p class="en">${esc(k.en)}</p></div>`;
+function keywords(focus){
+  const cats = ["ទាំងអស់", ...new Set(tKeywords().map(k => k.c))];
+  if (focus) { kCat = "ទាំងអស់"; kQ = ""; }
+  setTimeout(() => { const q = $("#kq"); if (!q) return; q.value = kQ; q.addEventListener("input", () => { kQ = q.value; drawKw(focus); }); drawKw(focus); if (focus) document.getElementById("kw-"+focus)?.scrollIntoView({block:"center"}); });
+  return `<div class="wrap"><div class="ptitle"><h1>ពាក្យគន្លឹះ</h1><p>ពាក្យដែលអ្នកនឹងជួបក្នុងវគ្គ ពន្យល់មួយប្រយោគ ជាភាសាខ្មែរ។</p></div>
+   <form class="search" style="margin-bottom:6px" onsubmit="return false"><input id="kq" type="search" placeholder="ស្វែងរកពាក្យ ឧ. SEO" aria-label="Search keywords"></form>
+   <div class="tabs">${cats.map(c => `<button type="button" data-kcat="${c}" aria-pressed="${c===kCat}">${c}</button>`).join("")}</div><div class="kgrid" id="kgrid"></div></div>`;
+}
+function drawKw(focus){
+  const q = kQ.trim().toLowerCase();
+  const list = tKeywords().filter(k => (kCat==="ទាំងអស់"||k.c===kCat) && (!q || (k.k+k.km+k.en).toLowerCase().includes(q)));
+  $("#kgrid").innerHTML = list.map(k => kwCard(k, k.k===focus)).join("") || `<p class="empty">រកមិនឃើញ។</p>`;
+}
+
+/* ===== 知识库 ===== */
+let kbCat = "ទាំងអស់";
+function kb(){
+  const cats = ["ទាំងអស់", ...new Set(tKnowledge().map(k => k.tag))];
+  const list = tKnowledge().filter(k => kbCat==="ទាំងអស់" || k.tag===kbCat);
+  return `<div class="wrap"><div class="ptitle"><h1>បណ្ណាល័យចំណេះដឹង</h1><p>មេរៀនបង្រៀនឱ្យធ្វើ។ បណ្ណាល័យនេះពន្យល់ថាហេតុអ្វី។${OPEN_ALL?"":" សម្រាប់សមាជិក។"} · ${tKnowledge().length} អត្ថបទ</p></div>
+   <div class="tabs">${cats.map(c => `<button type="button" data-kbcat="${c}" aria-pressed="${c===kbCat}">${c}</button>`).join("")}</div>
+   <div class="grid">${list.map(k => `<a class="c" href="#kb/${k.id}"><div class="im"><div class="art ${k.art}"></div>${member?"":`<span class="lk">${LOCK}សមាជិក</span>`}</div><div class="bd"><h3>${esc(k.t)}</h3><div class="mt">${tag(k.tag)}</div></div></a>`).join("")}</div>
+   ${OPEN_ALL?"":`<p class="small" style="text-align:center;margin-top:26px">គំរូដំបូង៖ ការចាក់សោនេះគ្រាន់តែជាការបង្ហាញ មិនទាន់មានប្រព័ន្ធចូលពិតទេ។</p>`}</div>`;
+}
+function kbItem(id){
+  const k = L.knowledge.find(x => x.id === id) || L.knowledge[0];
+  return `<div class="wrap" style="max-width:820px"><div class="crumb"><a href="#kb">បណ្ណាល័យចំណេះដឹង</a> · ${esc(k.tag)}</div><h1 style="font-size:clamp(28px,4vw,40px);margin:8px 0 16px">${esc(k.t)}</h1><div class="art ${k.art}" style="border-radius:16px"></div>
+   ${member ? `<div class="kbb" style="margin-top:18px">${k.body}</div>` : `<div style="position:relative;margin-top:18px;min-height:260px"><div class="kbb" style="filter:blur(6px);user-select:none;opacity:.6">${k.body}</div><div style="position:absolute;inset:0;display:grid;place-items:center"><div class="gate" style="text-align:center;max-width:380px;background:var(--card);border:1px solid var(--line)"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ចូលបណ្ណាល័យនេះដោយឥតគិតថ្លៃ។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div></div></div>`}
+   <div class="pn"><a class="btn line" href="#kb">← ត្រឡប់</a></div></div>`;
+}
+
+/* ===== 弹窗 ===== */
+function modal(html){ $("#modal").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button>` + html; $("#ov").classList.add("open"); document.body.style.overflow = "hidden"; }
+function close(){ $("#ov").classList.remove("open"); document.body.style.overflow = ""; }
+$("#ov").addEventListener("click", e => { if (e.target.id === "ov") close(); });
+
+/* ===== 事件 ===== */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-copy],[data-join],[data-prompt],[data-slide],[data-poster],[data-sl],[data-po],[data-close],[data-go],[data-pcat],[data-scat],[data-kcat],[data-kbcat],[data-openprompt]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.copy !== undefined) { try { await navigator.clipboard.writeText(d.copy); t.textContent = "បានចម្លង ✓"; } catch { t.textContent = "ចម្លងមិនបាន"; } setTimeout(() => t.textContent = "ចម្លង Prompt", 1600); return; }
+  if (d.join !== undefined) { close(); setMember(true); return; }
+  if (d.close !== undefined) return close();
+  if (d.openprompt) { e.preventDefault(); return openPrompt(d.openprompt); }
+  if (d.prompt) return openPrompt(d.prompt);
+  if (d.slide) return openSlide(d.slide);
+  if (d.sl) { const [id,k] = d.sl.split("|"); return openSlide(id, +k); }
+  if (d.poster) return openPoster(+d.poster);
+  if (d.po) { const [i,k] = d.po.split("|"); return openPoster(+i, +k); }
+  if (d.go) { location.hash = d.go; return; }
+  if (d.pcat) { pCat = d.pcat; return route(); }
+  if (d.scat) { sCat = d.scat; return route(); }
+  if (d.kbcat) { kbCat = d.kbcat; $("#main").innerHTML = kb(); return; }
+  if (d.kcat) { kCat = d.kcat; document.querySelectorAll("[data-kcat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kcat===kCat)); return drawKw(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") close();
+  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { const q = $("#sq"); if (q) { e.preventDefault(); q.focus(); } }
+  if ($("#ov").classList.contains("open") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const b = document.querySelector(e.key === "ArrowRight" ? ".nav2.r" : ".nav2.l"); if (b) b.click();
+  }
+});
+document.addEventListener("submit", e => { if (e.target.id === "sf") { e.preventDefault(); const q = $("#sq").value.trim(); if (q) location.hash = "search/" + encodeURIComponent(q); } });
+
+/* ===== 路由（#home #lessons/web #lesson/web/3 #prompts #slides #posters #sites #keywords/SEO #kb/html #search/q） ===== */
+function route(){
+  let [a, b, c] = decodeURIComponent(location.hash.slice(1) || "home").split("/");
+  let html, cur = a;
+  if (a === "t") { setTrack(b); history.replaceState(null, "", "#home"); a = cur = "home"; }
+  if ((a === "lesson" || a === "lessons") && trackOfCourse(b)) setTrack(trackOfCourse(b).id);
+  if (!T() && a !== "search") { a = "start"; }
+  else if (["prompts","slides","posters","sites","keywords","kb"].includes(a) && !has(a) && !(a === "kb" && b)) { a = cur = "home"; }
+  if (a === "start") { html = start(); cur = ""; }
+  else if (!T()) { html = start(); cur = ""; }
+  else if (a === "lessons") html = lessons(b);
+  else if (a === "lesson") { html = lesson(b, +c); cur = "lessons"; }
+  else if (a === "prompts") html = prompts();
+  else if (a === "slides") html = slides();
+  else if (a === "posters") html = posters();
+  else if (a === "sites") html = sites();
+  else if (a === "keywords") html = keywords(b);
+  else if (a === "kb") html = b ? kbItem(b) : kb();
+  else if (a === "search") { html = search(b || ""); cur = ""; }
+  else { html = home(); cur = "home"; }
+  $("#main").innerHTML = html; paintNav(cur);
+  if (a !== "keywords" || !b) scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { close(); route(); });
+paintMem(); route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kafe Mlob · គំរូគេហទំព័រហាងកាហ្វេ ដែលធ្វើដោយ coHub ជាមួយ AI។ រំកិលចុះក្រោម ហើយកាហ្វេនឹងចាក់ចូលក្នុងកែវ។">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<meta property="og:type" content="website"><meta property="og:site_name" content="coHub">
+<meta property="og:url" content="https://chenglyqin-stack.github.io/coHub/templates/kafe-mlob/"><meta property="og:title" content="Kafe Mlob · គំរូគេហទំព័រហាងកាហ្វេ | coHub">
+<meta property="og:description" content="គំរូគេហទំព័រដែល coHub ធ្វើជាមួយ AI តាម ៥ ដំណាក់កាល៖ ផែនការ រចនា សាងសង់ សាកល្បង និងដាក់ឱ្យដំណើរការ។">
+<meta property="og:image" content="https://chenglyqin-stack.github.io/coHub/img/kafe_mlob.jpg"><meta property="og:image:width" content="1440"><meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://chenglyqin-stack.github.io/coHub/img/kafe_mlob.jpg">
+
+<title>Kafe Mlob shop template</title>
+<meta name="claude:search" content="A premium, editorial-style one-page website template for a small Cambodian coffee shop, in Khmer with English italic subtitles. The first screen plays an AI-made video of an iced milk coffee being poured as you scroll. Visitors read an elegant fine-dining style menu, add drinks to an order, and send it through a prefilled Telegram message, with an ABA KHQR payment section. It looks like a luxury café brand: espresso and bone colours, oversized thin type, a scroll-driven pour animation, and a giant wordmark footer. Also a restaurant landing page or boutique café site template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@200;300;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===== 风格设置 · 改这几个颜色，整站一起变 ===== */
+:root{color-scheme:light dark;
+ --esp:#17100c;   /* 主色：浓缩咖啡 */
+ --bone:#f2ece4;  /* 辅色：骨白 */
+ --milk:#e9d3ae;  /* 点缀：炼乳色，只用在少数地方 */
+ --bg:light-dark(#f2ece4,#120c09);
+ --ink:light-dark(#17100c,#f2ece4);
+ --soft:light-dark(#7a6a5e,#a8988a);
+ --line:light-dark(#17100c26,#f2ece426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:300;line-height:1.08}
+a{color:inherit}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.band{padding-block:clamp(64px,9vw,140px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;font:inherit;font-weight:500;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;transition:background .4s,color .4s}
+.btn.fill{background:var(--bone);color:var(--esp);border-color:var(--bone)}
+.btn:hover{background:var(--bone);color:var(--esp)}
+.btn .arr{transition:transform .4s}.btn:hover .arr{transform:translateX(4px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--milk);outline-offset:4px}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. 导航 ===== -->
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px max(5vw,18px);color:var(--bone);transition:background .5s,padding .5s}
+nav.solid{background:#17100ce6;padding-block:12px;backdrop-filter:blur(10px)}
+nav .logo{font-family:"Instrument Serif",serif;font-size:26px;text-decoration:none;letter-spacing:-.01em}
+nav .links{display:flex;gap:30px;margin-inline-start:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.75;transition:opacity .3s}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-inline-start:auto}}
+</style>
+<nav id="nav">
+ <a class="logo" href="#top" id="logo">Kafe Mlob</a>
+ <div class="links"><a href="#menu">ម៉ឺនុយ</a><a href="#story">រឿងរបស់យើង</a><a href="#order">កុម្ម៉ង់</a><a href="#visit">ទីតាំង</a></div>
+ <a class="btn" href="#order">កុម្ម៉ង់ <span class="arr">→</span></a>
+</nav>
+
+<!-- ===== 2. 首屏：滚动播放 AI 视频帧（Google Flow 生成） ===== -->
+<style>
+.seq{height:460vh;background:#24140b;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stick::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 50% 50%,transparent 55%,#17100c 100%),linear-gradient(180deg,#17100c 0,transparent 18%,transparent 78%,#17100c 100%)}
+.ov{position:absolute;z-index:2;color:var(--bone);transition:opacity .6s,transform .6s}
+.ov.off{opacity:0;transform:translateY(24px);pointer-events:none}
+.intro{left:max(5vw,18px);bottom:12vh;max-width:min(640px,90vw)}
+.intro h1{font-size:clamp(48px,8vw,120px);font-weight:200;letter-spacing:-.02em}
+.intro h1 .it{display:block;font-size:.42em;color:var(--milk);margin-top:.25em;letter-spacing:0}
+.intro p{color:#d8c8b6;margin:18px 0 0;font-size:15px}
+.step{top:50%;transform:translateY(-50%);max-width:min(380px,42vw)}
+.step.off{transform:translateY(-40%)}
+.step.l{left:max(5vw,18px)}.step.r{right:max(5vw,18px);text-align:right}
+.step b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(56px,7vw,104px);line-height:1;color:var(--milk)}
+.step h2{font-size:clamp(26px,3vw,42px);font-weight:300;margin-top:6px}
+.step p{margin:8px 0 0;color:#d8c8b6}
+.final{left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;width:min(560px,90vw)}
+.final.off{transform:translate(-50%,24px)}
+.final h2{font-size:clamp(30px,4vw,54px);font-weight:200}
+.final .btn{margin-top:20px}
+.bar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:28px;height:2px;background:#f2ece426;z-index:2}
+.bar i{display:block;height:100%;width:0;background:var(--milk)}
+.load{position:absolute;right:max(5vw,18px);top:84px;z-index:2;font-size:13px;color:#a8988a}
+@media(max-width:720px){.step{top:auto;bottom:14vh;transform:none;max-width:none;left:18px!important;right:18px!important;text-align:left!important}.step.off{transform:translateY(20px)}.step b{font-size:56px}}
+</style>
+<header class="seq" id="top">
+ <div class="stick">
+  <canvas id="cv" aria-label="Iced milk coffee being made: condensed milk, falling ice, then coffee pouring in"></canvas>
+  <div class="ov intro" id="o0"><h1>ឆុងយឺតៗ។<br>ផឹកស្ងប់ៗ។<span class="it">Slow brewed. Calmly sipped.</span></h1><p>រំកិលចុះក្រោម ដើម្បីមើលកាហ្វេមួយកែវកើតឡើង · Scroll to pour</p></div>
+  <div class="ov step l off" id="o1"><b>i</b><h2>ទឹកដោះគោខាប់</h2><p>ស្រទាប់ផ្អែមនៅបាតកែវ តាមរបៀបខ្មែរ · Sweet condensed milk</p></div>
+  <div class="ov step r off" id="o2"><b>ii</b><h2>ទឹកកកថ្លា</h2><p>ទឹកកកដុំធំ រលាយយឺត មិនធ្វើឱ្យរសជាតិស្រាល · Crystal-clear ice</p></div>
+  <div class="ov step l off" id="o3"><b>iii</b><h2>កាហ្វេឆុងយឺតៗ</h2><p>គ្រាប់មណ្ឌលគិរី ឆុងត្រជាក់ ១២ ម៉ោង · Twelve-hour cold brew</p></div>
+  <div class="ov final off" id="o4"><h2>កាហ្វេទឹកដោះគោទឹកកក · $1.75</h2><a class="btn fill" href="#order">កុម្ម៉ង់ឥឡូវនេះ <span class="arr">→</span></a></div>
+  <div class="load" id="ld"></div>
+  <div class="bar"><i id="bar"></i></div>
+ </div>
+</header>
+
+<!-- ===== 3. 滚动字条 ===== -->
+<style>
+.tape{background:var(--milk);color:var(--esp);overflow:hidden;padding-block:16px;white-space:nowrap}
+.tape div{display:inline-flex;gap:48px;animation:tape 38s linear infinite;font-size:clamp(20px,2.4vw,30px)}
+.tape span:nth-child(even){font-family:"Instrument Serif",serif;font-style:italic}
+@keyframes tape{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<!-- ===== 4. 菜单：高级餐厅式排版 ===== -->
+<style>
+.menu .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,100px)}
+.menu .side{position:sticky;top:110px;align-self:start}
+.menu h2,.story h2,.order h2,.visit h2{font-size:clamp(44px,6.4vw,92px);font-weight:200;letter-spacing:-.02em}
+h2 .it{display:block;font-size:.42em;color:var(--soft);letter-spacing:0;margin-top:.25em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:all .3s}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .4s}
+.row:hover{padding-inline:10px}
+.row h3{font-size:clamp(21px,2.2vw,27px)}
+.row h3 .it{display:block;font-size:.75em;color:var(--soft)}
+.row .p{font-size:21px;font-weight:500;text-align:end}
+.row .p small{display:block;font-size:13px;font-weight:300;color:var(--soft)}
+.q{display:flex;align-items:center;gap:4px}
+.q button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:all .3s}
+.q button:hover{background:var(--ink);color:var(--bg)}
+.q output{width:24px;text-align:center;font-weight:500}
+@media(max-width:820px){.menu .in{grid-template-columns:1fr}.menu .side{position:static}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}.row .q{grid-column:1/-1;justify-content:flex-end}}
+</style>
+<section class="band menu" id="menu">
+ <div class="wrap in">
+  <div class="side">
+   <h2>ម៉ឺនុយ<span class="it">The menu</span></h2>
+   <p style="color:var(--soft);max-width:22em;margin:20px 0 0">ភេសជ្ជៈនីមួយៗធ្វើពេលអ្នកកុម្ម៉ង់។ ចុច + ដើម្បីបន្ថែមទៅការកុម្ម៉ង់។</p>
+   <div class="tabs" id="tabs"></div>
+  </div>
+  <div>
+   <div class="list" id="list"></div>
+   <p class="small" style="margin-top:18px">ម៉ឺនុយ និងតម្លៃជាព័ត៌មានគំរូ · Sample menu. 1 USD ≈ 4,000៛</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 5. 品牌故事 ===== -->
+<style>
+.story{background:var(--esp);color:var(--bone)}
+.story .big{font-size:clamp(28px,3.6vw,50px);font-weight:200;line-height:1.3;max-width:20em;margin:0}
+.story .big em{font-style:normal;color:var(--milk);font-weight:300}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:clamp(48px,7vw,100px);border-top:1px solid #f2ece426;padding-top:36px}
+.nums b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(64px,8vw,120px);line-height:1;color:var(--milk)}
+.nums span{color:#cdbfb1}
+@media(max-width:680px){.nums{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="story">
+ <div class="wrap">
+  <p class="big">យើងមិនប្រញាប់ទេ។ កាហ្វេត្រូវ<em>ឆុងយឺតៗ</em> ពេញមួយយប់ ដើម្បីឱ្យរសជាតិទន់ ហើយក្លិនក្រអូបនៅតែស្រស់ ពេលវាដល់ដៃអ្នក។</p>
+  <div class="nums">
+   <div><b>3</b><span>ថ្ងៃម្តង យើងលីងគ្រាប់កាហ្វេថ្មី</span></div>
+   <div><b>12h</b><span>ឆុងត្រជាក់យឺតៗ ពេញមួយយប់</span></div>
+   <div><b>1</b><span>ពែងម្តង លាយស្រស់ពេលអ្នកកុម្ម៉ង់</span></div>
+  </div>
+  <p class="small" style="color:#a8988a;margin-top:28px">រឿងរបស់ហាងជាព័ត៌មានគំរូ · Sample brand story.</p>
+ </div>
+</section>
+
+<!-- ===== 6. 订单：收据样式 ===== -->
+<style>
+.order .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start}
+.receipt{background:var(--bone);color:var(--esp);padding:clamp(24px,3vw,40px);border-radius:4px;box-shadow:0 30px 60px -30px #17100c66;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px 0,transparent 7px,var(--bone) 7.5px) 0 0/20px 10px}
+.receipt .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #17100c55;padding-bottom:14px;margin-bottom:8px}
+.receipt .hd b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px}
+.receipt ul{list-style:none;margin:0;padding:0}
+.receipt li{display:flex;justify-content:space-between;gap:14px;padding:10px 0}
+.receipt .tot{display:flex;justify-content:space-between;border-top:1px dashed #17100c55;margin-top:10px;padding-top:16px;font-size:26px;font-weight:500}
+.receipt .empty{color:#7a6a5e}
+form{display:grid;gap:18px}
+label{display:grid;gap:8px;font-size:15px;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;font-weight:300;min-height:52px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);border-radius:0}
+select{appearance:none}
+textarea{min-height:130px;resize:vertical;border:1px solid var(--line);padding:14px;border-radius:6px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.order .btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:820px){.order .in{grid-template-columns:1fr}}
+</style>
+<section class="band order" id="order">
+ <div class="wrap">
+  <h2>ការកុម្ម៉ង់<span class="it">Your order, sent on Telegram</span></h2>
+  <div class="in" style="margin-top:clamp(32px,5vw,64px)">
+   <div class="receipt"><div class="hd"><b id="rcName">Kafe Mlob</b><span id="rcDate"></span></div><ul id="cart"></ul><div class="tot"><span>សរុប</span><span id="total">$0.00</span></div><div class="small" id="khr" style="text-align:end;color:#7a6a5e"></div></div>
+   <form id="f">
+    <label for="nm">ឈ្មោះ · Name<input id="nm" autocomplete="name" placeholder="ឧ. សុខា"></label>
+    <label for="tm">ម៉ោងមកយក · Pickup<select id="tm"><option>ឥឡូវនេះ (10 នាទី)</option><option>30 នាទីទៀត</option><option>1 ម៉ោងទៀត</option></select></label>
+    <label for="msg">សារដែលនឹងផ្ញើ · Message<textarea id="msg" readonly></textarea></label>
+    <div class="acts"><a class="btn fill" id="tg" href="#order">ផ្ញើតាម Telegram <span class="arr">→</span></a><button class="btn" type="button" id="cp">ចម្លងសារ</button></div>
+    <p class="small" id="tgNote" style="margin:0"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 7. 付款 ===== -->
+<style>
+.pay{background:var(--milk);color:var(--esp)}
+.pay .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.qr{background:#fff;padding:18px 18px 12px;border-radius:999px 999px 8px 8px;width:clamp(180px,22vw,240px);padding-top:46px}
+.pay h2{font-size:clamp(36px,4.6vw,64px);font-weight:200}
+.pay ol{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px;font-size:19px}
+.pay li{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
+.pay li b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px}
+@media(max-width:640px){.pay .in{grid-template-columns:1fr}}
+</style>
+<section class="band pay" id="pay">
+ <div class="wrap in">
+  <div class="qr"><svg viewBox="0 0 29 29" id="qr" aria-label="Sample QR placeholder" shape-rendering="crispEdges"></svg><p style="margin:6px 0 0;text-align:center;font-size:13px">QR គំរូ · Sample</p></div>
+  <div><h2>បង់ប្រាក់តាម ABA KHQR<span class="it" style="display:block;font-size:.45em;margin-top:.3em">Scan, pay, send the receipt.</span></h2>
+   <ol><li><b>i</b>ស្កេន QR ដោយកម្មវិធីធនាគារណាមួយ</li><li><b>ii</b>បង់តាមចំនួនសរុបក្នុងការកុម្ម៉ង់</li><li><b>iii</b>ផ្ញើរូបថតវិក្កយបត្រមក Telegram របស់យើង</li></ol></div>
+ </div>
+</section>
+
+<!-- ===== 8. 地址 + 超大品牌名页脚 ===== -->
+<style>
+.visit .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:clamp(32px,5vw,60px);border-top:1px solid var(--line);padding-top:32px}
+.visit .in span{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
+.visit .in b{font-weight:300;font-size:clamp(22px,2.4vw,30px)}
+footer{background:var(--esp);color:var(--bone);padding:clamp(48px,6vw,90px) max(5vw,18px) 24px;overflow:hidden}
+footer .word{font-family:"Instrument Serif",serif;font-size:clamp(84px,22vw,340px);line-height:.85;letter-spacing:-.04em;margin:0;white-space:nowrap}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px;color:#a8988a}
+@media(max-width:720px){.visit .in{grid-template-columns:1fr}}
+</style>
+<section class="band visit" id="visit">
+ <div class="wrap">
+  <h2>មកលេងហាងយើង<span class="it">Come say hello</span></h2>
+  <div class="in">
+   <div><span>ម៉ោងបើក · Hours</span><b>6:30 – 18:00 រាល់ថ្ងៃ</b></div>
+   <div><span>ទីតាំង · Address</span><b>ផ្លូវ 123, ភ្នំពេញ</b></div>
+   <div><span>ទូរស័ព្ទ · Phone</span><b id="phone">012 555 555</b></div>
+  </div>
+  <p class="small" style="margin-top:20px">អាសយដ្ឋាន និងលេខទូរស័ព្ទជាព័ត៌មានគំរូ · Sample address and phone.</p>
+ </div>
+</section>
+<footer>
+ <p class="word" id="word">Kafe Mlob</p>
+ <div class="bot"><span>© 2026 Kafe Mlob · Phnom Penh</span><span>Template by coHub · cohubkh.com</span></div>
+</footer>
+
+<script>
+{
+/* ===== 学员只要改这里 · Edit this part only ===== */
+const CONFIG = {
+  shopName: "Kafe Mlob",
+  telegram: "",          // Telegram 用户名，不加 @，例如 "kafemlob"
+  phone: "012 555 555",
+  usdToKhr: 4000
+};
+const MENU = [
+  {cat:"កាហ្វេ", km:"កាហ្វេទឹកដោះគោទឹកកក", en:"Iced milk coffee", usd:1.75},
+  {cat:"កាហ្វេ", km:"កាហ្វេខ្មៅឆុងត្រជាក់", en:"Cold brew, black", usd:1.50},
+  {cat:"កាហ្វេ", km:"ឡាតេដូង", en:"Coconut latte", usd:2.50},
+  {cat:"តែ", km:"តែក្រូចឆ្មាទឹកកក", en:"Iced lemon tea", usd:1.50},
+  {cat:"តែ", km:"តែទឹកដោះគោ", en:"Milk tea", usd:1.75},
+  {cat:"នំ", km:"នំប៉័ងសាច់", en:"Num pang", usd:1.50},
+  {cat:"នំ", km:"នំចេកដុត", en:"Baked banana cake", usd:1.25}
+];
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const qty = MENU.map(() => 0);
+let cat = "ទាំងអស់";
+const money = n => "$" + n.toFixed(2);
+const khr = n => (Math.round(n * CONFIG.usdToKhr / 100) * 100).toLocaleString() + "៛";
+
+["logo","rcName","word"].forEach(id => $(id).textContent = CONFIG.shopName);
+$("phone").textContent = CONFIG.phone;
+const d = new Date();
+$("rcDate").textContent = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
+
+/* 滚动字条 */
+const words = MENU.flatMap(m => [m.km, m.en]);
+$("tape").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+function renderTabs(){
+  const cats = ["ទាំងអស់", ...new Set(MENU.map(m => m.cat))];
+  $("tabs").innerHTML = cats.map(c => `<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function renderMenu(){
+  $("list").innerHTML = MENU.map((m,i) => (cat==="ទាំងអស់"||m.cat===cat) ? `
+   <div class="row">
+    <h3>${m.km}<span class="it">${m.en}</span></h3>
+    <div class="p">${money(m.usd)}<small>${khr(m.usd)}</small></div>
+    <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="Remove one ${m.en}">−</button><output>${qty[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="Add one ${m.en}">+</button></div>
+   </div>` : "").join("");
+}
+function renderOrder(){
+  const lines = MENU.map((m,i) => ({m, n:qty[i]})).filter(x => x.n);
+  const sum = lines.reduce((s,x) => s + x.m.usd * x.n, 0);
+  $("cart").innerHTML = lines.length
+    ? lines.map(x => `<li><span>${x.n} × ${x.m.km}</span><span>${money(x.m.usd*x.n)}</span></li>`).join("")
+    : `<li class="empty">មិនទាន់មានភេសជ្ជៈ · Add drinks from the menu</li>`;
+  $("total").textContent = money(sum);
+  $("khr").textContent = sum ? "≈ " + khr(sum) : "";
+  const text = [
+    "សួស្តី " + CONFIG.shopName + "! ខ្ញុំចង់កុម្ម៉ង់៖",
+    ...lines.map(x => "• " + x.n + " × " + x.m.km + " (" + money(x.m.usd*x.n) + ")"),
+    "សរុប: " + money(sum),
+    "ឈ្មោះ: " + ($("nm").value.trim() || "…"),
+    "មកយក: " + $("tm").value
+  ].join("\n");
+  $("msg").value = text;
+  if (CONFIG.telegram) {
+    $("tg").href = "https://t.me/" + CONFIG.telegram + "?text=" + encodeURIComponent(text);
+    $("tgNote").textContent = "";
+  } else {
+    $("tg").href = "#order";
+    $("tgNote").textContent = "ម្ចាស់ហាង៖ ដាក់ឈ្មោះ Telegram ក្នុង CONFIG ដើម្បីឱ្យប៊ូតុងនេះដំណើរការ · Add your Telegram username in CONFIG.";
+  }
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-c],[data-i]");
+  if (!t) return;
+  if (t.dataset.c) { cat = t.dataset.c; renderTabs(); renderMenu(); return; }
+  const i = +t.dataset.i;
+  qty[i] = Math.max(0, qty[i] + +t.dataset.d);
+  renderMenu(); renderOrder();
+});
+$("f").addEventListener("input", renderOrder);
+$("f").addEventListener("submit", e => e.preventDefault());
+$("cp").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("msg").value); $("cp").textContent = "បានចម្លង ✓"; }
+  catch { $("msg").select(); }
+  setTimeout(() => $("cp").textContent = "ចម្លងសារ", 1800);
+});
+
+/* 示范 QR：只是图案，不能付款。请换成自己的 ABA KHQR 图片 */
+{
+  let s = 11, cells = "";
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const fd = (x,y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#17100c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#17100c"/>`;
+  for (let y=0;y<29;y++) for (let x=0;x<29;x++){
+    const inF = (x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);
+    if (!inF && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  $("qr").innerHTML = `<rect width="29" height="29" fill="#fff"/><g fill="#17100c">${cells}</g>` + fd(0,0) + fd(22,0) + fd(0,22);
+}
+
+/* 滚动播放视频帧：视频用 Google Flow 生成，再拆成 40 张图片（网站版每 3 帧取 1 帧）放在 frames/ 文件夹 */
+const N = 40, nav = $("nav"), cv = $("cv"), ctx = cv.getContext("2d"), seq = $("top");
+const imgs = []; let loaded = 0, cur = -1;
+for (let i = 1; i <= N; i++) {
+  const im = new Image();
+  im.onload = () => { loaded++; $("ld").textContent = loaded < N ? "កំពុងផ្ទុក " + Math.round(loaded / N * 100) + "%" : ""; if (i === 1 || cur === i - 1) draw(cur < 0 ? 0 : cur, true); };
+  im.src = "frames/f" + String(i).padStart(3, "0") + ".webp";
+  imgs.push(im);
+}
+function size(){ const r = devicePixelRatio > 1 ? 1.5 : 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; draw(Math.max(cur,0), true); }
+function draw(i, force){
+  if (i === cur && !force) return;
+  let im = imgs[i], k = i;
+  while (k > 0 && !(im && im.complete && im.naturalWidth)) im = imgs[--k];
+  if (!im || !im.naturalWidth) return;
+  cur = i;
+  const s = Math.min(cv.height / im.naturalHeight, cv.width * .9 / (im.naturalWidth * .44)); /* 整只杯子都在画面里 */
+  const w = im.naturalWidth * s, h = im.naturalHeight * s, y = cv.width < cv.height ? (cv.height - h) * .22 : (cv.height - h) / 2;
+  ctx.fillStyle = "#24140b"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(im, (cv.width - w) / 2, y, w, h);
+}
+const show = (id, on) => $(id).classList.toggle("off", !on);
+function onScroll(){
+  nav.classList.toggle("solid", scrollY > seq.offsetHeight - innerHeight);
+  const p = Math.min(1, Math.max(0, -seq.getBoundingClientRect().top / (seq.offsetHeight - innerHeight)));
+  draw(Math.min(N - 1, Math.floor(p * N)));
+  $("bar").style.width = p * 100 + "%";
+  show("o0", p < .08); show("o1", p > .1 && p < .3); show("o2", p > .32 && p < .5); show("o3", p > .54 && p < .8); show("o4", p > .86);
+}
+addEventListener("scroll", onScroll, {passive:true});
+new ResizeObserver(size).observe(cv);
+onScroll();
+
+renderTabs(); renderMenu(); renderOrder();
+}
+</script>
+</body>
+</html>
