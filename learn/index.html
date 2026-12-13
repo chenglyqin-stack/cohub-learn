@@ -133,7 +133,7 @@ main{min-height:70vh;padding-bottom:80px}
 .cintro h2{margin:0 0 10px;font-size:22px;line-height:1.45;color:var(--hubdeep)}
 .cintro ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;line-height:1.75}
 @media(max-width:560px){.cintro{padding:18px}.cintro h2{font-size:19px}}
-.tipg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:22px}
+.tipg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
 .tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 8px;display:flex;flex-direction:column}
 .tip .no{width:34px;height:34px;border-radius:50%;background:var(--hubsoft);color:var(--hubdeep);display:grid;place-items:center;font:600 15px Outfit,sans-serif;margin-bottom:10px}
 .tip h3{margin:0 0 6px;font-size:19px;line-height:1.45}
@@ -173,6 +173,7 @@ main{min-height:70vh;padding-bottom:80px}
 .pr.vid .pim{background:#FBFAF7}
 .pr.vid .pim img{height:auto;object-fit:contain}
 .subh{margin:44px 0 6px;font-size:22px}
+.tip .ba{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 14px;aspect-ratio:6/7;object-fit:cover;border-radius:16px 16px 0 0;background:#FBFAF7}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .jobs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .jobs span{font-size:15px;color:var(--soft)}
@@ -652,7 +653,7 @@ function tips(tab){
   const X = window.TIPS || {code:[],content:[],repos:[]};
   if (!TIPTABS.some(([k]) => k === tab)) tab = T() && T().id === "content" ? "content" : "code";
   const kfmt = n => n >= 1000 ? (Math.round(n/100)/10).toString().replace(/\.0$/,"") + "k" : String(n);
-  const tipCard = (x, i) => `<div class="tip"><div class="no">${i+1}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+  const tipCard = (x, i) => `<div class="tip"><img class="ba" src="../img/tips/${tab}-${i}.webp" alt="មិនប្រើ និងប្រើគន្លឹះ៖ ${esc(x.t)}" loading="lazy" onerror="this.remove()"><div class="no">${i+1}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
      ${x.ex ? `<div class="pc"><div class="top"><span>សាកប្រើ</span><button class="cp" type="button" data-copy="${esc(x.ex)}">ចម្លង Prompt</button></div><pre>${hl(x.ex)}</pre></div>` : ""}</div>`;
   const repo = x => { const [o, n] = x.r.split("/"); return `<a class="repo" href="https://github.com/${esc(x.r)}" target="_blank" rel="noopener">
      <div class="rn"><span>${esc(o)} /</span> ${esc(n)}</div><div class="st"><b>★ ${kfmt(x.s)}</b>${x.o ? tag("ផ្លូវការ") : ""}${tag(x.k==="code" ? "សរសេរកូដ" : "មាតិកា", 1)}</div>
