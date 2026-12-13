@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fk,"
 html[lang=en] body{font-family:var(--fe,Outfit),var(--fk,"Kantumruy Pro"),system-ui,sans-serif}
 h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
 p{margin:0}
-img,svg{display:block;max-width:100%}
+img,svg{display:block;max-width:100%}svg{flex:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
@@ -36,10 +36,10 @@ a{color:inherit}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
 header{position:sticky;top:0;z-index:20;background:#0d1321e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:12px;min-height:66px}
-.logo{display:flex;align-items:center;gap:10px;font:700 21px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-inline-end:auto;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px/1 "Space Grotesk","Kantumruy Pro",sans-serif;letter-spacing:-.02em;margin-inline-end:auto;text-decoration:none}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#0d1321;display:grid;place-items:center}
 .ib{position:relative;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
-.ib b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:#0d1321;font:700 12px/22px "Space Grotesk";text-align:center;padding:0 5px}
+.ib b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:#0d1321;font:700 12px/22px "Space Grotesk","Kantumruy Pro";text-align:center;padding:0 5px}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-block:44px 28px}
 .hero .tag{display:inline-block;background:#c6f43222;color:var(--accent);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
 .hero h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:14px 0 12px}
@@ -67,17 +67,17 @@ select{min-height:48px;border-radius:14px;border:1px solid var(--line);backgroun
 .card:hover{transform:translateY(-3px);border-color:#c6f43266}
 .pic{position:relative;aspect-ratio:1/.86;display:grid;place-items:center;border:0;width:100%;padding:0;color:#0d1321}
 .pic .open{position:absolute;inset:0;border:0;background:transparent;color:inherit;display:grid;place-items:center;width:100%}
-.pic .sale{position:absolute;left:12px;top:12px;background:#ff5d73;color:#fff;font:700 12px/1 "Space Grotesk";padding:6px 9px;border-radius:8px}
+.pic .sale{position:absolute;left:12px;top:12px;background:#ff5d73;color:#fff;font:700 12px/1 "Space Grotesk","Kantumruy Pro";padding:6px 9px;border-radius:8px}
 .fav{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;border:0;background:#0d132166;color:#fff;display:grid;place-items:center}
 .fav[aria-pressed=true]{color:#ff5d73;background:#fff}
 .fav[aria-pressed=true] svg{fill:currentColor}
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .info h3{font-size:16px;font-weight:600}
-.info .en{font:500 13px "Space Grotesk";color:var(--soft)}
+.info .en{font:500 13px "Space Grotesk","Kantumruy Pro";color:var(--soft)}
 .rate{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}
 .rate svg{color:#ffc53d;fill:#ffc53d}
 .price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-.price b{font:700 22px "Space Grotesk"}
+.price b{font:700 22px "Space Grotesk","Kantumruy Pro"}
 .price s{color:var(--soft);font-size:14px}
 .price small{color:var(--soft);font-size:13px;width:100%}
 .add{min-height:46px;border-radius:12px;border:0;background:var(--main);color:#0d1321;font-weight:700;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -96,7 +96,7 @@ select{min-height:48px;border-radius:14px;border:1px solid var(--line);backgroun
 .qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;display:grid;place-items:center}
 .sum{padding:16px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .sum .row{display:flex;justify-content:space-between;gap:10px}
-.sum .tot b{font:700 24px "Space Grotesk";color:var(--accent)}
+.sum .tot b{font:700 24px "Space Grotesk","Kantumruy Pro";color:var(--accent)}
 .sum input,.sum select{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;width:100%}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btns button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}

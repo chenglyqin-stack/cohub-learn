@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fk,"
 html[lang=en] body{font-family:var(--fe,Outfit),var(--fk,"Kantumruy Pro"),system-ui,sans-serif}
 h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
 p{margin:0}
-img,svg{display:block;max-width:100%}
+img,svg{display:block;max-width:100%}svg{flex:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
@@ -33,10 +33,10 @@ a{color:inherit}
 
 :root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#2b2118;--soft:#7a6a58;--main:#0f766e;--accent:#e76f51;--line:#2b211816}
 body{background:var(--bg) radial-gradient(#2b211810 1px,transparent 1px) 0 0/22px 22px}
-.serif{font-family:"Noto Serif Khmer",serif}html[lang=en] .serif{font-family:Lora,"Noto Serif Khmer",serif}
+.serif{font-family:"Noto Serif Khmer","Kantumruy Pro",serif}html[lang=en] .serif{font-family:Lora,"Noto Serif Khmer","Kantumruy Pro",serif}
 .top{position:sticky;top:0;z-index:20;background:#f6f1e7ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.logo{display:flex;align-items:center;gap:10px;font:700 22px Lora,serif;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Lora,"Kantumruy Pro",serif;white-space:nowrap}
 .logo i{width:38px;height:38px;border-radius:10px;background:var(--ink);color:#f6f1e7;display:grid;place-items:center;transform:rotate(-6deg)}
 .sr2{flex:1;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:46px;max-width:520px;margin-inline:auto}
 .sr2 input{border:0;outline:0;background:transparent;width:100%;min-height:44px}
@@ -44,7 +44,7 @@ body{background:var(--bg) radial-gradient(#2b211810 1px,transparent 1px) 0 0/22p
 .nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:80px;align-self:start}
 .nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:transparent;text-align:start;white-space:nowrap}
 .nav button[aria-pressed=true]{background:var(--ink);color:#f6f1e7}
-.nav .n{margin-inline-start:auto;font:600 12px Outfit;opacity:.6}
+.nav .n{margin-inline-start:auto;font:600 12px Outfit,"Kantumruy Pro";opacity:.6}
 .nav h4{font-size:12px;color:var(--soft);margin:14px 12px 2px;font-weight:600;letter-spacing:.04em}
 .new{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 18px;margin-bottom:18px;box-shadow:0 8px 24px -18px #2b211866;cursor:text;min-height:60px}
 .new span{flex:1;color:var(--soft)}
