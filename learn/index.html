@@ -129,6 +129,24 @@ main{min-height:70vh;padding-bottom:80px}
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tipg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:22px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 8px;display:flex;flex-direction:column}
+.tip .no{width:34px;height:34px;border-radius:50%;background:var(--hubsoft);color:var(--hubdeep);display:grid;place-items:center;font:600 15px Outfit,sans-serif;margin-bottom:10px}
+.tip h3{margin:0 0 6px;font-size:19px;line-height:1.45}
+.tip p{margin:0 0 6px;color:var(--soft);line-height:1.75}
+.tip .pc{margin:8px 0 12px}
+.tip .pc pre{font-size:14px;padding:12px 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.repo{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
+.repo:hover{border-color:var(--hub)}
+.repo .rn{font:600 15px/1.4 Outfit,sans-serif;overflow-wrap:anywhere}
+.repo .rn span{color:var(--soft);font-weight:400}
+.repo .st{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.repo .st b{font:600 14px Outfit,sans-serif;color:var(--gindeep)}
+.repo p{margin:0;color:var(--soft);line-height:1.7;font-size:15px}
+.repo .go{margin-top:auto;font-size:14px;color:var(--hub);font-weight:500}
+.note{background:var(--cocosoft);border-radius:14px;padding:14px 16px;margin-top:18px;line-height:1.75;font-size:15px}
+@media(max-width:560px){.tipg,.rgrid{grid-template-columns:1fr}}
 .plist{display:grid;gap:22px;margin-top:22px;container-type:inline-size}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:90px}
 .pr.flash{outline:3px solid var(--gin);outline-offset:2px}
@@ -140,7 +158,7 @@ main{min-height:70vh;padding-bottom:80px}
 .pr .mt{display:flex;gap:6px;flex-wrap:wrap}
 .pr .how{margin:0;font-size:14px;color:var(--soft)}
 .pr pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.75 "Kantumruy Pro",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:380px;overflow:auto}
-.pr pre mark,.pc pre mark{background:#FBE3C9;color:var(--ink);border-radius:5px;padding:0 3px}
+.pr pre mark,.pc pre mark{background:var(--cocosoft);color:var(--gindeep);border-radius:5px;padding:0 3px}
 .pr .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pr .act .cp{min-height:44px;padding:0 20px;font-size:15px}
 .pr .act .btn{min-height:44px}
@@ -295,6 +313,7 @@ footer a{color:var(--hub);text-decoration:none}
 <script src="content.js"></script>
 <script src="catalog.js"></script>
 <script src="sites.js"></script>
+<script src="tips.js"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -360,9 +379,9 @@ paintTick();
 $("#tickX").addEventListener("click", () => $("#tick").remove());
 
 /* ===== 导航 ===== */
-const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["slides","Slide"],["posters","Poster"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
+const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["tips","គន្លឹះ AI"],["slides","Slide"],["posters","Poster"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
 /* 手机底部菜单：图标 + 短名（短名的高棉文请母语者检查） */
-const SHORT = {sites:"គំរូ"};
+const SHORT = {sites:"គំរូ", tips:"គន្លឹះ", keywords:"ពាក្យ"};
 const NI = {
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  lessons:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/>',
@@ -371,6 +390,7 @@ const NI = {
  posters:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="9.5" cy="9" r="2"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
  sites:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
  keywords:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+ tips:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
  kb:'<path d="M5 3h3v18H5zM10 3h3v18h-3z"/><path d="M15.5 4l3-.8 3.4 16.6-3 .8z"/>'};
 const nico = h => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[h]||""}</svg>`;
 function paintNav(cur){
@@ -460,10 +480,13 @@ function search(q){
   const ss = has("slides") ? C.slides.filter(s => hit(s.n+s.c)) : [];
   const ls = []; tCourses().forEach(c => c.lessons.forEach((l,i) => { if (hit(l.t+l.goal+l.steps.join(" ")+(l.tips||[]).join(" ")+(l.slides||[]).map(x=>x.h+(x.b||[]).join(" ")).join(" "))) ls.push([c,l,i]); }));
   const po = has("posters") ? C.posters.map((p,i)=>[p,i]).filter(([p]) => hit(p.t+p.tag+p.c)) : [];
-  const n = ps.length+ks.length+kb2.length+ss.length+ls.length+po.length;
+  const X = window.TIPS || {code:[],content:[]};
+  const tp = [...X.code.map(x=>["code",x]), ...X.content.map(x=>["content",x])].filter(([,x]) => hit(x.t+x.d+(x.ex||"")));
+  const n = ps.length+ks.length+kb2.length+ss.length+ls.length+po.length+tp.length;
   return `<div class="wrap"><div class="ptitle"><h1>លទ្ធផល «${esc(q)}»</h1><p>${n} លទ្ធផល</p></div>
    ${ls.length?`<section class="sec"><div class="hd"><h2>មេរៀន</h2></div><div class="lgrid">${ls.map(([c,l,i])=>lessonCard(c,l,i)).join("")}</div></section>`:""}
    ${ps.length?`<section class="sec"><div class="hd"><h2>Prompt</h2></div><div class="grid">${ps.map(promptTile).join("")}</div></section>`:""}
+   ${tp.length?`<section class="sec"><div class="hd"><h2>គន្លឹះ AI</h2></div><div class="kbl">${tp.map(([k,x])=>`<a href="#tips/${k}">${esc(x.t)}</a>`).join("")}</div></section>`:""}
    ${ks.length?`<section class="sec"><div class="hd"><h2>ពាក្យគន្លឹះ</h2></div><div class="kgrid">${ks.map(kwCard).join("")}</div></section>`:""}
    ${kb2.length?`<section class="sec"><div class="hd"><h2>បណ្ណាល័យ</h2></div><div class="kbl">${kb2.map(k=>`<a href="#kb/${k.id}">${esc(k.t)}</a>`).join("")}</div></section>`:""}
    ${po.length?`<section class="sec"><div class="hd"><h2>Poster</h2></div><div class="grid">${po.map(([p,i])=>posterTile(p,i)).join("")}</div></section>`:""}
@@ -581,6 +604,27 @@ function openPoster(i, k = 0){
    <h3 style="font-size:17px;margin-top:18px">Prompt ស្រដៀង</h3>${rel.map(promptCard).join("")}</div>`);
 }
 
+/* ===== 技巧：AI 写代码 · 内容创作 · GitHub Skill/Plugin（数据在 tips.js）===== */
+const TIPTABS = [["code","AI សរសេរកូដ"],["content","បង្កើតមាតិកា"],["skills","Skill & Plugin"]];
+function tips(tab){
+  const X = window.TIPS || {code:[],content:[],repos:[]};
+  if (!TIPTABS.some(([k]) => k === tab)) tab = T() && T().id === "content" ? "content" : "code";
+  const kfmt = n => n >= 1000 ? (Math.round(n/100)/10).toString().replace(/\.0$/,"") + "k" : String(n);
+  const tipCard = (x, i) => `<div class="tip"><div class="no">${i+1}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+     ${x.ex ? `<div class="pc"><div class="top"><span>សាកប្រើ</span><button class="cp" type="button" data-copy="${esc(x.ex)}">ចម្លង Prompt</button></div><pre>${hl(x.ex)}</pre></div>` : ""}</div>`;
+  const repo = x => { const [o, n] = x.r.split("/"); return `<a class="repo" href="https://github.com/${esc(x.r)}" target="_blank" rel="noopener">
+     <div class="rn"><span>${esc(o)} /</span> ${esc(n)}</div><div class="st"><b>★ ${kfmt(x.s)}</b>${x.o ? tag("ផ្លូវការ") : ""}${tag(x.k==="code" ? "សរសេរកូដ" : "មាតិកា", 1)}</div>
+     <p>${esc(x.d)}</p><span class="go">បើកលើ GitHub ↗</span></a>`; };
+  const byStars = k => X.repos.filter(x => x.k === k).sort((a,b) => (b.o||0)-(a.o||0) || b.s-a.s);
+  let body;
+  if (tab === "skills") body = `<div class="note">Skill និង Plugin ទាំងនេះ មិនមែនជារបស់ coHub ទេ។ ចំនួនផ្កាយ (★) គិតត្រឹមថ្ងៃ ${esc(X.asof)}។ មុនដំឡើង សូមអាន README និង SKILL.md ព្រោះវាអាចដំណើរការកូដលើកុំព្យូទ័ររបស់អ្នក។</div>
+     <section class="sec"><div class="hd"><h2>សម្រាប់សរសេរកូដ</h2></div><div class="rgrid">${byStars("code").map(repo).join("")}</div></section>
+     <section class="sec"><div class="hd"><h2>សម្រាប់អ្នកបង្កើតមាតិកា</h2></div><div class="rgrid">${byStars("content").map(repo).join("")}</div></section>`;
+  else body = `<div class="tipg">${X[tab].map(tipCard).join("")}</div>`;
+  return `<div class="wrap"><div class="ptitle"><h1>គន្លឹះប្រើ AI</h1><p>គន្លឹះខ្លីៗ ដែលប្រើបានភ្លាម។ ពាក្យក្នុង [ ] ប្តូរជាព័ត៌មានរបស់អ្នក។</p></div>
+   <div class="tabs">${TIPTABS.map(([k,x]) => `<button type="button" data-go="tips/${k}" aria-pressed="${k===tab}">${x}</button>`).join("")}</div>${body}</div>`;
+}
+
 /* ===== 网站模板 ===== */
 function sites(){
   const S = window.SITES || [];
@@ -670,12 +714,13 @@ function route(){
   if (a === "t") { setTrack(b); history.replaceState(null, "", "#home"); a = cur = "home"; }
   if ((a === "lesson" || a === "lessons") && trackOfCourse(b)) setTrack(trackOfCourse(b).id);
   if (!T() && a !== "search") { a = "start"; }
-  else if (["prompts","slides","posters","sites","keywords","kb"].includes(a) && !has(a) && !(a === "kb" && b)) { a = cur = "home"; }
+  else if (["prompts","tips","slides","posters","sites","keywords","kb"].includes(a) && !has(a) && !(a === "kb" && b)) { a = cur = "home"; }
   if (a === "start") { html = start(); cur = ""; }
   else if (!T()) { html = start(); cur = ""; }
   else if (a === "lessons") html = lessons(b);
   else if (a === "lesson") { html = lesson(b, +c); cur = "lessons"; }
   else if (a === "prompts") html = prompts(b);
+  else if (a === "tips") html = tips(b);
   else if (a === "slides") html = slides();
   else if (a === "posters") html = posters();
   else if (a === "sites") html = sites();
