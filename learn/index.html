@@ -461,6 +461,13 @@ body.nofs{overflow:hidden}
 .modal{background:var(--card);border-radius:20px;width:min(1100px,100%);max-height:calc(100svh - 40px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);position:relative}
 .modal .vw{background:#15120F;display:grid;place-items:center;position:relative;min-height:300px}
 .modal .vw img,.modal .vw video{max-width:100%;max-height:calc(100svh - 40px);display:block}
+.duo{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 12px;width:100%}
+.duo figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
+.duo video{height:340px;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#15120F;display:block}
+.duo.wide figure:last-child video{aspect-ratio:16/9;height:auto;width:100%;max-width:300px}
+.duo figcaption{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B5F57}
+.duo .arr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gin);color:var(--ink);display:grid;place-items:center;font-size:18px}
+@media(max-width:820px){.duo{gap:8px;padding:16px 8px}.duo video{height:auto;width:100%}.duo .arr{width:28px;height:28px;font-size:14px}}
 .epack{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0 8px}
 .epack .reel{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#15120F;cursor:pointer;aspect-ratio:9/16;width:100%}
 .epack .reel img{width:100%;height:100%;object-fit:cover;display:block}
@@ -608,7 +615,7 @@ function promptCard(p){
 /* 一行一个 Prompt：左边效果图，右边 Prompt 全文 + 复制，不用弹窗 */
 function promptRow(p, cls = ""){
   const locked = !p.free && !member;
-  const im = p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
+  const im = p.media ? p.media : p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
   const used = lessonsUsing(p.id);
   return `<article class="pr${cls ? " "+cls : ""}" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
    <div class="pin"><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div><h3>${esc(p.t)}</h3>
@@ -857,14 +864,23 @@ const EPK = () => window.EDITPACK || {styles:{}, files:[]};
 const packBits = x => { const k = EPK().styles[x.id]; if (!k) return {};
   return {extra: `<button class="btn line" type="button" data-vid="${esc(x.id)}">មើលវីដេអូ</button>`,
     more: `<details class="spec"><summary>Prompt ពេញ (Style spec)</summary><p class="small">សម្រាប់ធ្វើស្ទីលនេះឡើងវិញ ដោយ AI ឬឧបករណ៍ផ្សេង ពេលគ្មាន Skill។</p><pre>${esc(k.spec)}</pre><button class="cp" type="button" data-copy="${esc(k.spec)}">ចម្លង Prompt</button></details>`}; };
-const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p, how: kind === "edit" && T() && T().samples ? T().samples.edit.how : "", ...(kind === "edit" ? packBits(x) : {})}, kind === "edit" ? "vid" : "tall");
+const duo = x => { const k = EPK().styles[x.id], r = EPK().raw; if (!k || !r) return "";
+  const v = (src, po, cap) => `<figure><video src="${src}" poster="${po}" muted loop playsinline preload="none"></video><figcaption>${esc(cap)}</figcaption></figure>`;
+  return `<div class="duo${k.wide ? " wide" : ""}">${v(r.video, r.poster, "RAW")}<span class="arr">→</span>${v(k.video, k.poster, x.en)}</div>`; };
+const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? "Style " + x.id.slice(1) : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t: kind === "edit" ? x.en : x.t, media: kind === "edit" ? duo(x) : "", img:x.img, demo:x.demo, free:true, p:x.p, how: kind === "edit" && T() && T().samples ? T().samples.edit.how : "", ...(kind === "edit" ? packBits(x) : {})}, kind === "edit" ? "vid" : "tall");
 function openVid(id){
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
-  const t = x ? x.t : "ថតតែម្តង កាត់តបាន ១២ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
+  const t = x ? x.en : "ថតតែម្តង កាត់តបាន ១២ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
   modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
    <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។ វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
    ${x ? `<div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(x.p)}">ចម្លង Prompt</button><a class="btn line" href="${k.video}" download>ទាញយកវីដេអូ</a></div>` : ""}</div>`);
 }
+/* RAW 和成片：滚到眼前时一起静音播放，离开就暂停 */
+const duoIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  const vs = [...e.target.querySelectorAll("video")];
+  if (e.isIntersecting) { vs.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); } else vs.forEach(v => v.pause());
+}), {threshold: 0.4}) : null;
+function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll("#main .duo").forEach(d => duoIO.observe(d)); } }
 function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ១២ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
@@ -1041,7 +1057,7 @@ function route(){
   else if (a === "kb") html = b ? kbItem(b) : kb();
   else if (a === "search") { html = search(b || ""); cur = ""; }
   else { html = home(); cur = "home"; }
-  $("#main").innerHTML = html; paintNav(cur);
+  $("#main").innerHTML = html; paintNav(cur); watchDuo();
   if (a === "edits" && b && document.getElementById("s-"+b)) { const el = document.getElementById("s-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
   else if (a === "prompts" && b && document.getElementById("p-"+b)) { const el = document.getElementById("p-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
   else if (a !== "keywords" || !b) scrollTo(0, 0);
