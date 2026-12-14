@@ -588,15 +588,15 @@ footer a{color:var(--hub);text-decoration:none}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
-<script src="content.js?v=20261215-n0108"></script>
-<script src="catalog.js?v=20261215-n0108"></script>
-<script src="sites.js?v=20261215-n0108"></script>
-<script src="site-pack.js?v=20261215-n0108"></script>
-<script src="tips.js?v=20261215-n0108"></script>
-<script src="styles.js?v=20261215-n0108"></script>
-<script src="illus.js?v=20261215-n0108"></script>
-<script src="demos.js?v=20261215-n0108"></script>
-<script src="edit-pack.js?v=20261215-n0108"></script>
+<script src="content.js?v=20261215-h0118"></script>
+<script src="catalog.js?v=20261215-h0118"></script>
+<script src="sites.js?v=20261215-h0118"></script>
+<script src="site-pack.js?v=20261215-h0118"></script>
+<script src="tips.js?v=20261215-h0118"></script>
+<script src="styles.js?v=20261215-h0118"></script>
+<script src="illus.js?v=20261215-h0118"></script>
+<script src="demos.js?v=20261215-h0118"></script>
+<script src="edit-pack.js?v=20261215-h0118"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1100,6 +1100,7 @@ function edits(){
 }
 /* Template Video：页内分类跳转 + 动画模板区（数据在 edit-pack.js 的 anim / animZip） */
 function moreSec(){
+  return ""; /* 暂时隐藏「同一条视频 7 种风格」和「更多风格」：删掉这一行就恢复 */
   const P = window.EDITPACK || {}, card = x => `<figure class="mcard"><video src="${x.v}" poster="${x.poster}" muted loop playsinline preload="none"></video><figcaption>${esc(x.en)}</figcaption></figure>`;
   return `${(P.seven||[]).length ? `<h3 class="mh">វីដេអូដូចគ្នា ៧ ស្ទីល · ៣៩ វិនាទី</h3><p class="small mp">វីដេអូដើមតែមួយ កាត់តជា ៧ ស្ទីលខុសគ្នា។ ចុចវីដេអូ ដើម្បីមើលពេញ និងស្តាប់សំឡេង។</p><div class="mwall s7">${P.seven.map(card).join("")}</div>` : ""}
    ${(P.more||[]).length ? `<h3 class="mh">ស្ទីលបន្ថែម</h3><p class="small mp">គំរូខ្លីៗ ៥–៦ វិនាទី។ Prompt នៃស្ទីលទាំងនេះ នឹងបន្ថែមឆាប់ៗ។</p><div class="mwall">${P.more.map(card).join("")}</div>` : ""}`;
