@@ -269,5 +269,194 @@ window.EDITPACK = {
    "sk": "1920s Newsreel",
    "img": true
   }
+ ],
+ "more": [
+  {
+   "en": "Hype Relay",
+   "v": "../media/edit-more/01-hype-relay.mp4",
+   "poster": "../media/edit-more/01-hype-relay.jpg"
+  },
+  {
+   "en": "Hype Stack",
+   "v": "../media/edit-more/02-hype-stack.mp4",
+   "poster": "../media/edit-more/02-hype-stack.jpg"
+  },
+  {
+   "en": "Split Hybrid",
+   "v": "../media/edit-more/03-split-hybrid.mp4",
+   "poster": "../media/edit-more/03-split-hybrid.jpg"
+  },
+  {
+   "en": "Liquid Shine",
+   "v": "../media/edit-more/04-liquid-shine.mp4",
+   "poster": "../media/edit-more/04-liquid-shine.jpg"
+  },
+  {
+   "en": "Liquid Glass",
+   "v": "../media/edit-more/05-liquid-glass.mp4",
+   "poster": "../media/edit-more/05-liquid-glass.jpg"
+  },
+  {
+   "en": "Screen Split",
+   "v": "../media/edit-more/06-screen-split.mp4",
+   "poster": "../media/edit-more/06-screen-split.jpg"
+  },
+  {
+   "en": "Text Motion",
+   "v": "../media/edit-more/07-text-motion.mp4",
+   "poster": "../media/edit-more/07-text-motion.jpg"
+  },
+  {
+   "en": "Big Text",
+   "v": "../media/edit-more/08-big-text.mp4",
+   "poster": "../media/edit-more/08-big-text.jpg"
+  },
+  {
+   "en": "Tracking",
+   "v": "../media/edit-more/09-tracking.mp4",
+   "poster": "../media/edit-more/09-tracking.jpg"
+  },
+  {
+   "en": "Split Board",
+   "v": "../media/edit-more/10-split-board.mp4",
+   "poster": "../media/edit-more/10-split-board.jpg"
+  },
+  {
+   "en": "Claude Frame",
+   "v": "../media/edit-more/11-claude-frame.mp4",
+   "poster": "../media/edit-more/11-claude-frame.jpg"
+  },
+  {
+   "en": "Orbit Cards",
+   "v": "../media/edit-more/12-orbit-cards.mp4",
+   "poster": "../media/edit-more/12-orbit-cards.jpg"
+  },
+  {
+   "en": "Glass",
+   "v": "../media/edit-more/13-glass.mp4",
+   "poster": "../media/edit-more/13-glass.jpg"
+  },
+  {
+   "en": "Raw Vs Edited",
+   "v": "../media/edit-more/14-raw-vs-edited.mp4",
+   "poster": "../media/edit-more/14-raw-vs-edited.jpg"
+  },
+  {
+   "en": "Screen Walkthrough",
+   "v": "../media/edit-more/15-screen-walkthrough.mp4",
+   "poster": "../media/edit-more/15-screen-walkthrough.jpg"
+  },
+  {
+   "en": "Whiteboard",
+   "v": "../media/edit-more/16-whiteboard.mp4",
+   "poster": "../media/edit-more/16-whiteboard.jpg"
+  },
+  {
+   "en": "Mascot Story",
+   "v": "../media/edit-more/17-mascot-story.mp4",
+   "poster": "../media/edit-more/17-mascot-story.jpg"
+  },
+  {
+   "en": "Sample",
+   "v": "../media/edit-more/18-sample.mp4",
+   "poster": "../media/edit-more/18-sample.jpg"
+  },
+  {
+   "en": "Premium",
+   "v": "../media/edit-more/19-premium.mp4",
+   "poster": "../media/edit-more/19-premium.jpg"
+  },
+  {
+   "en": "Mascot Mix",
+   "v": "../media/edit-more/20-mascot-mix.mp4",
+   "poster": "../media/edit-more/20-mascot-mix.jpg"
+  },
+  {
+   "en": "Real Talk",
+   "v": "../media/edit-more/21-real-talk.mp4",
+   "poster": "../media/edit-more/21-real-talk.jpg"
+  },
+  {
+   "en": "Mascot Fun",
+   "v": "../media/edit-more/22-mascot-fun.mp4",
+   "poster": "../media/edit-more/22-mascot-fun.jpg"
+  },
+  {
+   "en": "Clear Explainer",
+   "v": "../media/edit-more/23-clear-explainer.mp4",
+   "poster": "../media/edit-more/23-clear-explainer.jpg"
+  },
+  {
+   "en": "Soft Clean",
+   "v": "../media/edit-more/24-soft-clean.mp4",
+   "poster": "../media/edit-more/24-soft-clean.jpg"
+  },
+  {
+   "en": "Luxe Editorial",
+   "v": "../media/edit-more/25-luxe-editorial.mp4",
+   "poster": "../media/edit-more/25-luxe-editorial.jpg"
+  },
+  {
+   "en": "Pop Kinetic",
+   "v": "../media/edit-more/26-pop-kinetic.mp4",
+   "poster": "../media/edit-more/26-pop-kinetic.jpg"
+  },
+  {
+   "en": "Offer Banner",
+   "v": "../media/edit-more/27-offer-banner.mp4",
+   "poster": "../media/edit-more/27-offer-banner.jpg"
+  },
+  {
+   "en": "Native Notes",
+   "v": "../media/edit-more/28-native-notes.mp4",
+   "poster": "../media/edit-more/28-native-notes.jpg"
+  },
+  {
+   "en": "Khmer Heritage",
+   "v": "../media/edit-more/29-khmer-heritage.mp4",
+   "poster": "../media/edit-more/29-khmer-heritage.jpg"
+  }
+ ],
+ "seven": [
+  {
+   "en": "RAW vs Edited",
+   "v": "../media/edit-more/seven/raw-vs-edited.mp4",
+   "poster": "../media/edit-more/seven/raw-vs-edited.jpg"
+  },
+  {
+   "en": "Clear Explainer",
+   "v": "../media/edit-more/seven/clear-explainer.mp4",
+   "poster": "../media/edit-more/seven/clear-explainer.jpg"
+  },
+  {
+   "en": "Khmer Heritage",
+   "v": "../media/edit-more/seven/khmer-heritage.mp4",
+   "poster": "../media/edit-more/seven/khmer-heritage.jpg"
+  },
+  {
+   "en": "Luxe Editorial",
+   "v": "../media/edit-more/seven/luxe-editorial.mp4",
+   "poster": "../media/edit-more/seven/luxe-editorial.jpg"
+  },
+  {
+   "en": "Mascot Mix",
+   "v": "../media/edit-more/seven/mascot-mix.mp4",
+   "poster": "../media/edit-more/seven/mascot-mix.jpg"
+  },
+  {
+   "en": "Offer Banner",
+   "v": "../media/edit-more/seven/offer-banner.mp4",
+   "poster": "../media/edit-more/seven/offer-banner.jpg"
+  },
+  {
+   "en": "Pop Kinetic",
+   "v": "../media/edit-more/seven/pop-kinetic.mp4",
+   "poster": "../media/edit-more/seven/pop-kinetic.jpg"
+  },
+  {
+   "en": "Soft Clean",
+   "v": "../media/edit-more/seven/soft-clean.mp4",
+   "poster": "../media/edit-more/seven/soft-clean.jpg"
+  }
  ]
 };

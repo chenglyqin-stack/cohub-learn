@@ -178,6 +178,7 @@ main{min-height:70vh;padding-bottom:80px}
 .arow .aleft{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}.arow .avw{position:relative;border-radius:14px;overflow:hidden;background:#15120F}.arow .avw video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;max-height:none}
 .arow .aact{display:flex;flex-wrap:wrap;gap:8px}.arow .aright{min-width:0;display:flex;flex-direction:column;gap:6px}.arow .aright h3{margin:0;font-size:22px}.arow .aright>p{margin:0 0 6px}
 .arow.h{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.arow.h .avw video{aspect-ratio:16/9}
+.mh{margin:28px 0 4px;font-size:20px}.mp{margin:0 0 12px}.mwall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.mcard{margin:0;display:flex;flex-direction:column;gap:6px}.mcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#15120F;cursor:pointer}.mcard figcaption{font:600 14px/1.35 "Outfit",sans-serif}.mwall.s7{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.mwall{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.mwall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .agrp{margin-top:26px}.agh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}.agh h3{margin:0;font-size:20px}.adl{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ause{margin:12px 0 0;padding:12px 16px;background:var(--hubsoft);border-radius:12px;color:var(--hubdeep)}
 .arows.gh,.arows.gv{align-items:stretch}.arows.gh{grid-template-columns:repeat(4,minmax(0,1fr))}.arows.gv{grid-template-columns:repeat(4,minmax(0,1fr))}
 .arows.gh .arow,.arows.gv .arow{display:flex;flex-direction:column;gap:10px;padding:14px}.arows.gh .arow .aright,.arows.gv .arow .aright{flex:1;gap:4px}.arows.gh .arow .aright h3,.arows.gv .arow .aright h3{font-size:18px}.arows.gh .arow .aact,.arows.gv .arow .aact{margin-top:auto}
@@ -587,15 +588,15 @@ footer a{color:var(--hub);text-decoration:none}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
-<script src="content.js?v=20261214-202731"></script>
-<script src="catalog.js?v=20261214-202731"></script>
-<script src="sites.js?v=20261214-202731"></script>
-<script src="site-pack.js?v=20261214-202731"></script>
-<script src="tips.js?v=20261214-202731"></script>
-<script src="styles.js?v=20261214-202731"></script>
-<script src="illus.js?v=20261214-202731"></script>
-<script src="demos.js?v=20261214-202731"></script>
-<script src="edit-pack.js?v=20261214-202731"></script>
+<script src="content.js?v=20261214-203246"></script>
+<script src="catalog.js?v=20261214-203246"></script>
+<script src="sites.js?v=20261214-203246"></script>
+<script src="site-pack.js?v=20261214-203246"></script>
+<script src="tips.js?v=20261214-203246"></script>
+<script src="styles.js?v=20261214-203246"></script>
+<script src="illus.js?v=20261214-203246"></script>
+<script src="demos.js?v=20261214-203246"></script>
+<script src="edit-pack.js?v=20261214-203246"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1089,15 +1090,22 @@ function edits(){
   if (S) return `<div class="wrap"><div class="ptitle"><h1>Template Video</h1><p>គំរូវីដេអូដែល coHub ធ្វើ៖ ស្ទីលកាត់តវីដេអូ និងវីដេអូចលនា ហើយយើងបន្ថែមស្ទីលថ្មីជានិច្ច។ ចូលចិត្តមួយណា ចម្លង Prompt ហើយផ្ញើទៅ Claude។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${tvTabs()}${packTop()}
    ${flowBox(S)}
    <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
-   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></details>
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>
    ${animSec()}
    ${S.more.map(m => `<h2 class="subh">${esc(m.h)}</h2><section class="smp two" id="s-${m.id}"><div class="pim"><img src="${m.img}" alt="${esc(m.h)}" loading="lazy"></div><div>${stepList(m.steps)}${m.lesson ? `<p class="small" style="margin:14px 0 0"><a href="#lesson/${m.lesson}" style="color:var(--hub)">មេរៀនទី ${m.lesson.split("/")[1]} →</a></p>` : ""}</div></section>`).join("")}
    ${S.extra.length ? `<h2 class="subh">វីដេអូ</h2><div class="plist">${S.extra.map(promptById).filter(p => p && shownPrompt(p)).map(p => promptRow(p)).join("")}</div>` : ""}</div>`;
   return `<div class="wrap"><div class="ptitle"><h1>Template Video</h1><p>គំរូវីដេអូដែល coHub ធ្វើ៖ ស្ទីលកាត់តវីដេអូ និងវីដេអូចលនា ហើយយើងបន្ថែមស្ទីលថ្មីជានិច្ច។ ចូលចិត្តមួយណា ចម្លង Prompt ហើយផ្ញើទៅ Claude។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${tvTabs()}
    <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
-   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></details>${animSec()}</div>`;
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>${animSec()}</div>`;
 }
 /* Template Video：页内分类跳转 + 动画模板区（数据在 edit-pack.js 的 anim / animZip） */
+function moreSec(){
+  const P = window.EDITPACK || {}, card = x => `<figure class="mcard"><video src="${x.v}" poster="${x.poster}" muted loop playsinline preload="none"></video><figcaption>${esc(x.en)}</figcaption></figure>`;
+  return `${(P.seven||[]).length ? `<h3 class="mh">វីដេអូដូចគ្នា ៧ ស្ទីល · ៣៩ វិនាទី</h3><p class="small mp">វីដេអូដើមតែមួយ កាត់តជា ៧ ស្ទីលខុសគ្នា។ ចុចវីដេអូ ដើម្បីមើលពេញ និងស្តាប់សំឡេង។</p><div class="mwall s7">${P.seven.map(card).join("")}</div>` : ""}
+   ${(P.more||[]).length ? `<h3 class="mh">ស្ទីលបន្ថែម</h3><p class="small mp">គំរូខ្លីៗ ៥–៦ វិនាទី។ Prompt នៃស្ទីលទាំងនេះ នឹងបន្ថែមឆាប់ៗ។</p><div class="mwall">${P.more.map(card).join("")}</div>` : ""}`;
+}
+document.addEventListener("mouseover", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v && v.paused) v.play().catch(() => {}); });
+document.addEventListener("mouseout", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v) v.pause(); });
 function tvTabs(){
   const A = (window.EDITPACK||{}).anim || [], n = ((window.STYLES||{edits:[]}).edits||[]).length;
   return `<nav class="tvtabs" aria-label="Template Video"><a href="#" data-jump="tv-edit">ស្ទីលកាត់តវីដេអូ</a>${A.length ? `<a href="#" data-jump="tv-anim">វីដេអូចលនា</a>` : ""}</nav><details class="tvsec" id="tv-edit" open><summary><h2>ស្ទីលកាត់តវីដេអូ</h2><span class="tvc" aria-hidden="true"></span></summary>`;
