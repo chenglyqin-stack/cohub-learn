@@ -194,9 +194,9 @@ window.STYLES = {
   {
    "id": "s05",
    "t": "បែងពីរ ៥០/៥០",
-   "en": "Obsidian 50/50",
+   "en": "Dark Split 50/50",
    "img": "../img/styles/s05.webp",
-   "p": "/cohub-editing-skill style Obsidian 50/50\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Dark Split 50/50\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
   },
   {
    "id": "s06",
@@ -246,13 +246,6 @@ window.STYLES = {
    "en": "Lesson Slides 16:9",
    "img": "../img/styles/s12.webp",
    "p": "/cohub-editing-skill style Lesson Slides 16:9\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
-  },
-  {
-   "id": "s13",
-   "t": "បែងអេក្រង់ បង្រៀន",
-   "en": "Split-Screen Tutorial",
-   "img": "../img/styles/s13.webp",
-   "p": "/cohub-editing-skill style Split-Screen Tutorial\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
   }
  ]
 };
