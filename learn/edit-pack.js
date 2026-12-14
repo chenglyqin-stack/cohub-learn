@@ -58,20 +58,7 @@ window.EDITPACK = {
   "video": "../media/edit-pack/showreel.mp4",
   "poster": "../media/edit-pack/showreel.jpg"
  },
- "files": [
-  {
-   "href": "../media/edit-pack/coHub-edit-practice.zip",
-   "t": "សម្ភារៈហាត់៖ វីដេអូដើម + .SRT",
-   "size": "17 MB",
-   "d": "សម្រាប់ហាត់តែប៉ុណ្ណោះ៖ វីដេអូ B-roll ៤៨ វិនាទី និងអក្សររត់ខ្មែរ .SRT។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។"
-  },
-  {
-   "href": "../media/edit-pack/cohub-editing-skill.zip",
-   "t": "Skill កាត់តវីដេអូ",
-   "size": "0.5 MB",
-   "d": "លំហូរការងារ និង Prompt រចនាស្ទីលនីមួយៗ។ វីដេអូ B-roll សំឡេង និង SFX អ្នករៀបចំខ្លួនឯង ឬឱ្យ AI រៀបចំឱ្យ។"
-  }
- ],
+ "files": [],
  "styles": {
   "s01": {
    "video": "../media/edit-pack/01-dark-hud.mp4",
