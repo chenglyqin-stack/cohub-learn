@@ -287,6 +287,34 @@ main{min-height:70vh;padding-bottom:80px}
 .deck .sl.key .big::before{content:"\201C";display:block;font:600 max(46px,7cqw)/.6 "Outfit",serif;color:var(--gin);margin-bottom:max(6px,1cqw)}
 /* 只有一段文字（如 កិច្ចការ）：放大放进白卡 */
 .deck .sl.note p{background:var(--card);border:1px solid var(--line);border-left:max(5px,.6cqw) solid var(--gin);border-radius:max(14px,1.8cqw);padding:max(16px,2.6cqw) max(18px,3cqw);font-size:max(17px,2.6cqw);line-height:1.7;color:var(--ink);box-shadow:0 6px 18px #241B170D}
+/* 标题卡 · 步骤 · 对比 · 大数字 · 小标签 */
+.deck .cards.tc .cd b{font:700 max(16px,2.1cqw)/1.45 "Kantumruy Pro","Outfit",sans-serif;color:var(--hubdeep)}
+.deck .cards.tc .cd span:last-child{color:var(--soft);font-size:max(14px,1.75cqw)}
+.deck .st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:max(10px,1.6cqw)}
+.deck .st li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:max(14px,1.8cqw);padding:max(14px,2cqw) max(12px,1.6cqw);display:flex;flex-direction:column;align-items:center;text-align:center;gap:max(8px,1cqw);box-shadow:0 6px 18px #241B170D}
+.deck .st li:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * max(10px,1.6cqw));top:50%;transform:translate(50%,-50%);color:var(--gin);font:600 max(14px,1.8cqw)/1 "Outfit",sans-serif;z-index:2}
+.deck .st .sn{width:max(30px,3.6cqw);height:max(30px,3.6cqw);border-radius:50%;display:grid;place-items:center;background:var(--hub);color:#fff;font:600 max(14px,1.7cqw)/1 "Outfit",sans-serif}
+.deck .st li:nth-child(n+4) .sn{background:var(--gin)}
+.deck .st b{display:block;font:700 max(15px,1.95cqw)/1.45 "Kantumruy Pro",sans-serif;color:var(--hubdeep)}
+.deck .st div span{display:block;font-size:max(13px,1.6cqw);line-height:1.6;color:var(--soft);margin-top:4px}
+.deck .cmp{display:grid;grid-template-columns:1fr 1fr;gap:max(12px,2.2cqw)}
+.deck .cmp>div{border-radius:max(16px,2cqw);padding:max(16px,2.4cqw);border:1px solid var(--line)}
+.deck .cmp .no{background:var(--cocosoft);border-color:#F0D2B8}.deck .cmp .ok{background:var(--hubsoft);border-color:#B9DCD7}
+.deck .cmp .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:max(10px,1.4cqw)}
+.deck .cmp .ch b{font:700 max(17px,2.3cqw)/1.4 "Kantumruy Pro","Outfit",sans-serif}
+.deck .cmp .no .ch b{color:var(--gindeep)}.deck .cmp .ok .ch b{color:var(--hubdeep)}
+.deck .cmp .ch .ic{width:max(26px,3.2cqw);height:max(26px,3.2cqw);border-radius:9px;display:grid;place-items:center;background:#fff;color:var(--gindeep)}
+.deck .cmp .ok .ch .ic{background:var(--hub);color:#fff}.deck .cmp .ch .ic svg{width:60%;height:60%}
+.deck .cmp .ck li .ic{background:#fff}
+.deck .sl.bn .tx{align-items:center;text-align:center}
+.deck .nk{font:700 max(16px,2.3cqw)/1.45 "Kantumruy Pro",sans-serif;color:var(--hubdeep)}
+.deck .num{display:flex;align-items:baseline;gap:max(8px,1.2cqw);justify-content:center}
+.deck .nn{font:600 max(60px,11cqw)/1 "Outfit","Kantumruy Pro",sans-serif;color:var(--gin);letter-spacing:-.02em}
+.deck .nt{font:700 max(18px,3cqw)/1 "Kantumruy Pro",sans-serif;color:var(--gin)}
+.deck .sl.bn p{max-width:80%;color:var(--ink)}
+.deck .pl{display:flex;flex-wrap:wrap;gap:max(8px,1.2cqw);justify-content:center}
+.deck .pl span{background:var(--hubsoft);color:var(--hubdeep);border-radius:999px;padding:.5em 1.1em;font:500 max(13px,1.55cqw)/1.4 "Kantumruy Pro",sans-serif}
+.deck .pl span.o{background:var(--cocosoft);color:var(--gindeep)}
 /* 手机 */
 @media(max-width:600px){
  .deck .sl{aspect-ratio:auto;min-height:420px;padding:16px 18px 24px}
@@ -296,6 +324,12 @@ main{min-height:70vh;padding-bottom:80px}
  .deck .fig .si{max-height:180px;object-position:center 20%}
  .deck .sl.cover.hasimg .fig{order:2}
  .deck .cards{grid-template-columns:1fr}
+ .deck .cards.tc .cd{flex-direction:column}
+ .deck .st{grid-template-columns:1fr}
+ .deck .st li{flex-direction:row;text-align:left;align-items:flex-start}
+ .deck .st li:not(:last-child)::after{display:none}
+ .deck .cmp{grid-template-columns:1fr}
+ .deck .sl.bn p{max-width:100%}
  .deck .cd{flex-direction:row;align-items:flex-start}
  .deck .ck.two{grid-template-columns:1fr}
  .deck .sl.key .big{max-width:100%}
@@ -630,20 +664,27 @@ function deck(sl, label, course){
   const li = x => { const no = /^✗/.test(x); const t = x.replace(/^[✓✗]\s*/,""); return `<li class="${no?"no":""}"><span class="ic">${no?DK_NO:DK_OK}</span><span>${esc(t)}</span></li>`; };
   const one = (s, j) => {
     const key = !s.cover && s.big && !s.b && !s.code && !s.img;
-    const note = !s.cover && s.p && !s.b && !s.code && !s.big && !s.img;
+    const note = !s.cover && s.p && !s.b && !s.code && !s.big && !s.img && !s.cmp && !s.st && !s.num && !s.cards;
+    const tt = x => { const m = String(x).split(/៖\s*/); return m.length > 1 ? `<b>${esc(m[0])}</b><span>${esc(m.slice(1).join("៖ "))}</span>` : `<b>${esc(x)}</b>`; };
     const cards = !s.cover && !s.img && !s.code && !s.big && !s.p && s.b && s.b.length >= 2 && s.b.length <= 4;
     const list = s.b ? (cards
       ? `<div class="cards" style="--n:${s.b.length}">${s.b.map((x,k)=>`<div class="cd"><span class="nb">${two(k+1)}</span><span>${esc(x.replace(/^(?:[①-⑩]|\d+\.)\s*/,""))}</span></div>`).join("")}</div>`
       : `<ul class="ck${s.b.length>5?" two":""}">${s.b.map(li).join("")}</ul>`) : "";
-    const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}<h3>${esc(s.h)}</h3>
-    ${s.p?`<p>${esc(s.p)}</p>`:""}${list}
+    /* 新版式：cards=[{t,d}] 标题卡 · st=[...] 步骤 · cmp=[{h,b},{h,b}] 对比（左差右好）· num 大数字 */
+    const tcards = s.cards ? `<div class="cards tc" style="--n:${s.cards.length}">${s.cards.map((x,k)=>`<div class="cd"><span class="nb">${two(k+1)}</span><b>${esc(x.t)}</b><span>${esc(x.d||"")}</span></div>`).join("")}</div>` : "";
+    const steps = s.st ? `<ol class="st" style="--n:${s.st.length}">${s.st.map((x,k)=>`<li><span class="sn">${k+1}</span><div>${tt(x)}</div></li>`).join("")}</ol>` : "";
+    const cmp = s.cmp ? `<div class="cmp">${s.cmp.map((x,k)=>`<div class="${k?"ok":"no"}"><div class="ch"><b>${esc(x.h)}</b><span class="ic">${k?DK_OK:DK_NO}</span></div><ul class="ck">${x.b.map(y => li(k ? y : "✗ " + y)).join("")}</ul></div>`).join("")}</div>` : "";
+    const num = s.num ? `<div class="num"><span class="nn">${esc(s.num)}</span>${s.np?`<span class="nt">${esc(s.np)}</span>`:""}</div>` : "";
+    const pills = s.pl ? `<div class="pl">${s.pl.map((x,k)=>`<span class="${k%2?"o":""}">${esc(x)}</span>`).join("")}</div>` : "";
+    const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}${s.num?"":`<h3>${esc(s.h)}</h3>`}
+    ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}
     ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}
     ${s.cover?`<span class="by">ជាមួយ Ly Kimsear · coHub Learn</span>`:""}`;
     /* 幻灯片配图：content.js 里给幻灯片加 img（和 alt）。封面图只装饰，alt 留空。图片找不到时自动隐藏，不会出现破图。 */
     const im = s.img ? `<div class="fig"><img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async"></div>` : "";
     const head = `<div class="sh"><span class="lg">${DK_LOGO}<span><b>co</b>Hub</span><i>Learn</i></span><span class="pg">${two(j+1)} / ${two(sl.length)}</span></div>`;
     const body = s.img ? (s.cover ? `<div class="tx">${tx}</div>${im}` : `${im}<div class="tx">${tx}</div>`) : `<div class="tx">${tx}</div>`;
-    return `<div class="sl${s.cover?" cover":""}${key?" key":""}${note?" note":""}${s.img?" hasimg":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${head}<div class="sb">${body}</div></div>`;
+    return `<div class="sl${s.cover?" cover":""}${key?" key":""}${note?" note":""}${s.num?" bn":""}${s.img?" hasimg":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${head}<div class="sb">${body}</div></div>`;
   };
   return `<div class="deck" tabindex="0" aria-label="ស្លាយមេរៀន">${sl.map(one).join("")}
    <div class="dkbar"><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button>
