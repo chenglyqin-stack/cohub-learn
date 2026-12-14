@@ -1,5 +1,9 @@
 /* coHub Learn · AI Edit Pack：12 种风格的成片视频、完整 Prompt（Style spec）、练习素材下载。新的高棉文请母语者检查。 */
 window.EDITPACK = {
+ "raw": {
+  "video": "../media/edit-pack/00-raw.mp4",
+  "poster": "../media/edit-pack/00-raw.jpg"
+ },
  "showreel": {
   "video": "../media/edit-pack/showreel.mp4",
   "poster": "../media/edit-pack/showreel.jpg"
