@@ -588,15 +588,15 @@ footer a{color:var(--hub);text-decoration:none}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
-<script src="content.js?v=20261214-211535"></script>
-<script src="catalog.js?v=20261214-211535"></script>
-<script src="sites.js?v=20261214-211535"></script>
-<script src="site-pack.js?v=20261214-211535"></script>
-<script src="tips.js?v=20261214-211535"></script>
-<script src="styles.js?v=20261214-211535"></script>
-<script src="illus.js?v=20261214-211535"></script>
-<script src="demos.js?v=20261214-211535"></script>
-<script src="edit-pack.js?v=20261214-211535"></script>
+<script src="content.js?v=20261214-215145"></script>
+<script src="catalog.js?v=20261214-215145"></script>
+<script src="sites.js?v=20261214-215145"></script>
+<script src="site-pack.js?v=20261214-215145"></script>
+<script src="tips.js?v=20261214-215145"></script>
+<script src="styles.js?v=20261214-215145"></script>
+<script src="illus.js?v=20261214-215145"></script>
+<script src="demos.js?v=20261214-215145"></script>
+<script src="edit-pack.js?v=20261214-215145"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1032,27 +1032,27 @@ function packTop(){
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។</p></div></section>`;
 }
 function skillInst(){
-  return `<details class="spec inst"><summary>Skill សម្រាប់សិស្ស និងអតិថិជនដែលបានបង់ថ្លៃ · របៀបទទួល និងដំឡើង</summary>
-    <p class="small">Skill របស់ coHub នៅលើ GitHub ជា Repository ឯកជន។ មិនត្រូវការពាក្យសម្ងាត់ ឬ API key ក្នុង Prompt ទេ។</p>
+  return `<div class="adl"><a class="btn hub" href="../media/skills/cohub-editing-skill.zip" download>ទាញយក Skill កាត់តវីដេអូ · 0.3 MB</a><a class="btn hub" href="../media/skills/cohub-animation.zip" download>ទាញយក Skill វីដេអូចលនា · 0.2 MB</a></div>
+  <details class="spec inst"><summary>របៀបដំឡើង Skill (ម្តងប៉ុណ្ណោះ)</summary>
+    <p class="small">Skill មិនត្រូវការគណនី ពាក្យសម្ងាត់ ឬ API key ក្នុង Prompt ទេ។ មិនចាំបាច់ពន្លា ZIP ពេល Upload។</p>
     <div class="ways">
-    <section><h4><b>1</b> ទទួលសិទ្ធិ (ម្តងប៉ុណ្ណោះ)</h4><ol>
-     <li>បង្កើតគណនី GitHub (ឥតគិតថ្លៃ)</li>
-     <li>បន្ទាប់ពីបង់ថ្លៃ ផ្ញើឈ្មោះ GitHub ទៅ coHub</li>
-     <li>ទទួលយកការអញ្ជើញពី GitHub (ក្នុង Email ឬ github.com/notifications)</li></ol></section>
-    <section><h4><b>2</b> Claude Code (App លើកុំព្យូទ័រ ឬ Terminal)</h4><ol>
-     <li>ដំឡើង Python, Node.js, FFmpeg និង GitHub CLI</li>
-     <li>វាយ <code>gh auth login</code> រួច <code>gh auth setup-git</code> ដើម្បីភ្ជាប់គណនី GitHub</li>
-     <li>ក្នុង Claude Code វាយ៖<br><code>/plugin marketplace add chenglyqin-stack/cohub-skills</code><br><code>/plugin install cohub@cohub-skills</code></li></ol>
-     <p class="small">ណែនាំ៖ ដំឡើងម្តង ទទួលបានទាំង Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា។</p></section>
-    <section><h4><b>3</b> Website claude.ai និងទូរស័ព្ទ</h4><ol>
-     <li>claude.ai › Customize › Plugins › Add › Add marketplace</li>
-     <li>វាយ <code>chenglyqin-stack/cohub-skills</code> · បើវាសុំ ចុច Connect GitHub ហើយអនុញ្ញាត Claude GitHub App ឱ្យប្រើ Repository នេះ</li>
-     <li>ដំឡើង Plugin <b>cohub</b> (មិនចាំបាច់ទាញយក ZIP)</li>
-     <li>Settings › Capabilities › បើក Code execution and file creation</li></ol>
+    <section><h4><b>1</b> Website claude.ai</h4><ol>
+     <li>Settings › Capabilities › បើក Code execution and file creation</li>
+     <li>Customize › Skills › + › Upload a skill ហើយជ្រើស ZIP</li>
+     <li>Skill មួយទៀត Upload ម្តងទៀត</li></ol>
      <p class="small">ដំណើរការក្នុង Cloud របស់ Claude៖ វីដេអូខ្លី និងឯកសារតូចៗ ល្អជាង។</p></section>
+    <section><h4><b>2</b> ទូរស័ព្ទ និង Tablet</h4><ol>
+     <li>Upload Skill លើ Website ម្តងសិន (ទូរស័ព្ទ Upload មិនបាន)</li>
+     <li>គណនីតែមួយ ប្រើលើទូរស័ព្ទបានភ្លាម</li></ol></section>
+    <section><h4><b>3</b> App Claude លើកុំព្យូទ័រ (Tab Code)</h4><ol>
+     <li>ដំឡើង Python, Node.js និង FFmpeg</li>
+     <li>ពន្លា ZIP ហើយចម្លង Folder ទៅ <code>%USERPROFILE%\\.claude\\skills\\</code> (Windows) ឬ <code>~/.claude/skills/</code> (Mac)</li>
+     <li>បើក Tab <b>Code</b> ជ្រើស Folder វីដេអូ ហើយវាយ <code>/cohub-editing-skill</code> ឬ <code>/cohub-animation</code></li></ol>
+     <p class="small">ណែនាំ៖ កាត់តលើកុំព្យូទ័ររបស់អ្នក វីដេអូវែងក៏បាន។</p></section>
     <section><h4><b>4</b> ហៅប្រើ</h4><ol>
      <li>កាត់ត៖ <code>/cohub-editing-skill style [ឈ្មោះស្ទីល]</code></li>
-     <li>វីដេអូចលនា៖ ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic</li></ol></section>
+     <li>វីដេអូចលនា៖ ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic</li>
+     <li>កំណែថ្មី៖ ទាញយក ZIP ម្តងទៀត លុប Skill ចាស់ ហើយ Upload ថ្មី</li></ol></section>
     </div>
     <p class="small">ឈ្មោះ Menu អាចប្តូរតាមកំណែកម្មវិធី។</p>
    </details>`;
@@ -1161,7 +1161,7 @@ function animSec(){
   return `<details class="tvsec" id="tv-anim" open><summary><h2>វីដេអូចលនា (Animation)</h2><span class="tvc" aria-hidden="true"></span></summary>
    <p class="small" style="margin:-4px 0 12px">គ្រប់ស្ទីលធ្វើតាមលំហូរដូចគ្នា ខុសគ្នាតែ Prompt។ យើងផ្តល់លំហូរ និង Prompt រចនា។ សំឡេង SFX រូប និង B-roll អ្នករៀបចំខ្លួនឯង ឬឱ្យ AI រៀបចំឱ្យ។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?</p>
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive សម្រាប់ហាត់តែប៉ុណ្ណោះ។</p>
-   ${skillInst()}${animFlow()}<p class="small ause">របៀបប្រើ៖ ដំឡើង Skill ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic។ AI សួរអំពីសំឡេង រូប (តែស្ទីលដែលត្រូវការរូប) និងតន្ត្រី SFX មុន ហើយធ្វើវីដេអូឱ្យដោយស្វ័យប្រវត្តិ។</p>${[["h","វីដេអូផ្តេក · 16:9","YouTube · Facebook · មេរៀន",A.filter(a => a.ratio === "16:9")],["v","វីដេអូបញ្ឈរ · 9:16","TikTok · Reels · Shorts",A.filter(a => a.ratio !== "16:9")]].filter(g => g[3].length).map(([k,t,u,L]) => `<section class="agrp" id="tv-anim-${k}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows g${k}">${L.map(animRow).join("")}</div></section>`).join("")}
+   ${skillInst()}${animFlow()}<p class="small ause">របៀបប្រើ៖ ទាញយក និងដំឡើង Skill ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic។ AI សួរអំពីសំឡេង រូប (តែស្ទីលដែលត្រូវការរូប) និងតន្ត្រី SFX មុន ហើយធ្វើវីដេអូឱ្យដោយស្វ័យប្រវត្តិ។</p>${[["h","វីដេអូផ្តេក · 16:9","YouTube · Facebook · មេរៀន",A.filter(a => a.ratio === "16:9")],["v","វីដេអូបញ្ឈរ · 9:16","TikTok · Reels · Shorts",A.filter(a => a.ratio !== "16:9")]].filter(g => g[3].length).map(([k,t,u,L]) => `<section class="agrp" id="tv-anim-${k}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows g${k}">${L.map(animRow).join("")}</div></section>`).join("")}
    <p class="small" style="margin-top:10px"><a href="#lesson/content/5" style="color:var(--hub)">រៀនធ្វើវីដេអូចលនា · មេរៀនទី ៥ →</a></p></details>`;
 }
 function openPoster(i, k = 0){
