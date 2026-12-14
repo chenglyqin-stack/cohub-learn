@@ -162,7 +162,7 @@ main{min-height:70vh;padding-bottom:80px}
 .pr .mt{display:flex;gap:6px;flex-wrap:wrap}
 .pr .how{margin:0;font-size:14px;color:var(--soft)}
 .pr pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.75 "Kantumruy Pro",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:380px;overflow:auto}
-.pr pre mark,.pc pre mark{background:var(--cocosoft);color:var(--gindeep);border-radius:5px;padding:0 3px}
+.pr pre mark,.pc pre mark,.smp pre mark{background:var(--cocosoft);color:var(--gindeep);border-radius:5px;padding:0 3px}
 .pr .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pr .act .cp{min-height:44px;padding:0 20px;font-size:15px}
 .pr .act .btn{min-height:44px}
@@ -208,6 +208,26 @@ main{min-height:70vh;padding-bottom:80px}
 .lc:hover{border-color:var(--hub)}
 .lc b{font:600 30px/1 "Outfit",sans-serif;color:var(--gin)}
 .lc h3{font-size:17px;line-height:1.45}.lc p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.lc.lci{display:flex;flex-direction:column;padding:0;overflow:hidden;gap:0}
+.lc.lci .im{aspect-ratio:16/9;background:var(--hubsoft)}.lc.lci .im img{display:block;width:100%;height:100%;object-fit:cover}
+.lc.lci .lct{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px 16px}
+/* 样本页：示例 + 步骤 + 复制 Prompt 放在一起 */
+.smp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 18px}
+.smp h2{margin:0 0 12px;font-size:21px}
+.smp ol{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:10px}
+.smp ol>li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.smp ol>li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font:600 15px/1 "Outfit",sans-serif}
+.smp .stx{font-weight:500;line-height:1.6;padding-top:3px}
+.smp details{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.smp summary{cursor:pointer;padding:10px 14px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.smp summary::marker{color:var(--gin)}
+.smp .sp0>details:first-child{margin-top:0}
+.smp details pre{margin:0 12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.75 "Kantumruy Pro",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:340px;overflow:auto}
+.smp details .cp{margin:10px 12px 12px;min-height:44px;padding:0 20px}
+.smp.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;scroll-margin-top:90px}
+.smp.two .pim img{display:block;width:100%;border-radius:12px}
+.smp.flash{outline:3px solid var(--gin);outline-offset:2px}
+@media(max-width:760px){.smp{padding:16px}.smp.two{grid-template-columns:1fr}}
 .lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:20px}
 .crumb{font-size:14px;color:var(--soft);margin-top:30px}.crumb a{color:var(--hub);text-decoration:none}
 .lesson h1{font-size:clamp(28px,4vw,42px);margin:8px 0 10px}
@@ -554,7 +574,7 @@ const NI = {
 const nico = h => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[h]||""}</svg>`;
 function paintNav(cur){
   const t = T(), pages = t ? ["home", ...t.pages] : [];
-  const items = NAV.filter(([h]) => pages.includes(h));
+  const items = pages.map(h => NAV.find(([k]) => k === h)).filter(Boolean);
   $("#nav").innerHTML = items.map(([h,x]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""}>${x}</a>`).join("");
   $("#bnav").innerHTML = items.map(([h,x]) => `<a href="#${h}" ${cur===h?'aria-current="page"':""} aria-label="${x}">${nico(h)}<span>${SHORT[h]||x}</span></a>`).join("");
   $("#bnav").hidden = !t; document.body.classList.toggle("hasb", !!t);
@@ -578,7 +598,7 @@ function promptRow(p, cls = ""){
   const used = lessonsUsing(p.id);
   return `<article class="pr${cls ? " "+cls : ""}" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
    <div class="pin"><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div><h3>${esc(p.t)}</h3>
-   <p class="how">ចម្លង ហើយប្តូរពាក្យពណ៌ទឹកក្រូចក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។</p>
+   <p class="how">${p.how ? esc(p.how) : "ចម្លង ហើយប្តូរពាក្យពណ៌ទឹកក្រូចក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។"}</p>
    ${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : `<pre>${hl(p.p)}</pre>`}
    <div class="act">${locked ? "" : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}${p.demo ? `<a class="btn line" href="${p.demo}" target="_blank" rel="noopener">មើលគំរូពិត ↗</a>` : ""}</div>
    ${used ? `<p class="use">ប្រើក្នុងមេរៀន៖ ${used}</p>` : ""}</div></article>`;
@@ -623,13 +643,13 @@ function home(){
   return `<div class="wrap"><section class="hero"><p class="small" style="margin:0 auto 6px;color:var(--gindeep);font-weight:500">ផ្លូវរៀន</p><h1>${esc(t.name)}</h1>
    <p>${esc(t.about)}</p>
    <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
-   <div class="stats">${stat(tLessons().length, "មេរៀន")}${stat(ps.length, "Prompt")}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat((window.STYLES||{posters:[]}).posters.length, "Poster គំរូ") : ""}${has("edits") ? stat((window.STYLES||{edits:[]}).edits.length, "ស្ទីលវីដេអូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
+   <div class="stats">${stat(tLessons().length, "មេរៀន")}${has("prompts") ? stat(ps.length, "Prompt") : ""}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat((window.STYLES||{posters:[]}).posters.length, "Poster គំរូ") : ""}${has("edits") ? stat((window.STYLES||{edits:[]}).edits.length, "ស្ទីលវីដេអូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
    ${cs[0] && cs[0].intro ? `<div class="cintro" style="margin-top:28px"><h2>${esc(cs[0].intro.h)}</h2><ul>${cs[0].intro.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
    <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
-    <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}"><div class="art ${c.art||"a6"}" style="height:120px"></div><div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
-   <section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>
+    <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}">${c.img ? `<div class="im r169"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div>` : `<div class="art ${c.art||"a6"}" style="height:120px"></div>`}<div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
+   ${has("prompts") ? `<section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>` : ""}
    ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ ចម្លងបាន</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${(window.STYLES||{posters:[]}).posters.filter((_,i) => i%5===0).map(x => `<a class="c" href="#posters"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3></div></a>`).join("")}</div></section>` : ""}
-   ${has("edits") ? `<section class="sec"><div class="hd"><h2>ស្ទីលកាត់តវីដេអូ</h2><a href="#edits">មើលទាំង ១៣ →</a></div><div class="grid wide">${(window.STYLES||{edits:[]}).edits.slice(0,3).map(x => `<a class="c" href="#edits"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3><div class="mt">${tag(x.en,1)}</div></div></a>`).join("")}</div></section>` : ""}
+   ${has("edits") ? `<section class="sec"><div class="hd"><h2>ស្ទីលកាត់តវីដេអូ</h2><a href="#edits">មើលទាំង ១៣ →</a></div><div class="grid wide">${(window.STYLES||{edits:[]}).edits.slice(0, t.samples ? 2 : 3).map(x => `<a class="c" href="#edits"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3><div class="mt">${tag(x.en,1)}</div></div></a>`).join("")}${t.samples ? t.samples.more.map(m => `<a class="c" href="#edits/${m.id}"><div class="im"><img src="${m.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(m.h)}</h3></div></a>`).join("") : ""}</div></section>` : ""}
    ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
    ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide">${(window.SITES||[]).slice(0,3).map(s => `<a class="c" href="#sites"><div class="im"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"></div><div class="bd"><h3>${esc(s.name)}</h3><div class="mt">${s.tags.map((t,i) => tag(t, i===s.tags.length-1)).join("")}</div></div></a>`).join("")}</div></section>` : ""}
    </div>`;
@@ -639,7 +659,7 @@ function home(){
 function search(q){
   q = q.trim().toLowerCase();
   const hit = s => String(s).toLowerCase().includes(q);
-  const ps = tPrompts().filter(p => hit(p.t+p.cat+p.tool+p.p));
+  const ps = has("prompts") ? tPrompts().filter(p => hit(p.t+p.cat+p.tool+p.p)) : [];
   const ks = tKeywords().filter(k => hit(k.k+k.km+k.en));
   const kb2 = tKnowledge().filter(k => hit(k.t+k.tag+k.body.replace(/<[^>]+>/g," ")));
   const ss = has("slides") ? C.slides.filter(s => hit(s.n+s.c)) : [];
@@ -664,7 +684,7 @@ function search(q){
 }
 
 /* ===== 课程 ===== */
-const lessonCard = (c,l,i) => `<a class="lc" href="#lesson/${c.id}/${i+1}"><b>${i+1}</b><div><h3>${esc(l.t)}</h3><p>${esc(l.goal)}</p></div></a>`;
+const lessonCard = (c,l,i) => l.img ? `<a class="lc lci" href="#lesson/${c.id}/${i+1}"><div class="im"><img src="${l.img}" alt="" loading="lazy"></div><div class="lct"><b>${i+1}</b><div><h3>${esc(l.t)}</h3><p>${esc(l.goal)}</p></div></div></a>` : `<a class="lc" href="#lesson/${c.id}/${i+1}"><b>${i+1}</b><div><h3>${esc(l.t)}</h3><p>${esc(l.goal)}</p></div></a>`;
 function lessons(cid){
   const c = tCourses().find(x => x.id === cid) || tCourses()[0];
   return `<div class="wrap"><div class="ptitle"><h1>មេរៀន</h1><p>មេរៀននីមួយៗ ចាប់ផ្តើមធ្វើភ្លាម។ ទ្រឹស្តីមានក្នុងបណ្ណាល័យ សម្រាប់អ្នកចង់ដឹងបន្ថែម។</p></div>
@@ -819,7 +839,7 @@ function openSlide(id, k = 1){
 /* ===== Poster ===== */
 let pSub = "all";
 const PSUB = [["all","ទាំងអស់"],["sale","ការលក់"],["event","ព្រឹត្តិការណ៍"],["congrats","អបអរសាទរ"],["other","ផ្សេងៗ"]];
-const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p}, kind === "edit" ? "vid" : "tall");
+const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? x.en : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t:x.t, img:x.img, demo:x.demo, free:true, p:x.p, how: kind === "edit" && T() && T().samples ? T().samples.edit.how : ""}, kind === "edit" ? "vid" : "tall");
 function posters(){
   const S = (window.STYLES || {posters:[]}).posters, list = S.filter(x => pSub === "all" || x.sub === pSub);
   return `<div class="wrap"><div class="ptitle"><h1>Poster គំរូ ចម្លងបាន</h1><p>ចូលចិត្តស្ទីលណា ចម្លង Prompt នោះ ហើយប្តូរ Logo ពណ៌ និងអក្សរក្នុង [ ] ជារបស់អ្នក។ ចុចរូប ដើម្បីបើកគំរូពិត។</p></div>
@@ -829,8 +849,21 @@ function posters(){
    ${C.posters.length ? `<h2 class="subh">ស្នាដៃក្រុម coHub</h2><p class="small" style="margin:0">Poster ពិតដែលក្រុមយើងធ្វើ ដោយ AI។</p><div class="masonry" style="margin-top:18px">${C.posters.map(posterTile).join("")}</div>` : ""}</div>`;
 }
 /* ===== 视频剪辑风格：左边原片 → 成片动图，右边 Prompt ===== */
+/* 一个步骤里的 Prompt：点开看全文，旁边复制 */
+function stepPrompt(id){
+  const p = promptById(id); if (!p || !shownPrompt(p)) return "";
+  const locked = !p.free && !member;
+  return `<details><summary>${esc(p.t)} ${tag(p.tool,1)}</summary>${locked ? `<div class="gate" style="margin:0 12px 12px"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b><br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : `<pre>${hl(p.p)}</pre><button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</details>`;
+}
+const stepList = steps => `<ol>${steps.map(([x, ids]) => `<li><div${x ? "" : ' class="sp0"'}>${x ? `<div class="stx">${esc(x)}</div>` : ""}${ids.map(stepPrompt).join("")}</div></li>`).join("")}</ol>`;
 function edits(){
-  const E = (window.STYLES || {edits:[]}).edits;
+  const E = (window.STYLES || {edits:[]}).edits, S = T() && T().samples;
+  if (S) return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ហើយផ្ញើទៅ Claude ជាមួយវីដេអូ និង SRT របស់អ្នក។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>
+   <section class="smp"><h2>${esc(S.edit.h)}</h2>${stepList(S.edit.steps)}</section>
+   <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>
+   ${S.more.map(m => `<h2 class="subh">${esc(m.h)}</h2><section class="smp two" id="s-${m.id}"><div class="pim"><img src="${m.img}" alt="${esc(m.h)}" loading="lazy"></div><div>${stepList(m.steps)}${m.lesson ? `<p class="small" style="margin:14px 0 0"><a href="#lesson/${m.lesson}" style="color:var(--hub)">មេរៀនទី ${m.lesson.split("/")[1]} →</a></p>` : ""}</div></section>`).join("")}
+   ${S.extra.length ? `<h2 class="subh">វីដេអូ</h2><div class="plist">${S.extra.map(promptById).filter(p => p && shownPrompt(p)).map(p => promptRow(p)).join("")}</div>` : ""}</div>`;
   return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ហើយផ្ញើទៅ Claude ជាមួយវីដេអូ និង SRT របស់អ្នក។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>
    <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
    <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></div>`;
@@ -976,7 +1009,8 @@ function route(){
   else if (a === "search") { html = search(b || ""); cur = ""; }
   else { html = home(); cur = "home"; }
   $("#main").innerHTML = html; paintNav(cur);
-  if (a === "prompts" && b && document.getElementById("p-"+b)) { const el = document.getElementById("p-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
+  if (a === "edits" && b && document.getElementById("s-"+b)) { const el = document.getElementById("s-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
+  else if (a === "prompts" && b && document.getElementById("p-"+b)) { const el = document.getElementById("p-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
   else if (a !== "keywords" || !b) scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { close(); route(); });
