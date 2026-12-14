@@ -168,91 +168,91 @@ window.STYLES = {
    "t": "ផ្ទាំងកញ្ចក់ខ្មៅ",
    "en": "Dark Glass HUD",
    "img": "../img/styles/s01.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Dark Glass HUD\" style.\n\nLook: Replace the background behind me with a dark teal gradient. At the top, a frosted glass panel with a thin progress bar, a step counter like 01 / 05, the step title, and 2–3 short list rows that appear one by one. Keyword colour: mint green [#5BE3B5].\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ផ្ទាំងកញ្ចក់ខ្មៅ (Dark Glass HUD)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s02",
    "t": "ស្ទីលទស្សនាវដ្តី",
    "en": "Clean Editorial",
    "img": "../img/styles/s02.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Clean Editorial\" style.\n\nLook: Replace the background behind me with a warm terracotta wall. At the top-left: my handle in small caps, a small topic label, then a big two-line Khmer headline with one word in yellow [#FFD45C], and one short sub line. Clean, lots of space, no boxes.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលទស្សនាវដ្តី (Clean Editorial)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s03",
    "t": "អ័ព្ទស + ស្ទីកឃ័រ",
    "en": "Mist + Stickers",
    "img": "../img/styles/s03.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Mist + Stickers\" style.\n\nLook: Fade the top third of the frame into soft white mist. In the mist, show a short title and two tilted white sticker cards comparing before and after, with a small round \"VS\" between them. The stickers pop in one after the other. Keyword colour: coral [#FF7A59].\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style អ័ព្ទស + ស្ទីកឃ័រ (Mist + Stickers)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s04",
    "t": "ស្ទីលសាមញ្ញ ពណ៌ក្រែម",
    "en": "Cream Minimal",
    "img": "../img/styles/s04.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Cream Minimal\" style.\n\nLook: Replace the background with a soft cream to beige gradient. At the top centre, a small cream card with one big serif number (the key fact), a short label above it, a short line below it, and a thin progress bar that fills during the clip. Nothing else on screen.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលសាមញ្ញ ពណ៌ក្រែម (Cream Minimal)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s05",
    "t": "បែងពីរ ៥០/៥០",
    "en": "Obsidian 50/50",
    "img": "../img/styles/s05.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Obsidian 50/50\" style.\n\nLook: Split the frame: top half is a dark navy panel with the step title and a 3-item list where the current item is highlighted in blue [#5AA9FF]; bottom half shows me. A caption bar with a blue top border sits on the line between the two halves.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style បែងពីរ ៥០/៥០ (Obsidian 50/50)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s06",
    "t": "ស្ទីលខ្សែព្រមាន",
    "en": "Caution Tape",
    "img": "../img/styles/s06.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Caution Tape\" style.\n\nLook: Replace the background with an orange wall. A yellow and black hazard tape slides in across the top. Under it, a short warning title and two dark cards: \"✗ wrong\" vs \"✓ right\", with a yellow \"VS\" between them. Keyword colour: yellow [#FFD23F].\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលខ្សែព្រមាន (Caution Tape)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s07",
    "t": "អក្សរនៅពីក្រោយមនុស្ស",
    "en": "Behind-Speaker Matte",
    "img": "../img/styles/s07.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Behind-Speaker Matte\" style.\n\nLook: Replace the background with a dark green radial gradient. Put a huge Khmer headline (2 lines, Koulen, cream and ginger) BEHIND me, so my head and shoulders cover part of it. Cut me out cleanly from the background so the text sits between the wall and me.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style អក្សរនៅពីក្រោយមនុស្ស (Behind-Speaker Matte)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s08",
    "t": "ស្ទីលព័ត៌មាន",
    "en": "News Frame",
    "img": "../img/styles/s08.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"News Frame\" style.\n\nLook: Black background. A scrolling ticker bar at the very top with a red label. Under it, a dark panel with the step title and 2 list rows. Put me in a rounded frame with an orange border in the lower half, and an orange lower-third bar with the key line.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលព័ត៌មាន (News Frame)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s09",
    "t": "ស្ទីលចលនាលើក្បាល",
    "en": "Above-Head Kinetic",
    "img": "../img/styles/s09.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Above-Head Kinetic\" style.\n\nLook: Replace the background with an orange-red gradient. Show progress segments at the very top, a short title, and two dark comparison cards above my head that pop in. The caption at the bottom is big, bold and pops in word by word with the keyword in yellow [#FFE27A].\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលចលនាលើក្បាល (Above-Head Kinetic)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s10",
    "t": "ស្ទីលកុំព្យូទ័រ",
    "en": "Geek UI Stage",
    "img": "../img/styles/s10.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Geek UI Stage\" style.\n\nLook: Black background with a small terminal window at the top (three dots, a prompt line in green monospace). Big centred Khmer headline with one word in green [#39E58C], one sub line, and me inside a circle with a glowing green ring below.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលកុំព្យូទ័រ (Geek UI Stage)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s11",
    "t": "ស្ទីលមេឃ ចំណុចតូច",
    "en": "Halftone Sky",
    "img": "../img/styles/s11.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Halftone Sky\" style.\n\nLook: Sky blue to peach gradient with a soft halftone dot texture. A huge orange number at the top with a short Khmer line under it and a thin progress line. Put me in a rounded-square card with a white border in the middle. Dark captions with an orange keyword [#E8572A].\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីលមេឃ ចំណុចតូច (Halftone Sky)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s12",
    "t": "ស្ទីល Slide មេរៀន",
    "en": "Lesson Slides 16:9",
    "img": "../img/styles/s12.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Lesson Slides 16:9\" style.\n\nLook: Dark background. A 16:9 lesson slide across the middle of the frame: small course label, step title, and 3 bullet points that appear one by one. Put me as a small picture-in-picture in the top-right corner of the slide with an orange border, and a progress line under the slide.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style ស្ទីល Slide មេរៀន (Lesson Slides 16:9)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   },
   {
    "id": "s13",
    "t": "បែងអេក្រង់ បង្រៀន",
    "en": "Split-Screen Tutorial",
    "img": "../img/styles/s13.webp",
-   "p": "Edit my talking-head video (attached, 9:16) in the \"Split-Screen Tutorial\" style.\n\nLook: Split the frame: top half shows my screen recording (or B-roll of what I talk about), bottom half shows me. A short keyword title pill sits on the split line and changes with each topic. Khmer captions under my chin with the keyword in teal. Use a screen clip that matches each sentence I say.\n\nMy content:\n- Topic: [your topic]\n- Points to show on screen: [point 1], [point 2], [point 3]\n- Subtitles: [attach your Khmer SRT file]\n\nCaptions: Khmer, 2–4 words per line, just under my chin, one keyword per line in the accent colour. Font Kantumruy Pro Bold, line-height 1.3.\nRules: never cover my face. Graphics slide or pop in, then stay still while I talk. Soft whoosh on each new graphic, a small pop on keywords, music at about −20 dB under my voice.\nExport: 1080 × 1920, 30 fps, voice at −16 LUFS. Show me one still frame first so I can check the layout before you render the full video."
+   "p": "/cohub-editing-skill style បែងអេក្រង់ បង្រៀន (Split-Screen Tutorial)\n\nTopic: [your topic]\nAttached: my 9:16 video + clean Khmer .SRT"
   }
  ]
 };
