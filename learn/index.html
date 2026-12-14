@@ -885,7 +885,7 @@ function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ១២ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
    <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ១២ ស្ទីល</h2><p>ទាញយកវីដេអូដើម .SRT និង Skill ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
-   <ol class="esteps"><li>ទាញយកសម្ភារៈហាត់ និង Skill</li><li>ដំឡើង Skill ក្នុង Claude</li><li>ជ្រើសស្ទីល ហើយចម្លង Prompt</li><li>ផ្ញើវីដេអូ + .SRT + Prompt ទៅ Claude</li></ol>
+   <ol class="esteps"><li>ដំឡើង Skill ក្នុង Claude (ម្តងប៉ុណ្ណោះ)</li><li>រៀបចំវីដេអូ B-roll ដើម</li><li>រៀបចំ .SRT ដែលកាត់ចន្លោះទំនេរ និងកែកំហុសរួច</li><li>ជ្រើសស្ទីល ចម្លង Prompt ប្តូរ [ ] ជាទីតាំងឯកសារ ហើយផ្ញើទៅ Claude</li></ol>
    <div class="efiles">${P.files.map(f => `<a class="efile" href="${f.href}" download><b>${esc(f.t)}</b><span class="mono small">${esc(f.size)} · ZIP</span><span class="small">${esc(f.d)}</span></a>`).join("")}</div></div></section>`;
 }
 function posters(){
