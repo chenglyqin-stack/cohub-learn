@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Kantumruy+Pro:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+#main video:not([controls]),.deck video:not([controls]){cursor:zoom-in}
 /* coHub brand kit v1 · paper 60 · teal + ink 30 · ginger 10 */
 :root{color-scheme:light dark;
  --bg:light-dark(#FBFAF7,#15120F);--card:light-dark(#FFFFFF,#1E1915);--ink:light-dark(#241B17,#F1EBE4);--soft:light-dark(#6B5F57,#A89C92);
@@ -66,6 +67,10 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .path ul{margin:6px 0 10px;padding-left:20px;display:grid;gap:4px}
 .path .nums{display:flex;gap:22px;margin:4px 0 14px}.path .nums b{display:block;font:600 26px/1.1 "Outfit",sans-serif;color:var(--ink)}.path .nums span{font-size:13px;color:var(--soft)}
 .path .btn{align-self:flex-start;margin-top:auto}
+.c .im.sty{height:auto;background:#FBFAF7}.c .im.sty .duo{padding:16px 10px}.c .im.sty .duo video{height:220px}
+@media(max-width:820px){.c .im.sty .duo video{height:auto}}
+.paths.one{grid-template-columns:minmax(0,680px);justify-content:center}
+.path .cov{aspect-ratio:16/9;overflow:hidden;background:#11514D}.path .cov img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.paths{grid-template-columns:1fr}}
 @media(max-width:980px) and (min-width:761px){header .wrap{flex-wrap:wrap;height:auto;padding-block:10px;row-gap:8px}nav{order:3;width:100%}.logo small{display:none}}
 /* 手机：顶部只留 Logo 和路线按钮，菜单放到屏幕底部 */
@@ -154,6 +159,46 @@ main{min-height:70vh;padding-bottom:80px}
 .plist{display:grid;gap:22px;margin-top:22px;container-type:inline-size}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:90px}
 .pr.flash{outline:3px solid var(--gin);outline-offset:2px}
+.sbld{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0}.sbld h2{margin:0 0 12px}.sbld .efile{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:14px}
+.sbld .sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}.sbld .sform{display:flex;flex-direction:column;gap:12px}
+.sbld label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}.sbld select,.sbld input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;min-width:0}
+.sbld pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.7 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px}.sbld .sprev{background:#FBFAF7;border-radius:14px}
+@media(max-width:820px){.sbld .sgrid{grid-template-columns:1fr}}
+.tvsec{margin:18px 0 8px;border-top:1px solid var(--line);padding-top:6px;scroll-margin-top:80px}.tvsec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:12px 0}.tvsec>summary::-webkit-details-marker{display:none}
+.tvsec>summary h2{margin:0;font-size:24px;line-height:1.4;display:flex;align-items:center;gap:10px}.tvsec>summary h2 b{font:500 14px/1 "JetBrains Mono",monospace;background:var(--hubsoft);color:var(--hub);padding:5px 8px;border-radius:8px}
+.tvsec .tvc{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);position:relative}.tvsec .tvc::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translate(-50%,-70%) rotate(45deg);transition:transform .2s}.tvsec[open]>summary .tvc::before{transform:translate(-50%,-30%) rotate(-135deg)}
+.proc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;scroll-margin-top:80px}.proc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;font-size:17px}.proc>summary::-webkit-details-marker{display:none}.proc[open]>summary{border-bottom:1px solid var(--line)}
+.proc ol{list-style:none;margin:0;padding:8px 18px 18px;display:grid;gap:14px}.proc li{display:flex;gap:14px}.proc .pn2{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font-weight:700;margin-top:2px}.proc li:last-child .pn2{background:var(--gin)}
+.proc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px dashed var(--line)}.proc li:last-child .pb{border:0}.proc .ph2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.proc .ph2 b{font-size:17px}.proc .tool{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--cocosoft);color:var(--gindeep)}.proc p{margin:0}
+.proc pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.75 "Kantumruy Pro","JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.proc .smp2{display:flex;flex-direction:column;gap:4px}.proc .pcode summary{cursor:pointer;color:var(--hub);font-weight:600;font-size:14px}.proc .pcode pre{margin:8px 0;font-family:"JetBrains Mono",monospace;font-size:13px}
+.proc .pimgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.proc .pimgs img{height:150px;width:auto;border-radius:10px;border:1px solid var(--line);flex:none;background:#15120F}
+.proc .paud{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.proc .paud div{display:flex;flex-direction:column;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.proc audio{width:100%;height:34px}.proc .pact{display:flex;flex-wrap:wrap;gap:8px}.proc .pact:empty{display:none}
+@media(max-width:560px){.proc ol{padding:8px 12px 14px}.proc .pimgs img{height:120px}}
+.arows{display:grid;gap:22px}.arow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;scroll-margin-top:80px}
+.arow .aleft{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}.arow .avw{position:relative;border-radius:14px;overflow:hidden;background:#15120F}.arow .avw video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;max-height:none}
+.arow .aact{display:flex;flex-wrap:wrap;gap:8px}.arow .aright{min-width:0;display:flex;flex-direction:column;gap:6px}.arow .aright h3{margin:0;font-size:22px}.arow .aright>p{margin:0 0 6px}
+.arow.h{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.arow.h .avw video{aspect-ratio:16/9}
+.mh{margin:28px 0 4px;font-size:20px}.mp{margin:0 0 12px}.mwall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.mcard{margin:0;display:flex;flex-direction:column;gap:6px}.mcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#15120F;cursor:pointer}.mcard figcaption{font:600 14px/1.35 "Outfit",sans-serif}.mwall.s7{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.mwall{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.mwall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.agrp{margin-top:26px}.agh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}.agh h3{margin:0;font-size:20px}.adl{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ause{margin:12px 0 0;padding:12px 16px;background:var(--hubsoft);border-radius:12px;color:var(--hubdeep)}
+.arows.gh,.arows.gv{align-items:stretch}.arows.gh{grid-template-columns:repeat(4,minmax(0,1fr))}.arows.gv{grid-template-columns:repeat(4,minmax(0,1fr))}
+.arows.gh .arow,.arows.gv .arow{display:flex;flex-direction:column;gap:10px;padding:14px}.arows.gh .arow .aright,.arows.gv .arow .aright{flex:1;gap:4px}.arows.gh .arow .aright h3,.arows.gv .arow .aright h3{font-size:18px}.arows.gh .arow .aact,.arows.gv .arow .aact{margin-top:auto}
+.aflow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px;display:flex;flex-direction:column;gap:12px}.aflow h3{margin:0;font-size:19px}
+.frow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.far{align-self:center;color:var(--muted);font-size:20px}
+.fbx{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}.fbx b{font-size:15px}.fbx .tool{align-self:flex-start;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--cocosoft);color:var(--gindeep);margin-top:2px}
+.fbx .fn{width:24px;height:24px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}.fbx.y{border-color:var(--hub)}.fbx.n{border-color:var(--gin)}.fbx.n .fn{background:var(--gin)}.fbx.end .fn{background:var(--gin)}
+.fbr{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.fq{font-weight:700;color:var(--hub)}.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fopt{display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){.frow{flex-direction:column}.far{transform:rotate(90deg);align-self:center}.fsplit{grid-template-columns:1fr}.fbx{flex:none}}
+.proc.flat{border:0;background:none;margin:4px 0 0}.proc.flat .ph3{font-weight:700;color:var(--hub);padding:12px 0 6px;border-top:1px solid var(--line);list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.proc.flat .ph3::-webkit-details-marker{display:none}.proc .ptxt{display:flex;flex-direction:column;gap:4px}.proc .ptxt pre{font-family:"Kantumruy Pro","JetBrains Mono",monospace;font-size:14px}.proc .pfull{width:100%;max-width:460px}.proc.flat .tvc{position:relative}.proc.flat .tvc::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translate(-50%,-70%) rotate(45deg);transition:transform .2s}.proc.flat[open]>summary .tvc::before{transform:translate(-50%,-30%) rotate(225deg)}.proc.flat ol{padding:8px 0 0}
+@media(max-width:1000px){.arows.gh{grid-template-columns:repeat(2,minmax(0,1fr))}.arows.gv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.arows.gh{grid-template-columns:1fr}.arows.gv{grid-template-columns:repeat(2,minmax(0,1fr))}.arows.gv .arow{padding:10px}.arows.gv .arow .aact{flex-direction:column;align-items:stretch;gap:6px}.arows.gv .arow .aact>*{text-align:center;justify-content:center;white-space:nowrap;padding-left:6px;padding-right:6px}}
+@media(max-width:760px){.arows.gv .arow,.arow,.arow.h{grid-template-columns:1fr;padding:14px;gap:16px}.arow .aleft{position:static;max-width:360px;}.arow.h .aleft{max-width:none;width:100%;margin:0 auto}}
+.tvtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.tvtabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}.tvtabs a b{font:500 13px/1 "JetBrains Mono",monospace;background:var(--hubsoft);color:var(--hub);padding:4px 7px;border-radius:7px}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.acard video{display:block;width:100%;aspect-ratio:9/16;max-height:460px;object-fit:cover;background:#15120F}.acard .abd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.acard h3{margin:0;font-size:19px;line-height:1.4}.acard p{margin:0}
+.acard details summary{cursor:pointer;color:var(--hub);font-weight:600;font-size:14px}.acard pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.6 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 0}.acard .aact{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.avw{position:relative}.deck.bk .vids .snd{right:6px;bottom:6px;padding:5px 9px;font-size:max(11px,1.2cqw)}.snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;font:600 14px/1 "Kantumruy Pro",sans-serif;background:#241B17E0;color:#fff;cursor:pointer}.snd[aria-pressed="true"]{background:var(--gin)}
+@media(max-width:900px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.agrid{grid-template-columns:1fr}.acard video{max-height:70vh}}
+.pr.noim{grid-template-columns:minmax(0,1fr)}
+.pr .pim .rm{margin:0;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}.pr .pim .rm video{height:320px;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block}.pr .pim .rm figcaption{color:#C9BDB3;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em}.pr .pim .srtani{position:static;width:min(100%,320px);border-radius:14px;padding:16px}.pr .pim .duo{padding:16px 10px}
 .pr .pim{background:#15120F;display:flex;align-items:center;justify-content:center;min-height:240px}
 .pr .pim img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
 .pr .pim .art{width:100%;height:100%;min-height:260px;font-size:70px}
@@ -212,6 +257,29 @@ main{min-height:70vh;padding-bottom:80px}
 .lc.lci .im{aspect-ratio:16/9;background:var(--hubsoft)}.lc.lci .im img{display:block;width:100%;height:100%;object-fit:cover}
 .lc.lci .lct{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px 16px}
 /* 样本页：示例 + 步骤 + 复制 Prompt 放在一起 */
+.flow .fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;counter-reset:none}
+.flow .fl>li.fnode{display:flex;flex-direction:column;gap:10px;position:relative;grid-template-columns:none}
+.flow .fl>li.fnode::before{content:none}
+.flow .fnode:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:190px;color:var(--gin);font:600 20px/1 "Outfit",sans-serif}
+.flow .fhd{display:flex;align-items:center;gap:10px;min-height:48px}.flow .fhd h3{margin:0;font-size:16px;line-height:1.4}
+.flow .fno{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font:600 15px/1 "Outfit",sans-serif}
+.flow .fclip{position:relative;width:100%;aspect-ratio:9/16;max-height:380px;border-radius:14px;overflow:hidden;background:#15120F}
+.flow .fclip video{width:100%;height:100%;object-fit:cover;display:block}
+.flow .ftag{position:absolute;left:8px;top:8px;background:rgba(21,18,15,.8);color:#F1EBE4;font:500 11px/1 "JetBrains Mono",monospace;padding:5px 8px;border-radius:6px}
+.flow .fnode p{margin:0;line-height:1.6}.flow .fps{display:flex;flex-direction:column;gap:8px}
+.srtani{position:absolute;inset:0;padding:38px 12px 12px;display:flex;flex-direction:column;gap:10px;background:#1E1915;color:#F1EBE4;font-size:13px;line-height:1.5}
+.srtani .cue{display:flex;flex-direction:column;gap:2px;opacity:0;animation:cueIn 6s infinite;animation-delay:calc(var(--d) * .9s)}
+.srtani .tc{color:#5CC2B8;font-size:10.5px}.srtani .mono{font-family:"JetBrains Mono",monospace}
+.srtani .cut span:last-child{color:#E8955A;animation:cutX 6s infinite;text-decoration-thickness:2px}
+@keyframes cueIn{0%{opacity:0;transform:translateY(6px)}10%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cutX{0%,55%{text-decoration:none;opacity:1}65%,100%{text-decoration:line-through;opacity:.4}}
+.fchk{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:8px 10px;list-style:none;background:rgba(21,18,15,.82);border-radius:10px;display:flex;flex-direction:column;gap:3px}
+.fchk li{color:#F1EBE4;font-size:12px;line-height:1.45;opacity:.35;animation:chk 5s infinite;animation-delay:calc(var(--d) * .7s)}
+.fchk li::before{content:"✓ ";color:#5CC2B8;font-weight:700}
+@keyframes chk{0%,8%{opacity:.35}18%,90%{opacity:1}100%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.srtani .cue,.fchk li,.srtani .cut span:last-child{animation:none;opacity:1}}
+@media(max-width:980px){.flow .fl{grid-template-columns:repeat(2,minmax(0,1fr))}.flow .fnode::after{display:none}}
+@media(max-width:560px){.flow .fl{grid-template-columns:1fr}.flow .fclip{max-height:none;width:min(100%,300px);margin:0 auto}.flow .fclip:has(.srtani){aspect-ratio:auto;width:100%}.flow .srtani{position:static;padding-top:40px}}
 .smp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 18px}
 .smp h2{margin:0 0 12px;font-size:21px}
 .smp ol{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:10px}
@@ -327,6 +395,18 @@ body.nofs{overflow:hidden}
 .deck.bk .fig{background:var(--hubsoft);border-radius:max(16px,2.2cqw);padding:max(10px,1.8cqw);min-width:0}
 .deck.bk .fig .si{display:block;width:100%;max-height:min(30cqw,100%);object-fit:cover;border-radius:max(12px,1.4cqw);background:var(--card);box-shadow:0 8px 20px #241B1714}
 .deck.bk .sl.hasimg:not(.cover) .fig .si{aspect-ratio:auto}
+.deck.bk .fig.ill{background:none;padding:0;display:flex;justify-content:center}.deck.bk .fig.ill svg{display:block;width:100%;max-width:44cqw;max-height:34cqw;height:auto}
+.deck.bk .sl.hasimg.key .sb,.deck.bk .sl.hasimg.note .sb{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.deck.bk .fig.dfig{display:block}.deck.bk .fig.dfig .dmw{width:100%;max-width:48cqw;margin:0 auto}
+@media(max-width:620px){.deck.bk .fig.dfig .dmw{max-width:100%}}
+.deck.bk .vids{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:max(10px,2cqw);max-width:62cqw}.deck.bk .vids figure{margin:0;display:flex;flex-direction:column;gap:max(6px,.8cqw)}.deck.bk .vids video{width:100%;aspect-ratio:9/16;max-height:30cqw;object-fit:cover;border-radius:max(10px,1.4cqw);background:#1F1A17;box-shadow:0 8px 20px #241B1722}.deck.bk .vids figcaption{font:600 max(12px,1.5cqw)/1.4 "Kantumruy Pro","Outfit",sans-serif;color:var(--ink);text-align:center}
+@media(max-width:620px){.deck.bk .vids{max-width:none}.deck.bk .vids video{max-height:none}}
+.deck.bk .v1{margin:0;display:flex;flex-direction:column;align-items:center;gap:max(6px,.8cqw)}.deck.bk .v1 video{height:36cqw;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:max(12px,1.6cqw);background:#15120F;box-shadow:0 10px 26px #241B1726}.deck.bk .v1 figcaption{font:600 max(12px,1.4cqw)/1.4 "Kantumruy Pro","Outfit",sans-serif;color:var(--soft)}
+.deck.bk .v1.w{width:100%}.deck.bk .v1.w video{height:auto;width:100%;max-height:30cqw;aspect-ratio:16/9;object-fit:contain}
+@media(max-width:620px){.deck.bk .v1 video{height:auto;width:62%}.deck.bk .v1.w video{width:100%;max-height:none}}
+.deck.bk .hill{position:absolute;right:4.6%;top:10%;width:16cqw;z-index:1;pointer-events:none}.deck.bk .hill svg{display:block;width:100%;height:auto}
+.deck.bk .sl.cover .hill{width:30cqw;top:auto;bottom:10%;right:5%;opacity:.95}
+.deck.bk .sl.hashill:not(.cover) .tx>h3{padding-right:18cqw}
 /* 代码 / Prompt：深色编辑器窗口 */
 .deck.bk .ed{background:#1F1A17;border-radius:max(14px,1.8cqw);overflow:hidden;box-shadow:0 10px 24px #241B1726}
 .deck.bk .ed .eh{display:flex;align-items:center;gap:7px;padding:max(9px,1.2cqw) max(14px,2cqw);border-bottom:1px solid #FBFAF71A}
@@ -382,6 +462,7 @@ body.nofs{overflow:hidden}
 .deck.bk .nn{font:600 max(60px,11cqw)/1 "Outfit","Kantumruy Pro",sans-serif;color:var(--gin);letter-spacing:-.02em}
 .deck.bk .nt{font:700 max(18px,3cqw)/1 "Kantumruy Pro",sans-serif;color:var(--gin)}
 .deck.bk .sl.bn p{max-width:80%;color:var(--ink)}
+.deck.bk .sdl{display:flex;flex-wrap:wrap;gap:max(8px,1cqw);margin-top:max(12px,1.6cqw)}.deck.bk .sdl a{font-size:max(13px,1.4cqw);padding:.6em 1.2em}
 .deck.bk .pl{display:flex;flex-wrap:wrap;gap:max(8px,1.2cqw);justify-content:center}
 .deck.bk .pl span{background:var(--hubsoft);color:var(--hubdeep);border-radius:999px;padding:.5em 1.1em;font:500 max(13px,1.55cqw)/1.4 "Kantumruy Pro",sans-serif}
 .deck.bk .pl span.o{background:var(--cocosoft);color:var(--gindeep)}
@@ -474,6 +555,7 @@ body.nofs{overflow:hidden}
 .epack .play{position:absolute;inset:auto auto 14px 14px;width:52px;height:52px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font-size:20px}
 .epack h2{font-size:24px;margin:2px 0 8px;line-height:1.35}.epack p{margin:0 0 12px;line-height:1.6}
 .esteps{margin:0 0 16px;padding-left:22px;line-height:1.7}
+.inst{margin:14px 0}.inst .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.inst .ways section{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.inst .ways h4{margin:0 0 6px;display:flex;gap:8px;align-items:center}.inst .ways h4 b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--hub);color:#fff;display:grid;place-items:center;font:600 13px/1 "Outfit",sans-serif}.inst .ways .small{margin:6px 0 0}@media(max-width:700px){.inst .ways{grid-template-columns:1fr}}.inst h4{margin:14px 0 6px;font-size:15px}.inst ol{margin:0;padding-left:20px;line-height:1.7}.inst code{font:12.5px "JetBrains Mono",monospace;background:rgba(127,127,127,.15);padding:1px 5px;border-radius:5px;word-break:break-all}
 .efiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .efile{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;line-height:1.5}
 .efile:hover{border-color:var(--hub)}.efile b{color:var(--hub)}
@@ -506,13 +588,15 @@ footer a{color:var(--hub);text-decoration:none}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
-<script src="content.js"></script>
-<script src="catalog.js"></script>
-<script src="sites.js"></script>
-<script src="site-pack.js"></script>
-<script src="tips.js"></script>
-<script src="styles.js"></script>
-<script src="edit-pack.js"></script>
+<script src="content.js?v=20261214-211535"></script>
+<script src="catalog.js?v=20261214-211535"></script>
+<script src="sites.js?v=20261214-211535"></script>
+<script src="site-pack.js?v=20261214-211535"></script>
+<script src="tips.js?v=20261214-211535"></script>
+<script src="styles.js?v=20261214-211535"></script>
+<script src="illus.js?v=20261214-211535"></script>
+<script src="demos.js?v=20261214-211535"></script>
+<script src="edit-pack.js?v=20261214-211535"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -544,7 +628,10 @@ $("#mem").addEventListener("click", () => setMember(!member));
 if (OPEN_ALL) $("#mem").style.display = "none";
 
 /* ===== 隐藏还没做好的部分（设置在 content.js 的 hidden）===== */
-const HID = Object.assign({pages:[], pcats:[], prompts:[], keywords:[]}, L.hidden || {});
+const HID = Object.assign({tracks:[], pages:[], pcats:[], prompts:[], keywords:[]}, L.hidden || {});
+/* 隐藏的路线：不显示，它的更新条也不显示（数据保留，删掉 hidden.tracks 里的 id 就恢复）*/
+L.tracks = L.tracks.filter(t => !HID.tracks.includes(t.id));
+L.updates = L.updates.filter(x => typeof x === "string" || !HID.tracks.includes(x.track));
 L.tracks.forEach(t => { t.pages = t.pages.filter(p => !HID.pages.includes(p)); t.pcats = t.pcats.filter(c => !HID.pcats.includes(c)); });
 const shownPrompt = p => !HID.pcats.includes(p.cat) && !HID.prompts.includes(p.id);
 const shownKw = k => !HID.keywords.includes(k.k);
@@ -578,7 +665,7 @@ paintTick();
 $("#tickX").addEventListener("click", () => $("#tick").remove());
 
 /* ===== 导航 ===== */
-const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["tips","គន្លឹះ AI"],["slides","Slide"],["posters","Poster"],["edits","ស្ទីលវីដេអូ"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
+const NAV = [["home","ទំព័រដើម"],["lessons","មេរៀន"],["prompts","Prompt"],["tips","គន្លឹះ AI"],["slides","Slide"],["posters","Poster"],["edits","Template Video"],["sites","គេហទំព័រគំរូ"],["keywords","ពាក្យគន្លឹះ"],["kb","បណ្ណាល័យ"]];
 /* 手机底部菜单：图标 + 短名（短名的高棉文请母语者检查） */
 const SHORT = {sites:"គំរូ", tips:"គន្លឹះ", keywords:"ពាក្យ", edits:"វីដេអូ"};
 const NI = {
@@ -613,11 +700,51 @@ function promptCard(p){
   return `<div class="pc ${locked?"locked":""}"><div class="top"><span>${esc(p.t)} · ${esc(p.tool)}</span>${locked ? `<button class="cp" type="button" data-join>${LOCK} សមាជិក</button>` : `<button class="cp" type="button" data-copy="${esc(p.p)}">ចម្លង Prompt</button>`}</div><pre>${hl(p.p)}</pre></div>`;
 }
 /* 一行一个 Prompt：左边效果图，右边 Prompt 全文 + 复制，不用弹窗 */
+/* 剪辑课的 Prompt 配真实素材（来自 AI Edit Pack 的同一段 B-roll）*/
+function realMedia(id){
+  const P = EPK(), E = (window.STYLES||{edits:[]}).edits; if (!P.raw) return "";
+  const vid = (src, poster, cap) => `<figure class="rm"><video src="${src}" poster="${poster}" autoplay muted loop playsinline preload="metadata"></video><figcaption>${cap}</figcaption></figure>`;
+  const srt = `<figure class="rm"><div class="srtani">${[["00:00:00,000 --> 00:00:02,000","AI ប្រើបានតែលើកុំព្យូទ័រមែន?"],["00:00:02,000 --> 00:00:04,500","ចម្លើយគឺមិនមែនទេ AI អាចប្រើលើទូរស័ព្ទដៃបាន"]].map(([t,x],j)=>`<div class="cue" style="--d:${j}"><span class="mono">${j+1}</span><span class="mono tc">${t}</span><span>${x}</span></div>`).join("")}<div class="cue cut" style="--d:2"><span class="mono">3</span><span class="mono tc">— ចន្លោះទំនេរ —</span><span>អឺ... អឺ...</span></div></div><figcaption>.SRT</figcaption></figure>`;
+  const res = () => vid("../media/edit-pack/flow-4-result.mp4", "../media/edit-pack/flow-4-result.jpg", "ពិនិត្យ ៥ ចំណុច");
+  const M = {
+    "ed-srt-gemini": () => vid(P.raw.video, P.raw.poster, "B-roll ដើម (RAW)"),
+    "ed-srt-clean": () => srt,
+    "ed-broll-skill": () => E[0] ? duo(E[0]) : "",
+    "ed-broll-noskill": () => E[0] ? duo(E[0]) : "",
+    "ed-review": res, "ed-revise": res,
+  };
+  return M[id] ? M[id]() : "";
+}
+/* 第 3 课：10 秒样片 Prompt 生成器。选风格、填两个路径，Prompt 实时更新，可直接复制 */
+function sampleText(style, v, s){
+  return `/cohub-editing-skill style ${style}\n\nVideo: ${v || "[D:\\videos\\my-broll.mp4]"}\nSRT: ${s || "[D:\\videos\\my-broll.srt]"}\n\nMake a quick sample: edit only the first 10 seconds (00:00–00:10). Use the SRT lines in that part. Send back the MP4.`;
+}
+function sampleBuilder(){
+  const E = (window.STYLES||{edits:[]}).edits.filter(x => EPK().styles && EPK().styles[x.id]); if (!E.length) return "";
+  const t0 = sampleText(E[0].en);
+  return `<section class="sbld" id="sbld"><h2>សាកឥឡូវ៖ បង្កើត Prompt ១០ វិនាទី</h2>
+   <p class="small">១. សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។</p>
+   <div class="sgrid"><div class="sform">
+    <label>២. ជ្រើសស្ទីល<select id="sb-style">${E.map(x => `<option value="${x.id}">${esc(x.en)}</option>`).join("")}</select></label>
+    <label>៣. ទីតាំងវីដេអូ<input id="sb-v" type="text" placeholder="D:\\videos\\my-broll.mp4" autocomplete="off" spellcheck="false"></label>
+    <label>៤. ទីតាំង .SRT<input id="sb-s" type="text" placeholder="D:\\videos\\my-broll.srt" autocomplete="off" spellcheck="false"></label>
+    <pre id="sb-out">${esc(t0)}</pre>
+    <button class="cp" type="button" id="sb-copy" data-copy="${esc(t0)}">៥. ចម្លង Prompt ហើយផ្ញើទៅ Claude</button>
+   </div><div class="sprev" id="sb-prev">${duo(E[0])}</div></div></section>`;
+}
+document.addEventListener("input", e => {
+  if (!e.target.closest || !e.target.closest("#sbld")) return;
+  const E = (window.STYLES||{edits:[]}).edits, x = E.find(y => y.id === $("#sb-style").value) || E[0];
+  const t = sampleText(x.en, $("#sb-v").value.trim(), $("#sb-s").value.trim());
+  $("#sb-out").textContent = t; $("#sb-copy").dataset.copy = t;
+  if (e.target.id === "sb-style") { $("#sb-prev").innerHTML = duo(x); if (typeof watchDuo === "function") watchDuo(); }
+});
 function promptRow(p, cls = ""){
   const locked = !p.free && !member;
-  const im = p.media ? p.media : p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
+  /* 只放真实素材；没有真实素材就不放图（不用占位图）*/
+  const im = p.media || realMedia(p.id) || (p.img ? `<img src="${p.img}" alt="លទ្ធផល៖ ${esc(p.t)}" loading="lazy">` : "");
   const used = lessonsUsing(p.id);
-  return `<article class="pr${cls ? " "+cls : ""}" id="p-${p.id}"><div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>
+  return `<article class="pr${cls ? " "+cls : ""}${im ? "" : " noim"}" id="p-${p.id}">${im ? `<div class="pim">${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="បើកគំរូពិត ${esc(p.t)}" style="display:block;width:100%">${im}</a>` : im}</div>` : ""}
    <div class="pin"><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div><h3>${esc(p.t)}</h3>
    <p class="how">${p.how ? esc(p.how) : "ចម្លង ហើយប្តូរពាក្យពណ៌ទឹកក្រូចក្នុង [ ] ជាព័ត៌មានរបស់អ្នក។"}</p>
    ${locked ? `<div class="gate"><b>${LOCK} សម្រាប់សមាជិកប៉ុណ្ណោះ</b>សិស្ស coHub ទាំងអស់ ចម្លង Prompt នេះបាន។<br><button class="btn hub" type="button" data-join style="margin-top:10px">ចូលជាសមាជិក (គំរូ)</button></div>` : `<pre>${hl(p.p)}</pre>`}
@@ -625,8 +752,8 @@ function promptRow(p, cls = ""){
    ${used ? `<p class="use">ប្រើក្នុងមេរៀន៖ ${used}</p>` : ""}</div></article>`;
 }
 function promptTile(p){
-  const im = p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<div class="art ${p.art||"a1"}">${ICON[p.cat]||"AI"}</div>`;
-  return `<button class="c" type="button" data-prompt="${p.id}"><div class="im">${im}${!p.free && !member ? `<span class="lk">${LOCK}សមាជិក</span>` : ""}</div>
+  const lk = !p.free && !member ? `<span class="lk">${LOCK}សមាជិក</span>` : "";
+  return `<button class="c" type="button" data-prompt="${p.id}">${p.img ? `<div class="im"><img src="${p.img}" alt="" loading="lazy">${lk}</div>` : ""}
    <div class="bd"><h3>${esc(p.t)}</h3><div class="mt">${tag(p.cat)}${tag(p.tool,1)}</div></div></button>`;
 }
 const slideImg = (s, i) => `../ppt_previews/${s.id}/s_${String(i).padStart(2,"0")}.jpg`;
@@ -641,13 +768,13 @@ function posterTile(p, i){
 
 /* ===== 开始页：选择学习路线 ===== */
 function start(){
-  return `<div class="wrap"><section class="hero" style="padding-bottom:30px"><h1>រៀន AI ហើយធ្វើបានភ្លាម។</h1>
+  return `<div class="wrap"><section class="hero" style="padding-bottom:30px"><h1>រៀនវគ្គសិក្សារ AI ជាមួយយើងហើយអនុវត្តចេញជាលទ្ធផលភ្លាម</h1>
    <p>ជ្រើសផ្លូវរៀនមួយ។ អ្នកនឹងឃើញតែមេរៀន Prompt និងចំណេះដឹងនៃផ្លូវនោះ ដើម្បីផ្តោតបានពេញលេញ។</p></section>
    <div class="cintro" style="max-width:980px;margin:0 auto 28px"><h2>ហេតុអ្វីរៀនជាមួយ coHub?</h2><ul>
     <li>មុន៖ ត្រូវរៀនកូដ ឬរចនា រាប់ឆ្នាំ។ ឥឡូវ AI ជួយធ្វើ ហើយអ្នកដឹកនាំការងារ៖ ផែនការ រចនា បង្កើត សាកល្បង និងដាក់ឱ្យប្រើ។</li>
     <li>AI ខុសបាន។ ដូច្នេះមេរៀននីមួយៗ នៅតែបង្រៀនមូលដ្ឋាន និងពាក្យគន្លឹះដែលអ្នកត្រូវដឹង។</li>
     <li>យើងស្រាវជ្រាវ សាកផ្ទាល់ ហើយចងក្រងអ្វីដែលធ្វើបានពិត ជាមេរៀនមានគុណភាព ជាមួយក្រុមជួយ ដើម្បីអ្នកសន្សំពេល។</li></ul></div>
-   <div class="paths">${L.tracks.map(t => { const cs = tCourses(t); return `<a class="path" href="#t/${t.id}"><div class="art ${t.art}"></div><div class="bd">
+   <div class="paths${L.tracks.length === 1 ? " one" : ""}">${L.tracks.map(t => { const cs = tCourses(t), cov = t.img || (cs[0] && cs[0].img); return `<a class="path" href="#t/${t.id}">${cov ? `<div class="cov"><img src="${cov}" alt="${esc(t.name)}"></div>` : `<div class="art ${t.art}"></div>`}<div class="bd">
      <span class="k">ផ្លូវរៀន</span><h2>${esc(t.name)}</h2><p class="km">${esc(t.km)}</p><p>${esc(t.about)}</p>
      <ul>${cs.map(c => `<li>${esc(c.name)} · ${c.lessons.length} មេរៀន</li>`).join("")}</ul>
      <div class="nums"><div><b>${tLessons(t).length}</b><span>មេរៀន</span></div><div><b>${tPrompts(t).length}</b><span>Prompt</span></div><div><b>${tKnowledge(t).length}</b><span>អត្ថបទបណ្ណាល័យ</span></div></div>
@@ -664,13 +791,13 @@ function home(){
   return `<div class="wrap"><section class="hero"><p class="small" style="margin:0 auto 6px;color:var(--gindeep);font-weight:500">ផ្លូវរៀន</p><h1>${esc(t.name)}</h1>
    <p>${esc(t.about)}</p>
    <form class="search" id="sf" role="search"><input id="sq" type="search" placeholder="${esc(t.find || "ស្វែងរក...")}" aria-label="Search this track"><kbd>/</kbd><button class="btn hub" type="submit">ស្វែងរក</button></form>
-   <div class="stats">${stat(tLessons().length, "មេរៀន")}${has("prompts") ? stat(ps.length, "Prompt") : ""}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat((window.STYLES||{posters:[]}).posters.length, "Poster គំរូ") : ""}${has("edits") ? stat((window.STYLES||{edits:[]}).edits.length, "ស្ទីលវីដេអូ") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
+   <div class="stats">${stat(tLessons().length, "មេរៀន")}${has("prompts") ? stat(ps.length, "Prompt") : ""}${has("slides") ? stat(C.slides.length, "Slide គំរូ") : ""}${has("posters") ? stat((window.STYLES||{posters:[]}).posters.length, "Poster គំរូ") : ""}${has("edits") ? stat((window.STYLES||{edits:[]}).edits.length + ((window.EDITPACK||{}).anim||[]).length, "Template Video") : ""}${stat(tKeywords().length, "ពាក្យគន្លឹះ")}${stat(tKnowledge().length, "អត្ថបទបណ្ណាល័យ")}</div></section>
    ${cs[0] && cs[0].intro ? `<div class="cintro" style="margin-top:28px"><h2>${esc(cs[0].intro.h)}</h2><ul>${cs[0].intro.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
    <section class="sec"><div class="hd"><h2>វគ្គសិក្សា</h2><a href="#lessons">មើលទាំងអស់ →</a></div>
     <div class="grid wide">${cs.map(c => `<a class="c" href="#lessons/${c.id}">${c.img ? `<div class="im r169"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy"></div>` : `<div class="art ${c.art||"a6"}" style="height:120px"></div>`}<div class="bd"><h3>${esc(c.name)}</h3><p class="small" style="margin:4px 0 0">${esc(c.km)} · ${c.lessons.length} មេរៀន</p></div></a>`).join("")}</div></section>
    ${has("prompts") ? `<section class="sec"><div class="hd"><h2>Prompt ចម្លងបានភ្លាម</h2><a href="#prompts">មើលទាំងអស់ →</a></div><div class="grid">${pics.map(promptTile).join("")}</div></section>` : ""}
    ${has("posters") ? `<section class="sec"><div class="hd"><h2>Poster គំរូ ចម្លងបាន</h2><a href="#posters">មើលទាំងអស់ →</a></div><div class="grid">${(window.STYLES||{posters:[]}).posters.filter((_,i) => i%5===0).map(x => `<a class="c" href="#posters"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3></div></a>`).join("")}</div></section>` : ""}
-   ${has("edits") ? `<section class="sec"><div class="hd"><h2>ស្ទីលកាត់តវីដេអូ</h2><a href="#edits">មើលទាំង ១៣ →</a></div><div class="grid wide">${(window.STYLES||{edits:[]}).edits.slice(0, t.samples ? 2 : 3).map(x => `<a class="c" href="#edits"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(x.t)}</h3><div class="mt">${tag(x.en,1)}</div></div></a>`).join("")}${t.samples ? t.samples.more.map(m => `<a class="c" href="#edits/${m.id}"><div class="im"><img src="${m.img}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(m.h)}</h3></div></a>`).join("") : ""}</div></section>` : ""}
+   ${has("edits") ? `<section class="sec"><div class="hd"><h2>Template Video</h2><a href="#edits">មើលទាំងអស់ →</a></div><div class="grid wide">${(window.STYLES||{edits:[]}).edits.filter(x => EPK().styles[x.id]).slice(0, 3).map(x => `<a class="c" href="#edits"><div class="im sty">${duo(x)}</div><div class="bd"><h3>${esc(x.en)}</h3><div class="mt">${tag("Style " + x.id.slice(1), 1)}</div></div></a>`).join("")}</div></section>` : ""}
    ${has("slides") ? `<section class="sec"><div class="hd"><h2>Slide គំរូ</h2><a href="#slides">មើលទាំង ${C.slides.length} →</a></div><div class="grid">${C.slides.filter((_,i)=>i%19===0).slice(0,4).map(slideTile).join("")}</div></section>` : ""}
    ${has("sites") ? `<section class="sec"><div class="hd"><h2>គេហទំព័រគំរូ</h2><a href="#sites">មើលទាំងអស់ →</a></div><div class="grid wide">${(window.SITES||[]).slice(0,3).map(s => `<a class="c" href="#sites"><div class="im"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy"></div><div class="bd"><h3>${esc(s.name)}</h3><div class="mt">${s.tags.map((t,i) => tag(t, i===s.tags.length-1)).join("")}</div></div></a>`).join("")}</div></section>` : ""}
    </div>`;
@@ -720,11 +847,15 @@ function lesson(cid, n){
   /* 全屏课：只留幻灯片。步骤、技巧、常见错误放进幻灯片最后，不显示侧栏。content.js 里课程加 "full": true 即可。 */
   if (c.full) {
     const extra = [];
-    if (l.steps && l.steps.length) extra.push({h:"ធ្វើជាមួយគ្នា", b:l.steps.map((s,j) => `${j+1}. ${s}`)});
-    if (l.tips || l.mistakes) extra.push({h:"គន្លឹះ និងកំហុសញឹកញាប់", b:[...(l.tips||[]).map(t => `✓ ${t}`), ...(l.mistakes||[]).map(t => `✗ ${t}`)]});
-    if (l.hw) extra.push({h:"កិច្ចការ", p:l.hw});
+    if (!l.noExtra) {
+    if (l.steps && l.steps.length) extra.push({h:"ធ្វើជាមួយគ្នា", ic:"checklist", b:l.steps.map((s,j) => `${j+1}. ${s}`)});
+    if (l.tips || l.mistakes) extra.push({h:"គន្លឹះ និងកំហុសញឹកញាប់", ic:"idea", b:[...(l.tips||[]).map(t => `✓ ${t}`), ...(l.mistakes||[]).map(t => `✗ ${t}`)]});
+    if (l.hw) extra.push({h:"កិច្ចការ", ic:"upload", p:l.hw});
+    }
     return `<div class="wrap full"><div class="crumb"><a href="#lessons/${c.id}">${esc(c.name)}</a> · មេរៀនទី ${i+1} · ${esc(l.t)}</div>
      ${deck([...(l.slides||[]), ...extra], `មេរៀនទី ${i+1}`, c.name.split(" · ")[0], c.id==="content")}
+     ${l.builder === "sample10" ? sampleBuilder() : ""}
+     ${l.builder === "anim" ? `<h2>គំរូ និងរបៀបធ្វើ មួយជំហានម្តងៗ</h2>${animFlow()}<div class="arows">${((window.EDITPACK||{}).anim||[]).map(animRow).join("")}</div>` : ""}
      ${ps.length ? `<h2>Prompt សម្រាប់មេរៀននេះ</h2><div class="plist">${ps.map(promptRow).join("")}</div>` : ""}
      <div class="pn">${i>0?`<a class="btn line" href="#lesson/${c.id}/${i}">← មេរៀនមុន</a>`:"<span></span>"}${i<c.lessons.length-1?`<a class="btn hub" href="#lesson/${c.id}/${i+2}">មេរៀនបន្ទាប់ →</a>`:""}</div></div>`;
   }
@@ -757,7 +888,7 @@ function deckBk(sl, label, course){
     const key = !s.cover && s.big && !s.b && !s.code && !s.img;
     const note = !s.cover && s.p && !s.b && !s.code && !s.big && !s.img && !s.cmp && !s.st && !s.num && !s.cards;
     const tt = x => { const m = String(x).split(/៖\s*/); return m.length > 1 ? `<b>${esc(m[0])}</b><span>${esc(m.slice(1).join("៖ "))}</span>` : `<b>${esc(x)}</b>`; };
-    const cards = !s.cover && !s.img && !s.code && !s.big && !s.p && s.b && s.b.length >= 2 && s.b.length <= 4 && !s.b.some(x => /^[✓✗]/.test(x));
+    const cards = !s.demo && !s.vids && !(s.ic && window.ILL && ILL[s.ic]) && !s.cover && !s.img && !s.code && !s.big && !s.p && s.b && s.b.length >= 2 && s.b.length <= 4 && !s.b.some(x => /^[✓✗]/.test(x));
     const list = s.b ? (cards
       ? `<div class="cards" style="--n:${s.b.length}">${s.b.map((x,k)=>`<div class="cd"><span class="nb">${two(k+1)}</span><span>${esc(x.replace(/^(?:[①-⑩]|\d+\.)\s*/,""))}</span></div>`).join("")}</div>`
       : `<ul class="ck${s.b.length>5?" two":""}">${s.b.map(li).join("")}</ul>`) : "";
@@ -768,19 +899,25 @@ function deckBk(sl, label, course){
     const num = s.num ? `<div class="num"><span class="nn">${esc(s.num)}</span>${s.np?`<span class="nt">${esc(s.np)}</span>`:""}</div>` : "";
     const pills = s.pl ? `<div class="pl">${s.pl.map((x,k)=>`<span class="${k%2?"o":""}">${esc(x)}</span>`).join("")}</div>` : "";
     const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}${s.num?"":`<h3>${esc(s.h)}</h3>`}
-    ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}
-    ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}
+    ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}${s.dl?`<div class="sdl">${s.dl.map(d=>`<a class="btn${d.main?" hub":" line"}" href="${esc(d.href)}" download>${esc(d.t)}</a>`).join("")}</div>`:""}
+    ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}${s.vids && s.vids.length > 1?`<div class="vids" style="${s.vids.every(v => v.r === "16:9") ? "max-width:100%;" : (s.vids.every(v => !v.r) && s.vids.length < 3 ? `max-width:max(${s.vids.length * 15}cqw, min(100%, 260px));` : "")}--n:${s.vids.length}">${s.vids.map(v=>`<figure><div class="avw"><video src="${esc(v.src)}" poster="${esc(v.poster||"")}"${v.r === "16:9" ? ' style="aspect-ratio:16/9"' : ""} muted loop playsinline autoplay preload="none"></video></div><figcaption>${esc(v.t)}</figcaption></figure>`).join("")}</div>`:""}
     ${s.cover?`<span class="by">ជាមួយ Ly Kimsear · coHub Learn</span>`:""}`;
     /* 幻灯片配图：content.js 里给幻灯片加 img（和 alt）。封面图只装饰，alt 留空。图片找不到时自动隐藏，不会出现破图。 */
-    const im = s.img ? `<div class="fig"><img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async"></div>` : "";
+    const ill = !s.img && s.ic && window.ILL && ILL[s.ic];
+    const wide = s.cards || s.st || s.cmp || s.code || (s.vids && s.vids.length > 1) || cards;
+    const v1 = !s.img && s.vids && s.vids.length === 1 ? `<figure class="v1${s.vids[0].r === "16:9" ? " w" : ""}"><video src="${esc(s.vids[0].src)}" poster="${esc(s.vids[0].poster||"")}" muted loop playsinline autoplay preload="metadata"></video>${s.vids[0].t?`<figcaption>${esc(s.vids[0].t)}</figcaption>`:""}</figure>` : "";
+    const dm = v1 || (!s.img && s.demo && window.DEMO && DEMO(s.demo));
+    if ((dm || (ill && !wide)) && !s.cover) s = {...s, _ill:1};
+    const im = dm ? `<div class="fig ill dfig">${dm}</div>` : s._ill ? `<div class="fig ill">${ill}</div>` : s.img && /\.mp4$/.test(s.img) ? `<div class="fig"><video class="si" src="${esc(s.img)}" poster="${esc(s.img.replace(/\.mp4$/, ".jpg"))}" muted loop playsinline autoplay preload="metadata"></video></div>` : s.img ? `<div class="fig"><img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async"></div>` : "";
+    const hi = !dm && ill && (wide || s.cover) ? `<span class="hill">${ill}</span>` : "";
     const head = `<div class="sh"><span class="lg">${DK_LOGO}<span><b>co</b>Hub</span><i>Learn</i></span><span class="pg">${two(j+1)} / ${two(sl.length)}</span></div>`;
-    const body = s.img ? (s.cover ? `<div class="tx">${tx}</div>${im}` : `${im}<div class="tx">${tx}</div>`) : `<div class="tx">${tx}</div>`;
-    return `<div class="sl${s.cover?" cover":""}${key?" key":""}${note?" note":""}${s.num?" bn":""}${s.img?" hasimg":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${head}<div class="sb">${body}</div></div>`;
+    const body = (s.img || s._ill) ? (s.cover ? `<div class="tx">${tx}</div>${im}` : `${im}<div class="tx">${tx}</div>`) : `<div class="tx">${tx}</div>`;
+    return `<div class="sl${s.cover?" cover":""}${key?" key":""}${note?" note":""}${s.num?" bn":""}${(s.img||s._ill)?" hasimg":""}${hi?" hashill":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${head}${hi}<div class="sb">${body}</div></div>`;
   };
   return `<div class="deck bk" tabindex="0" aria-label="ស្លាយមេរៀន">${sl.map(one).join("")}
-   <div class="dkbar"><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button>
+   <div class="dkbar">
     <div class="dots">${sl.map((_,j)=>`<button type="button" data-dk="=${j}" aria-label="Slide ${j+1}" aria-current="${j===0}"></button>`).join("")}</div>
-    <span class="n">1 / ${sl.length}</span><button type="button" data-dk="1" aria-label="Next slide">›</button><button type="button" class="fs" data-fs aria-label="ពេញអេក្រង់ (Full screen)" title="ពេញអេក្រង់">⛶</button></div></div>`;
+    <span class="n">1 / ${sl.length}</span><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button><button type="button" data-dk="1" aria-label="Next slide">›</button><button type="button" class="fs" data-fs aria-label="ពេញអេក្រង់ (Full screen)" title="ពេញអេក្រង់">⛶</button></div></div>`;
 }
 function deckOld(sl, label, course){
   const one = (s, j) => {
@@ -792,9 +929,9 @@ function deckOld(sl, label, course){
     return `<div class="sl${s.cover?" cover":""}${s.img?" hasimg":""}${j===0?" on":""}" role="group" aria-roledescription="slide" aria-label="${j+1} / ${sl.length}">${s.img?`${im}<div class="tx">${tx}</div>`:tx}</div>`;
   };
   return `<div class="deck" tabindex="0" aria-label="ស្លាយមេរៀន">${sl.map(one).join("")}
-   <div class="dkbar"><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button>
+   <div class="dkbar">
     <div class="dots">${sl.map((_,j)=>`<button type="button" data-dk="=${j}" aria-label="Slide ${j+1}" aria-current="${j===0}"></button>`).join("")}</div>
-    <span class="n">1 / ${sl.length}</span><button type="button" data-dk="1" aria-label="Next slide">›</button><button type="button" class="fs" data-fs aria-label="ពេញអេក្រង់ (Full screen)" title="ពេញអេក្រង់">⛶</button></div></div>`;
+    <span class="n">1 / ${sl.length}</span><button type="button" data-dk="-1" aria-label="Previous slide" disabled>‹</button><button type="button" data-dk="1" aria-label="Next slide">›</button><button type="button" class="fs" data-fs aria-label="ពេញអេក្រង់ (Full screen)" title="ពេញអេក្រង់">⛶</button></div></div>`;
 }
 /* 只有 Editing Skill With AI（id "content"）用 coHub 品牌版式；其他课程保持旧版 */
 function deck(sl, label, course, bk){ return bk ? deckBk(sl, label, course) : deckOld(sl, label, course); }
@@ -863,12 +1000,17 @@ const PSUB = [["all","ទាំងអស់"],["sale","ការលក់"],["ev
 const EPK = () => window.EDITPACK || {styles:{}, files:[]};
 const packBits = x => { const k = EPK().styles[x.id]; if (!k) return {};
   return {extra: `<button class="btn line" type="button" data-vid="${esc(x.id)}">មើលវីដេអូ</button>`,
-    more: `<details class="spec"><summary>Prompt ពេញ (Style spec)</summary><p class="small">សម្រាប់ធ្វើស្ទីលនេះឡើងវិញ ដោយ AI ឬឧបករណ៍ផ្សេង ពេលគ្មាន Skill។</p><pre>${esc(k.spec)}</pre><button class="cp" type="button" data-copy="${esc(k.spec)}">ចម្លង Prompt</button></details>`}; };
+    more: ""}; };
 const duo = x => { const k = EPK().styles[x.id], r = EPK().raw; if (!k || !r) return "";
   const v = (src, po, cap) => `<figure><video src="${src}" poster="${po}" muted loop playsinline preload="none"></video><figcaption>${esc(cap)}</figcaption></figure>`;
-  return `<div class="duo${k.wide ? " wide" : ""}">${v(r.video, r.poster, "RAW")}<span class="arr">→</span>${v(k.video, k.poster, x.en)}</div>`; };
+  return `<div class="duo${k.wide ? " wide" : ""}" data-sid="${esc(x.id)}">${v(r.video, r.poster, "RAW")}<span class="arr">→</span>${v(k.video, k.poster, x.en)}</div>`; };
 const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? "Style " + x.id.slice(1) : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t: kind === "edit" ? x.en : x.t, media: kind === "edit" ? duo(x) : "", img:x.img, demo:x.demo, free:true, p:x.p, how: kind === "edit" && T() && T().samples ? T().samples.edit.how : "", ...(kind === "edit" ? packBits(x) : {})}, kind === "edit" ? "vid" : "tall");
 function openVid(id){
+  const an = ((window.EDITPACK||{}).anim||[]).find(a => a.id === id);
+  if (an) { document.querySelectorAll("video").forEach(v => { v.muted = true; }); document.querySelectorAll("[data-snd]").forEach(b => { b.setAttribute("aria-pressed","false"); b.textContent = "បើកសំឡេង"; });
+    return modal(`<div class="vw"><video src="${an.v}" poster="${an.poster}" controls autoplay playsinline preload="metadata"></video></div>
+   <div class="info"><div style="display:flex;gap:6px">${tag(an.en)}</div><h2>${esc(an.t)}</h2><p class="small">${esc(an.d)} វីដេអូចលនាធ្វើថ្មីដោយ coHub មានសំឡេង AI និង SFX។</p>
+   <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(an.p)}">ចម្លង Prompt</button>${an.zip ? `<a class="btn line" href="${an.zip}" download>ទាញយកសម្ភារៈហាត់ · ${esc(an.zipSize)}</a>` : ""}</div></div>`); }
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
   const t = x ? x.en : "ថតតែម្តង កាត់តបាន ១២ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
   modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
@@ -884,9 +1026,36 @@ function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll(
 function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ១២ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
-   <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ១២ ស្ទីល</h2><p>ទាញយកវីដេអូដើម .SRT និង Skill ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
+   <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ១២ ស្ទីល</h2><p>ប្រើវីដេអូដើម និង .SRT ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
    <ol class="esteps"><li>ដំឡើង Skill ក្នុង Claude (ម្តងប៉ុណ្ណោះ)</li><li>រៀបចំវីដេអូ B-roll ដើម</li><li>រៀបចំ .SRT ដែលកាត់ចន្លោះទំនេរ និងកែកំហុសរួច</li><li>ជ្រើសស្ទីល ចម្លង Prompt ប្តូរ [ ] ជាទីតាំងឯកសារ ហើយផ្ញើទៅ Claude</li></ol>
-   <div class="efiles">${P.files.map(f => `<a class="efile" href="${f.href}" download><b>${esc(f.t)}</b><span class="mono small">${esc(f.size)} · ZIP</span><span class="small">${esc(f.d)}</span></a>`).join("")}</div></div></section>`;
+   ${skillInst()}
+   <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។</p></div></section>`;
+}
+function skillInst(){
+  return `<details class="spec inst"><summary>Skill សម្រាប់សិស្ស និងអតិថិជនដែលបានបង់ថ្លៃ · របៀបទទួល និងដំឡើង</summary>
+    <p class="small">Skill របស់ coHub នៅលើ GitHub ជា Repository ឯកជន។ មិនត្រូវការពាក្យសម្ងាត់ ឬ API key ក្នុង Prompt ទេ។</p>
+    <div class="ways">
+    <section><h4><b>1</b> ទទួលសិទ្ធិ (ម្តងប៉ុណ្ណោះ)</h4><ol>
+     <li>បង្កើតគណនី GitHub (ឥតគិតថ្លៃ)</li>
+     <li>បន្ទាប់ពីបង់ថ្លៃ ផ្ញើឈ្មោះ GitHub ទៅ coHub</li>
+     <li>ទទួលយកការអញ្ជើញពី GitHub (ក្នុង Email ឬ github.com/notifications)</li></ol></section>
+    <section><h4><b>2</b> Claude Code (App លើកុំព្យូទ័រ ឬ Terminal)</h4><ol>
+     <li>ដំឡើង Python, Node.js, FFmpeg និង GitHub CLI</li>
+     <li>វាយ <code>gh auth login</code> រួច <code>gh auth setup-git</code> ដើម្បីភ្ជាប់គណនី GitHub</li>
+     <li>ក្នុង Claude Code វាយ៖<br><code>/plugin marketplace add chenglyqin-stack/cohub-skills</code><br><code>/plugin install cohub@cohub-skills</code></li></ol>
+     <p class="small">ណែនាំ៖ ដំឡើងម្តង ទទួលបានទាំង Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា។</p></section>
+    <section><h4><b>3</b> Website claude.ai និងទូរស័ព្ទ</h4><ol>
+     <li>claude.ai › Customize › Plugins › Add › Add marketplace</li>
+     <li>វាយ <code>chenglyqin-stack/cohub-skills</code> · បើវាសុំ ចុច Connect GitHub ហើយអនុញ្ញាត Claude GitHub App ឱ្យប្រើ Repository នេះ</li>
+     <li>ដំឡើង Plugin <b>cohub</b> (មិនចាំបាច់ទាញយក ZIP)</li>
+     <li>Settings › Capabilities › បើក Code execution and file creation</li></ol>
+     <p class="small">ដំណើរការក្នុង Cloud របស់ Claude៖ វីដេអូខ្លី និងឯកសារតូចៗ ល្អជាង។</p></section>
+    <section><h4><b>4</b> ហៅប្រើ</h4><ol>
+     <li>កាត់ត៖ <code>/cohub-editing-skill style [ឈ្មោះស្ទីល]</code></li>
+     <li>វីដេអូចលនា៖ ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic</li></ol></section>
+    </div>
+    <p class="small">ឈ្មោះ Menu អាចប្តូរតាមកំណែកម្មវិធី។</p>
+   </details>`;
 }
 function posters(){
   const S = (window.STYLES || {posters:[]}).posters, list = S.filter(x => pSub === "all" || x.sub === pSub);
@@ -898,6 +1067,18 @@ function posters(){
 }
 /* ===== 视频剪辑风格：左边原片 → 成片动图，右边 Prompt ===== */
 /* 一个步骤里的 Prompt：点开看全文，旁边复制 */
+/* 剪辑流程图：每步一个循环短片（用我们的 B-roll 做样例），下面放这一步的 Prompt */
+function flowBox(S){
+  const F = EPK().flow; if (!F) return `<section class="smp"><h2>${esc(S.edit.h)}</h2>${stepList(S.edit.steps)}</section>`;
+  const node = (n, i) => {
+    const media = n.demo && window.DEMO ? DEMO(n.demo, true) : n.clip ? `<video src="${n.clip}" poster="${n.poster}" autoplay muted loop playsinline preload="metadata"></video>`
+      : `<div class="srtani">${n.srt.map(([t, x], j) => `<div class="cue" style="--d:${j}"><span class="mono">${j+1}</span><span class="mono tc">${esc(t)}</span><span>${esc(x)}</span></div>`).join("")}<div class="cue cut" style="--d:2"><span class="mono">3</span><span class="mono tc">— ចន្លោះទំនេរ —</span><span>អឺ... អឺ...</span></div></div>`;
+    const checks = n.checks ? `<ul class="fchk">${n.checks.map((c, j) => `<li style="--d:${j}">${esc(c)}</li>`).join("")}</ul>` : "";
+    const ps = ""; /* Template Video：每个风格只留一个复制按钮 */
+    return `<li class="fnode"><div class="fhd"><b class="fno">${i+1}</b><h3>${esc(n.h)}</h3></div><div class="fclip">${media}<span class="ftag">${esc(n.tag)}</span>${checks}</div><p class="small">${esc(n.d)}</p>${ps ? `<div class="fps">${ps}</div>` : ""}</li>`;
+  };
+  return `<section class="smp flow"><h2>${esc(S.edit.h)}</h2><ol class="fl">${F.map(node).join("")}</ol></section>`;
+}
 function stepPrompt(id){
   const p = promptById(id); if (!p || !shownPrompt(p)) return "";
   const locked = !p.free && !member;
@@ -906,15 +1087,82 @@ function stepPrompt(id){
 const stepList = steps => `<ol>${steps.map(([x, ids]) => `<li><div${x ? "" : ' class="sp0"'}>${x ? `<div class="stx">${esc(x)}</div>` : ""}${ids.map(stepPrompt).join("")}</div></li>`).join("")}</ol>`;
 function edits(){
   const E = (window.STYLES || {edits:[]}).edits, S = T() && T().samples;
-  if (S) return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ហើយផ្ញើទៅ Claude ជាមួយវីដេអូ និង SRT របស់អ្នក។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${packTop()}
-   <section class="smp"><h2>${esc(S.edit.h)}</h2>${stepList(S.edit.steps)}</section>
-   <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
-   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>
+  if (S) return `<div class="wrap"><div class="ptitle"><h1>Template Video</h1><p>គំរូវីដេអូដែល coHub ធ្វើ៖ ស្ទីលកាត់តវីដេអូ និងវីដេអូចលនា ហើយយើងបន្ថែមស្ទីលថ្មីជានិច្ច។ ចូលចិត្តមួយណា ចម្លង Prompt ហើយផ្ញើទៅ Claude។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${tvTabs()}${packTop()}
+   ${flowBox(S)}
+   <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>
+   ${animSec()}
    ${S.more.map(m => `<h2 class="subh">${esc(m.h)}</h2><section class="smp two" id="s-${m.id}"><div class="pim"><img src="${m.img}" alt="${esc(m.h)}" loading="lazy"></div><div>${stepList(m.steps)}${m.lesson ? `<p class="small" style="margin:14px 0 0"><a href="#lesson/${m.lesson}" style="color:var(--hub)">មេរៀនទី ${m.lesson.split("/")[1]} →</a></p>` : ""}</div></section>`).join("")}
    ${S.extra.length ? `<h2 class="subh">វីដេអូ</h2><div class="plist">${S.extra.map(promptById).filter(p => p && shownPrompt(p)).map(p => promptRow(p)).join("")}</div>` : ""}</div>`;
-  return `<div class="wrap"><div class="ptitle"><h1>ស្ទីលកាត់តវីដេអូ</h1><p>វីដេអូដើមដូចគ្នា ១៣ ស្ទីល។ ចូលចិត្តស្ទីលណា ចម្លង Prompt ហើយផ្ញើទៅ Claude ជាមួយវីដេអូ និង SRT របស់អ្នក។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>
-   <div class="bar"><span class="small">${E.length} ស្ទីល · ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
-   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div></div>`;
+  return `<div class="wrap"><div class="ptitle"><h1>Template Video</h1><p>គំរូវីដេអូដែល coHub ធ្វើ៖ ស្ទីលកាត់តវីដេអូ និងវីដេអូចលនា ហើយយើងបន្ថែមស្ទីលថ្មីជានិច្ច។ ចូលចិត្តមួយណា ចម្លង Prompt ហើយផ្ញើទៅ Claude។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${tvTabs()}
+   <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>${animSec()}</div>`;
+}
+/* Template Video：页内分类跳转 + 动画模板区（数据在 edit-pack.js 的 anim / animZip） */
+function moreSec(){
+  const P = window.EDITPACK || {}, card = x => `<figure class="mcard"><video src="${x.v}" poster="${x.poster}" muted loop playsinline preload="none"></video><figcaption>${esc(x.en)}</figcaption></figure>`;
+  return `${(P.seven||[]).length ? `<h3 class="mh">វីដេអូដូចគ្នា ៧ ស្ទីល · ៣៩ វិនាទី</h3><p class="small mp">វីដេអូដើមតែមួយ កាត់តជា ៧ ស្ទីលខុសគ្នា។ ចុចវីដេអូ ដើម្បីមើលពេញ និងស្តាប់សំឡេង។</p><div class="mwall s7">${P.seven.map(card).join("")}</div>` : ""}
+   ${(P.more||[]).length ? `<h3 class="mh">ស្ទីលបន្ថែម</h3><p class="small mp">គំរូខ្លីៗ ៥–៦ វិនាទី។ Prompt នៃស្ទីលទាំងនេះ នឹងបន្ថែមឆាប់ៗ។</p><div class="mwall">${P.more.map(card).join("")}</div>` : ""}`;
+}
+document.addEventListener("mouseover", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v && v.paused) v.play().catch(() => {}); });
+document.addEventListener("mouseout", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v) v.pause(); });
+function tvTabs(){
+  const A = (window.EDITPACK||{}).anim || [], n = ((window.STYLES||{edits:[]}).edits||[]).length;
+  return `<nav class="tvtabs" aria-label="Template Video"><a href="#" data-jump="tv-edit">ស្ទីលកាត់តវីដេអូ</a>${A.length ? `<a href="#" data-jump="tv-anim">វីដេអូចលនា</a>` : ""}</nav><details class="tvsec" id="tv-edit" open><summary><h2>ស្ទីលកាត់តវីដេអូ</h2><span class="tvc" aria-hidden="true"></span></summary>`;
+}
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); } });
+/* 点任何预览视频 → 大窗口从头有声播放完整版（动画/剪辑风格用原来的窗口，其他直接放大） */
+document.addEventListener("click", e => {
+  const v = e.target.tagName === "VIDEO" ? e.target : null; if (!v || v.controls || v.closest("#modal")) return;
+  e.preventDefault();
+  const row = v.closest(".arow"); if (row) return openVid(row.id.slice(2));
+  const du = v.closest(".duo[data-sid]"); if (du && v !== du.querySelector("video")) return openVid(du.dataset.sid);
+  document.querySelectorAll("video").forEach(x => { x.muted = true; });
+  modal(`<div class="vw"><video src="${v.currentSrc || v.src}" poster="${v.poster || ""}" controls autoplay playsinline></video></div>`);
+});
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-snd]"); if (!b) return; const v = b.parentNode.querySelector("video"); const on = b.getAttribute("aria-pressed") !== "true";
+  document.querySelectorAll("[data-snd]").forEach(x => { x.setAttribute("aria-pressed","false"); x.textContent = "បើកសំឡេង"; x.parentNode.querySelector("video").muted = true; });
+  if (on) { v.muted = false; v.currentTime = 0; v.play(); b.setAttribute("aria-pressed","true"); b.textContent = "បិទសំឡេង"; } });
+/* 动画：一步一步的做法（数据在 edit-pack.js 的 anim[].proc） */
+function procBox(a, open){
+  if (!a || !a.proc) return "";
+  return `<details class="proc" id="proc-${a.id}"${open ? " open" : ""}><summary><span>របៀបធ្វើ · <b>${esc(a.t)}</b></span><span class="small">${a.proc.length} ជំហាន</span></summary>${procSteps(a)}</details>`;
+}
+function procSteps(a){
+  const st = a.proc.map((x,k) => `<li><span class="pn2">${k+1}</span><div class="pb"><div class="ph2"><b>${esc(x.h)}</b><span class="tool">${esc(x.tool)}</span></div>
+    ${x.d ? `<p class="small">${esc(x.d)}</p>` : ""}
+    ${x.sample ? `<div class="smp2"><span class="mono small">${esc(x.sl || "គំរូ")}</span><pre>${esc(x.sample)}</pre></div>` : ""}
+    ${x.code ? `<details class="pcode"><summary>Prompt ដែលយើងប្រើ</summary><pre>${esc(x.code)}</pre></details>` : ""}
+    ${x.imgs ? `<div class="pimgs">${x.imgs.map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    ${x.full ? `<audio class="pfull" src="${x.full}" controls preload="none"></audio>` : ""}
+    ${x.audio ? `<div class="paud">${x.audio.map(u => `<div><span class="small">${esc(u.t)}</span><audio src="${u.src}" controls preload="none"></audio></div>`).join("")}</div>` : ""}
+    ${x.p && !x.zip ? `<div class="ptxt"><span class="mono small">${esc(x.pl || "Prompt")}</span><pre>${esc(x.p)}</pre></div>` : ""}${x.zip ? `<p class="small">ប្រើប៊ូតុង «ចម្លង Prompt» និង «ទាញយកសម្ភារៈហាត់» នៅក្រោមវីដេអូ។</p>` : ""}</div></li>`).join("");
+  return `<ol>${st}</ol>`;
+}
+/* 做一条动画视频的总流程（分支：要不要生图） */
+function animFlow(){
+  const AN = (window.EDITPACK||{}).anim || [];
+  const S = [["ស្វែងរកប្រធានបទ","អ្វីដែលអ្នកមើលចង់ដឹង","Claude"],["ស្គ្រីបទាំងមូល","ចំណងជើង + បន្ទាត់ម្តងមួយឈុត","Claude"],["សំឡេង (VO)","សំឡេង AI ឬថតខ្លួនឯង + SFX","VO"],["ជ្រើស Prompt ស្ទីល","ចម្លង Prompt ឬ Skill របស់ស្ទីល","coHub"]];
+  const box = (n,[t,d,tool],c="") => `<div class="fbx${c}"><span class="fn">${n}</span><b>${t}</b><span class="small">${d}</span><span class="tool">${tool}</span></div>`;
+  return `<div class="aflow"><h3>របៀបធ្វើវីដេអូចលនាមួយ</h3><div class="frow">${S.map((s,i) => box(i+1,s)).join('<span class="far">→</span>')}</div>
+   <div class="fbr"><span class="fq">ស្ទីលនេះត្រូវការរូបទេ?</span><div class="fsplit">
+    <div class="fopt">${box(5,["ត្រូវការរូប","Prompt រូប → បង្កើតរូបក្នុង Gemini ឬ Flow → ដកផ្ទៃបៃតង (បើមានតួអង្គ)","Gemini · Flow"]," y")}<span class="small">${esc(AN.filter(a => a.img).map(a => a.t).join(" · "))}</span></div>
+    <div class="fopt">${box(5,["មិនត្រូវការរូប","តួអង្គ និងរូបគូរដោយកូដ ដាក់តែប្រធានបទ ស្គ្រីប និងសំឡេង","Claude"]," n")}<span class="small">${esc(AN.filter(a => !a.img).map(a => a.t).join(" · "))}</span></div></div></div>
+   <div class="frow">${[["ផ្ញើទៅ Claude","Prompt ស្ទីល + ប្រធានបទ · Skill សួរសំឡេង រូប និង SFX","Claude"],["ពិនិត្យ ហើយកែ","ប្រាប់ Claude ថាត្រូវកែអ្វី","Claude"],["រួចរាល់","ទាញយក MP4 ហើយប៉ុស្តិ៍","ប៉ុស្តិ៍"]].map((s,i) => box(i+6,s,i===2?" end":"")).join('<span class="far">→</span>')}</div></div>`;
+}
+/* 动画一行：左边 demo 视频，右边制作流程 */
+function animRow(a){
+  return `<article class="arow${a.ratio === "16:9" ? " h" : ""}" id="s-${a.id}"><div class="avw"><video src="${a.v}" poster="${a.poster}" muted loop playsinline autoplay preload="metadata"></video></div>
+   <div class="aright"><span class="mono small">${esc(a.en)}</span><h3>${esc(a.t)}</h3><p class="small">${esc(a.d.replace(/\s*ប្រធានបទ៖.*$/, ""))}</p></div>
+   <div class="aact"><button class="btn line" type="button" data-vid="${a.id}">មើលវីដេអូ</button><button class="cp" type="button" data-copy="${esc(a.p)}">ចម្លង Prompt</button></div></article>`;
+}
+function animSec(){
+  const A = (window.EDITPACK||{}).anim || []; if (!A.length) return "";
+  return `<details class="tvsec" id="tv-anim" open><summary><h2>វីដេអូចលនា (Animation)</h2><span class="tvc" aria-hidden="true"></span></summary>
+   <p class="small" style="margin:-4px 0 12px">គ្រប់ស្ទីលធ្វើតាមលំហូរដូចគ្នា ខុសគ្នាតែ Prompt។ យើងផ្តល់លំហូរ និង Prompt រចនា។ សំឡេង SFX រូប និង B-roll អ្នករៀបចំខ្លួនឯង ឬឱ្យ AI រៀបចំឱ្យ។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?</p>
+   <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive សម្រាប់ហាត់តែប៉ុណ្ណោះ។</p>
+   ${skillInst()}${animFlow()}<p class="small ause">របៀបប្រើ៖ ដំឡើង Skill ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic។ AI សួរអំពីសំឡេង រូប (តែស្ទីលដែលត្រូវការរូប) និងតន្ត្រី SFX មុន ហើយធ្វើវីដេអូឱ្យដោយស្វ័យប្រវត្តិ។</p>${[["h","វីដេអូផ្តេក · 16:9","YouTube · Facebook · មេរៀន",A.filter(a => a.ratio === "16:9")],["v","វីដេអូបញ្ឈរ · 9:16","TikTok · Reels · Shorts",A.filter(a => a.ratio !== "16:9")]].filter(g => g[3].length).map(([k,t,u,L]) => `<section class="agrp" id="tv-anim-${k}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows g${k}">${L.map(animRow).join("")}</div></section>`).join("")}
+   <p class="small" style="margin-top:10px"><a href="#lesson/content/5" style="color:var(--hub)">រៀនធ្វើវីដេអូចលនា · មេរៀនទី ៥ →</a></p></details>`;
 }
 function openPoster(i, k = 0){
   const p = C.posters[i]; if (!p) return;

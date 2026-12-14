@@ -1,5 +1,55 @@
 /* coHub Learn · AI Edit Pack：12 种风格的成片视频、完整 Prompt（Style spec）、练习素材下载。新的高棉文请母语者检查。 */
 window.EDITPACK = {
+ "flow": [
+  {
+   "h": "វីដេអូ B-roll ដើម",
+   "d": "ថតម្តង និយាយឱ្យច្បាស់ ៣០–៦០ វិនាទី",
+   "clip": "../media/edit-pack/flow-1-raw.mp4",
+   "poster": "../media/edit-pack/flow-1-raw.jpg",
+   "tag": "RAW",
+   "step": -1
+  },
+  {
+   "h": "ធ្វើ .SRT ហើយសម្អាត",
+   "d": "Gemini ស្តាប់សំឡេង ហើយសរសេរ .SRT បន្ទាប់មកកាត់ចន្លោះទំនេរ និងកែពាក្យខុស",
+   "srt": [
+    [
+     "00:00:00,000 --> 00:00:02,000",
+     "AI ប្រើបានតែលើកុំព្យូទ័រមែន?"
+    ],
+    [
+     "00:00:02,000 --> 00:00:04,500",
+     "ចម្លើយគឺមិនមែនទេ AI អាចប្រើលើទូរស័ព្ទដៃបាន"
+    ]
+   ],
+   "tag": ".SRT",
+   "step": 0
+  },
+  {
+   "h": "ផ្ញើទៅ Claude",
+   "d": "ភ្ជាប់វីដេអូ និង .SRT វាយ Prompt ស្ទីល ហើយចុចផ្ញើ។ Claude ធ្វើប្រហែល ៤–៥ នាទី",
+   "clip": "../media/edit-pack/flow-3-send.mp4",
+   "poster": "../media/edit-pack/flow-3-send.jpg",
+   "tag": "Claude",
+   "step": 1,
+   "demo": "send"
+  },
+  {
+   "h": "ពិនិត្យ ៥ ចំណុច ហើយកែ",
+   "d": "សុំ AI កែម្តងមួយចំណុច រហូតពេញចិត្ត",
+   "clip": "../media/edit-pack/flow-4-result.mp4",
+   "poster": "../media/edit-pack/flow-4-result.jpg",
+   "tag": "Dark Glass HUD",
+   "checks": [
+    "Trim",
+    "Effect · Motion",
+    "SFX · BGM",
+    "អក្សររត់ខ្មែរ",
+    "មុខមិនត្រូវបាំង"
+   ],
+   "step": 2
+  }
+ ],
  "raw": {
   "video": "../media/edit-pack/00-raw.mp4",
   "poster": "../media/edit-pack/00-raw.jpg"
@@ -8,20 +58,7 @@ window.EDITPACK = {
   "video": "../media/edit-pack/showreel.mp4",
   "poster": "../media/edit-pack/showreel.jpg"
  },
- "files": [
-  {
-   "href": "../media/edit-pack/coHub-edit-practice.zip",
-   "t": "វីដេអូដើម + .SRT + Prompt",
-   "size": "17 MB",
-   "d": "វីដេអូនិយាយ ៤៨ វិនាទី អក្សររត់ខ្មែរ .SRT ផែនការឈុត (JSON) និង Prompt ទាំង ១៣ ស្ទីល។"
-  },
-  {
-   "href": "../media/edit-pack/cohub-editing-skill.zip",
-   "t": "Skill កាត់តវីដេអូ",
-   "size": "0.5 MB",
-   "d": "ស្ទីល ១២ ម៉ាស៊ីនចលនា ស្គ្រីប និងសំឡេង SFX ៨។"
-  }
- ],
+ "files": [],
  "styles": {
   "s01": {
    "video": "../media/edit-pack/01-dark-hud.mp4",
@@ -48,10 +85,10 @@ window.EDITPACK = {
    "spec": "# PROMPT 04 — Cream Minimal  (style id: 04-cream-quote)\n# Output: videos/04_04-cream-quote.mp4   |   Canvas 1080x1920, 30 fps, H.264 + AAC\n\nEdit the talking-head B-roll \"00_BROLL_original_hhh.mp4\" in the \"Cream Minimal\" style.\nKeep the speaker's face clean and never covered. Use one consistent look for the whole video.\n\nFAST PATH (with the video-edit skill from this pack installed: gives an identical result; run from the skill folder)\n  ffmpeg -i 00_BROLL_original_hhh.mp4 -vf scale=1080:1920:flags=lanczos,fps=30 -c:v libx264 -crf 16 -c:a aac seg.mp4\n  python3 scripts/make_matte.py seg.mp4 mask/\n  python3 scripts/framing.py mask --style styles/04-cream-quote.json --footage seg.mp4 --out fr/04-cream-quote.json\n  node scripts/render_overlay.js content/ai-on-mobile.json styles/04-cream-quote.json ov/04-cream-quote --framing fr/04-cream-quote.json\n  python3 scripts/compose.py --style styles/04-cream-quote.json --footage seg.mp4 --overlay ov/04-cream-quote --matte mask --framing fr/04-cream-quote.json --content content/ai-on-mobile.json --out 04_04-cream-quote.mp4\n  python3 scripts/check_face_safety.py ... (must PASS)\n\nSTYLE SPEC (when rebuilding by hand)\n- Look: cream card over footage, serif italic accent. Best for: Mindset, quotes, calm premium.\n- Feel of the motion: slow fade.\n- Layout \"full\": speaker footage at x0 y0 1080x1920, base zoom 1.0, hair line target 0.36 of the footage height.\n- Palette: bg #F4EFE6 · surface #F8F4EC · line #E2D9C9 · text #1B1A17 · muted #7A7266 · ACCENT #2F6F4F · warn #B5472E.\n- Fonts: Kantumruy Pro (Khmer), Inter (Latin), Instrument Serif italic (accent words), JetBrains Mono (labels and numbers).\n- Content zone x96 y200 888x700. Caption baseline y1688.\n- Decor: scrim-bottom.\n- Motion: entrance \"rise\", cards \"fade\", captions \"fade\", enter 0.7 s, rise 18 px, blur 0 px, stagger 0.12 s. Use easeOutCubic, no bounce unless the kind is sticker.\n- Colour grade: eq=contrast=1.02:brightness=0.02:saturation=0.9,colorbalance=rh=0.02:bh=-0.02.\n- Wall recolour (background only, through the matte): tint #E8D9C0, mix 0.55, saturation 0.3, lift 0.08.\n- SFX profile: gain 0.5; tick: muted; pop: muted; punch: muted.\n\nSOURCE\n- B-roll: 00_BROLL_original_hhh.mp4 (720x1280, 48.5 s, Khmer voice talking head). Upscale it to 1080x1920 at 30 fps (lanczos) before editing.\n- Captions: source/video_subtitles.srt (14 cues). Spell the brand \"coHub\" (the ASR wrote KOHUB).\n- Scene/caption plan: source/content/ai-on-mobile.json (7 scenes, 43 Khmer caption chunks).\n\nSCENES (same for every style)\n  - 0–4.5s  title: {\"kicker\": \"AI · MOBILE\", \"text\": \"AI ប្រើបានតែលើ\\n*កុំព្យូទ័រ* មែន?\", \"sub\": \"ចម្លើយ៖ មិនមែនទេ!\"}\n  - 4.5–14.5s  checklist: {\"title\": \"AI លើ *ទូរស័ព្ទ* ធ្វើបាន\", \"items\": [\"កាត់ត *វីដេអូ*\", \"បង្កើត *Poster*\", \"សរសេរ *Coding*\"], \"active\": [11, 12.2, 13.4]}\n  - 14.5–19s  title: {\"kicker\": \"សូម្បីតែ\", \"text\": \"បង្កើត *Game*\\nលើទូរស័ព្ទ\", \"sub\": \"ជាមួយ AI ដែលយើងប្រើ\"}\n  - 19–23.5s  checklist: {\"title\": \"AI ដែលប្រើបាន\", \"items\": [\"*Claude*\", \"*ChatGPT*\", \"*Gemini*\"], \"active\": [19.8, 20.8, 21.8]}\n  - 23.5–34s  vs: {\"title\": \"AI បានវិវត្ត\", \"left\": {\"tag\": \"ពីមុន\", \"text\": \"ត្រូវប្រើ\\nកុំព្យូទ័រ\", \"tone\": \"bad\"}, \"right\": {\"tag\": \"ឥឡូវ\", \"text\": \"Chatbot → *Cowork*\\nលើទូរស័ព្ទ\", \"tone\": \"good\", \"at\": 29}}\n  - 34–41.5s  checklist: {\"title\": \"អត្ថប្រយោជន៍\", \"items\": [\"*ងាយស្រួល* ជាងមុន\", \"សន្សំ *ពេលវេលា*\", \"ធ្វើការ *គ្រប់ទីកន្លែង*\"], \"active\": [34.4, 38, 39.6]}\n  - 41.5–48.5s  cta: {\"text\": \"មានសំណួរពី *AI*?\\nComment ខាងក្រោម\", \"keyword\": \"coHub\", \"verb\": \"Follow\"}\n\nKHMER CAPTIONS\n- Split words with Intl.Segmenter(\"km\", granularity word). Chunks are at most 20 characters, timed by each chunk's share of its SRT line; merge any chunk under 0.6 s.\n- *word* = accent colour highlight.\n\nFACE-SAFE RULES (measured per clip, not fixed)\n- Person matte: rembg u2net_human_seg at 360x640.\n- Measure hair top (3rd percentile), head centre/width and chin (shoulder line + 0.15 x head width).\n- Solve zoom (max 1.32x) and crop so the hair line sits at hair_target.\n- No graphic may cover the eyes or face. The content zone ends at least 60 px above the hair line.\n- Scale any card that doesn't fit; never overflow it.\n- Captions go under the chin when there's room above the platform UI, otherwise above the head.\n- Scrims and grids stop 40 px below the hair line. Pills and tags never wrap.\n\nAUDIO\n- Voice: highpass 80 Hz, then loudnorm I=-16 TP=-1.5 LRA=11.\n- SFX from the library (assets/sfx), auto-placed from the scene cues, then aresample 48k and alimiter. Final peak at most -1 dBTP.\n- Punch-in zoom (about 6–8 %) on alternate caption lines.\n- Skin lift only if the face is dark (brightness 1.0–1.2x, contrast +4 %, ivory warm).\n- Wall recolour through the matte (the person stays untouched)."
   },
   "s05": {
-   "video": "../media/edit-pack/05-obsidian-split.mp4",
-   "poster": "../media/edit-pack/05-obsidian-split.jpg",
+   "video": "../media/edit-pack/05-dark-split.mp4",
+   "poster": "../media/edit-pack/05-dark-split.jpg",
    "wide": false,
-   "spec": "# PROMPT 05 — Obsidian 50/50 Focus  (style id: 05-obsidian-split)\n# Output: videos/05_05-obsidian-split.mp4   |   Canvas 1080x1920, 30 fps, H.264 + AAC\n\nEdit the talking-head B-roll \"00_BROLL_original_hhh.mp4\" in the \"Obsidian 50/50 Focus\" style.\nKeep the speaker's face clean and never covered. Use one consistent look for the whole video.\n\nFAST PATH (with the video-edit skill from this pack installed: gives an identical result; run from the skill folder)\n  ffmpeg -i 00_BROLL_original_hhh.mp4 -vf scale=1080:1920:flags=lanczos,fps=30 -c:v libx264 -crf 16 -c:a aac seg.mp4\n  python3 scripts/make_matte.py seg.mp4 mask/\n  python3 scripts/framing.py mask --style styles/05-obsidian-split.json --footage seg.mp4 --out fr/05-obsidian-split.json\n  node scripts/render_overlay.js content/ai-on-mobile.json styles/05-obsidian-split.json ov/05-obsidian-split --framing fr/05-obsidian-split.json\n  python3 scripts/compose.py --style styles/05-obsidian-split.json --footage seg.mp4 --overlay ov/05-obsidian-split --matte mask --framing fr/05-obsidian-split.json --content content/ai-on-mobile.json --out 05_05-obsidian-split.mp4\n  python3 scripts/check_face_safety.py ... (must PASS)\n\nSTYLE SPEC (when rebuilding by hand)\n- Look: top half stage, speaker bottom half. Best for: Step-by-step teaching, comparisons.\n- Feel of the motion: rise, glowing active row.\n- Layout \"split\": speaker footage at x0 y960 1080x960, base zoom 1.15, hair line target 0.07 of the footage height.\n- Palette: bg #08080A · surface #121217 · line #23232B · text #F3F4F8 · muted #8C8F9C · ACCENT #4CC2FF · warn #FF5A5F.\n- Fonts: Kantumruy Pro (Khmer), Inter (Latin), Instrument Serif italic (accent words), JetBrains Mono (labels and numbers).\n- Content zone x72 y100 936x760. Caption baseline y950.\n- Decor: stage-split.\n- Motion: entrance \"rise\", cards \"rise\", captions \"pop\". Use easeOutCubic, no bounce unless the kind is sticker.\n- Colour grade: eq=contrast=1.05:saturation=0.95.\n- Wall recolour (background only, through the matte): tint #0B1E2B, mix 0.65, saturation 0.2, lift 0.0.\n- SFX profile: gain 1.0; all default roles.\n\nSOURCE\n- B-roll: 00_BROLL_original_hhh.mp4 (720x1280, 48.5 s, Khmer voice talking head). Upscale it to 1080x1920 at 30 fps (lanczos) before editing.\n- Captions: source/video_subtitles.srt (14 cues). Spell the brand \"coHub\" (the ASR wrote KOHUB).\n- Scene/caption plan: source/content/ai-on-mobile.json (7 scenes, 43 Khmer caption chunks).\n\nSCENES (same for every style)\n  - 0–4.5s  title: {\"kicker\": \"AI · MOBILE\", \"text\": \"AI ប្រើបានតែលើ\\n*កុំព្យូទ័រ* មែន?\", \"sub\": \"ចម្លើយ៖ មិនមែនទេ!\"}\n  - 4.5–14.5s  checklist: {\"title\": \"AI លើ *ទូរស័ព្ទ* ធ្វើបាន\", \"items\": [\"កាត់ត *វីដេអូ*\", \"បង្កើត *Poster*\", \"សរសេរ *Coding*\"], \"active\": [11, 12.2, 13.4]}\n  - 14.5–19s  title: {\"kicker\": \"សូម្បីតែ\", \"text\": \"បង្កើត *Game*\\nលើទូរស័ព្ទ\", \"sub\": \"ជាមួយ AI ដែលយើងប្រើ\"}\n  - 19–23.5s  checklist: {\"title\": \"AI ដែលប្រើបាន\", \"items\": [\"*Claude*\", \"*ChatGPT*\", \"*Gemini*\"], \"active\": [19.8, 20.8, 21.8]}\n  - 23.5–34s  vs: {\"title\": \"AI បានវិវត្ត\", \"left\": {\"tag\": \"ពីមុន\", \"text\": \"ត្រូវប្រើ\\nកុំព្យូទ័រ\", \"tone\": \"bad\"}, \"right\": {\"tag\": \"ឥឡូវ\", \"text\": \"Chatbot → *Cowork*\\nលើទូរស័ព្ទ\", \"tone\": \"good\", \"at\": 29}}\n  - 34–41.5s  checklist: {\"title\": \"អត្ថប្រយោជន៍\", \"items\": [\"*ងាយស្រួល* ជាងមុន\", \"សន្សំ *ពេលវេលា*\", \"ធ្វើការ *គ្រប់ទីកន្លែង*\"], \"active\": [34.4, 38, 39.6]}\n  - 41.5–48.5s  cta: {\"text\": \"មានសំណួរពី *AI*?\\nComment ខាងក្រោម\", \"keyword\": \"coHub\", \"verb\": \"Follow\"}\n\nKHMER CAPTIONS\n- Split words with Intl.Segmenter(\"km\", granularity word). Chunks are at most 20 characters, timed by each chunk's share of its SRT line; merge any chunk under 0.6 s.\n- *word* = accent colour highlight.\n\nFACE-SAFE RULES (measured per clip, not fixed)\n- Person matte: rembg u2net_human_seg at 360x640.\n- Measure hair top (3rd percentile), head centre/width and chin (shoulder line + 0.15 x head width).\n- Solve zoom (max 1.32x) and crop so the hair line sits at hair_target.\n- No graphic may cover the eyes or face. The content zone ends at least 60 px above the hair line.\n- Scale any card that doesn't fit; never overflow it.\n- Captions go under the chin when there's room above the platform UI, otherwise above the head.\n- Scrims and grids stop 40 px below the hair line. Pills and tags never wrap.\n\nAUDIO\n- Voice: highpass 80 Hz, then loudnorm I=-16 TP=-1.5 LRA=11.\n- SFX from the library (assets/sfx), auto-placed from the scene cues, then aresample 48k and alimiter. Final peak at most -1 dBTP.\n- Punch-in zoom (about 6–8 %) on alternate caption lines.\n- Skin lift only if the face is dark (brightness 1.0–1.2x, contrast +4 %, ivory warm).\n- Wall recolour through the matte (the person stays untouched)."
+   "spec": "# PROMPT 05 — Dark Split 50/50  (style id: 05-dark-split)\n# Output: videos/05_05-dark-split.mp4   |   Canvas 1080x1920, 30 fps, H.264 + AAC\n\nEdit the talking-head B-roll \"00_BROLL_original_hhh.mp4\" in the \"Dark Split 50/50\" style.\nKeep the speaker's face clean and never covered. Use one consistent look for the whole video.\n\nFAST PATH (with the video-edit skill from this pack installed: gives an identical result; run from the skill folder)\n  ffmpeg -i 00_BROLL_original_hhh.mp4 -vf scale=1080:1920:flags=lanczos,fps=30 -c:v libx264 -crf 16 -c:a aac seg.mp4\n  python3 scripts/make_matte.py seg.mp4 mask/\n  python3 scripts/framing.py mask --style styles/05-dark-split.json --footage seg.mp4 --out fr/05-dark-split.json\n  node scripts/render_overlay.js content/ai-on-mobile.json styles/05-dark-split.json ov/05-dark-split --framing fr/05-dark-split.json\n  python3 scripts/compose.py --style styles/05-dark-split.json --footage seg.mp4 --overlay ov/05-dark-split --matte mask --framing fr/05-dark-split.json --content content/ai-on-mobile.json --out 05_05-dark-split.mp4\n  python3 scripts/check_face_safety.py ... (must PASS)\n\nSTYLE SPEC (when rebuilding by hand)\n- Look: top half stage, speaker bottom half. Best for: Step-by-step teaching, comparisons.\n- Feel of the motion: rise, glowing active row.\n- Layout \"split\": speaker footage at x0 y960 1080x960, base zoom 1.15, hair line target 0.07 of the footage height.\n- Palette: bg #08080A · surface #121217 · line #23232B · text #F3F4F8 · muted #8C8F9C · ACCENT #4CC2FF · warn #FF5A5F.\n- Fonts: Kantumruy Pro (Khmer), Inter (Latin), Instrument Serif italic (accent words), JetBrains Mono (labels and numbers).\n- Content zone x72 y100 936x760. Caption baseline y950.\n- Decor: stage-split.\n- Motion: entrance \"rise\", cards \"rise\", captions \"pop\". Use easeOutCubic, no bounce unless the kind is sticker.\n- Colour grade: eq=contrast=1.05:saturation=0.95.\n- Wall recolour (background only, through the matte): tint #0B1E2B, mix 0.65, saturation 0.2, lift 0.0.\n- SFX profile: gain 1.0; all default roles.\n\nSOURCE\n- B-roll: 00_BROLL_original_hhh.mp4 (720x1280, 48.5 s, Khmer voice talking head). Upscale it to 1080x1920 at 30 fps (lanczos) before editing.\n- Captions: source/video_subtitles.srt (14 cues). Spell the brand \"coHub\" (the ASR wrote KOHUB).\n- Scene/caption plan: source/content/ai-on-mobile.json (7 scenes, 43 Khmer caption chunks).\n\nSCENES (same for every style)\n  - 0–4.5s  title: {\"kicker\": \"AI · MOBILE\", \"text\": \"AI ប្រើបានតែលើ\\n*កុំព្យូទ័រ* មែន?\", \"sub\": \"ចម្លើយ៖ មិនមែនទេ!\"}\n  - 4.5–14.5s  checklist: {\"title\": \"AI លើ *ទូរស័ព្ទ* ធ្វើបាន\", \"items\": [\"កាត់ត *វីដេអូ*\", \"បង្កើត *Poster*\", \"សរសេរ *Coding*\"], \"active\": [11, 12.2, 13.4]}\n  - 14.5–19s  title: {\"kicker\": \"សូម្បីតែ\", \"text\": \"បង្កើត *Game*\\nលើទូរស័ព្ទ\", \"sub\": \"ជាមួយ AI ដែលយើងប្រើ\"}\n  - 19–23.5s  checklist: {\"title\": \"AI ដែលប្រើបាន\", \"items\": [\"*Claude*\", \"*ChatGPT*\", \"*Gemini*\"], \"active\": [19.8, 20.8, 21.8]}\n  - 23.5–34s  vs: {\"title\": \"AI បានវិវត្ត\", \"left\": {\"tag\": \"ពីមុន\", \"text\": \"ត្រូវប្រើ\\nកុំព្យូទ័រ\", \"tone\": \"bad\"}, \"right\": {\"tag\": \"ឥឡូវ\", \"text\": \"Chatbot → *Cowork*\\nលើទូរស័ព្ទ\", \"tone\": \"good\", \"at\": 29}}\n  - 34–41.5s  checklist: {\"title\": \"អត្ថប្រយោជន៍\", \"items\": [\"*ងាយស្រួល* ជាងមុន\", \"សន្សំ *ពេលវេលា*\", \"ធ្វើការ *គ្រប់ទីកន្លែង*\"], \"active\": [34.4, 38, 39.6]}\n  - 41.5–48.5s  cta: {\"text\": \"មានសំណួរពី *AI*?\\nComment ខាងក្រោម\", \"keyword\": \"coHub\", \"verb\": \"Follow\"}\n\nKHMER CAPTIONS\n- Split words with Intl.Segmenter(\"km\", granularity word). Chunks are at most 20 characters, timed by each chunk's share of its SRT line; merge any chunk under 0.6 s.\n- *word* = accent colour highlight.\n\nFACE-SAFE RULES (measured per clip, not fixed)\n- Person matte: rembg u2net_human_seg at 360x640.\n- Measure hair top (3rd percentile), head centre/width and chin (shoulder line + 0.15 x head width).\n- Solve zoom (max 1.32x) and crop so the hair line sits at hair_target.\n- No graphic may cover the eyes or face. The content zone ends at least 60 px above the hair line.\n- Scale any card that doesn't fit; never overflow it.\n- Captions go under the chin when there's room above the platform UI, otherwise above the head.\n- Scrims and grids stop 40 px below the hair line. Pills and tags never wrap.\n\nAUDIO\n- Voice: highpass 80 Hz, then loudnorm I=-16 TP=-1.5 LRA=11.\n- SFX from the library (assets/sfx), auto-placed from the scene cues, then aresample 48k and alimiter. Final peak at most -1 dBTP.\n- Punch-in zoom (about 6–8 %) on alternate caption lines.\n- Skin lift only if the face is dark (brightness 1.0–1.2x, contrast +4 %, ivory warm).\n- Wall recolour through the matte (the person stays untouched)."
   },
   "s06": {
    "video": "../media/edit-pack/06-caution-tape.mp4",
@@ -95,5 +132,631 @@ window.EDITPACK = {
    "wide": true,
    "spec": "# PROMPT 12 — Lesson Slides 16:9  (style id: 12-lesson-16x9)\n# Output: videos/12_12-lesson-16x9.mp4   |   Canvas 1920x1080, 30 fps, H.264 + AAC\n\nEdit the talking-head B-roll \"00_BROLL_original_hhh.mp4\" in the \"Lesson Slides 16:9\" style.\nKeep the speaker's face clean and never covered. Use one consistent look for the whole video.\n\nFAST PATH (with the video-edit skill from this pack installed: gives an identical result; run from the skill folder)\n  ffmpeg -i 00_BROLL_original_hhh.mp4 -vf scale=1080:1920:flags=lanczos,fps=30 -c:v libx264 -crf 16 -c:a aac seg.mp4\n  python3 scripts/make_matte.py seg.mp4 mask/\n  python3 scripts/framing.py mask --style styles/12-lesson-16x9.json --footage seg.mp4 --out fr/12-lesson-16x9.json\n  node scripts/render_overlay.js content/ai-on-mobile.json styles/12-lesson-16x9.json ov/12-lesson-16x9 --framing fr/12-lesson-16x9.json\n  python3 scripts/compose.py --style styles/12-lesson-16x9.json --footage seg.mp4 --overlay ov/12-lesson-16x9 --matte mask --framing fr/12-lesson-16x9.json --content content/ai-on-mobile.json --out 12_12-lesson-16x9.mp4\n  python3 scripts/check_face_safety.py ... (must PASS)\n\nSTYLE SPEC (when rebuilding by hand)\n- Look: 1920x1080 slide + speaker window. Best for: Long lessons, YouTube, courses.\n- Feel of the motion: rise.\n- Layout \"landscape\": speaker in a rounded window (radius 36) at x1250 y90 580x900, drawn ON TOP of all graphics.\n- Palette: bg #0E1116 · surface #161B22 · line #262D37 · text #F0F3F6 · muted #8B96A3 · ACCENT #F5B83D · warn #F25C54.\n- Fonts: Kantumruy Pro (Khmer), Inter (Latin), Instrument Serif italic (accent words), JetBrains Mono (labels and numbers).\n- Content zone x90 y150 1080x700. Caption baseline y905.\n- Decor: slide, slide-head, progress.\n- Motion: entrance \"rise\", cards \"rise\", captions \"pop\". Use easeOutCubic, no bounce unless the kind is sticker.\n- Colour grade: eq=contrast=1.05:saturation=0.95.\n- Wall recolour (background only, through the matte): tint #1C2430, mix 0.5, saturation 0.3, lift 0.0.\n- SFX profile: gain 0.7; punch -> replaced by pop.\n\nSOURCE\n- B-roll: 00_BROLL_original_hhh.mp4 (720x1280, 48.5 s, Khmer voice talking head). Upscale it to 1080x1920 at 30 fps (lanczos) before editing.\n- Captions: source/video_subtitles.srt (14 cues). Spell the brand \"coHub\" (the ASR wrote KOHUB).\n- Scene/caption plan: source/content/ai-on-mobile.json (7 scenes, 43 Khmer caption chunks).\n\nSCENES (same for every style)\n  - 0–4.5s  title: {\"kicker\": \"AI · MOBILE\", \"text\": \"AI ប្រើបានតែលើ\\n*កុំព្យូទ័រ* មែន?\", \"sub\": \"ចម្លើយ៖ មិនមែនទេ!\"}\n  - 4.5–14.5s  checklist: {\"title\": \"AI លើ *ទូរស័ព្ទ* ធ្វើបាន\", \"items\": [\"កាត់ត *វីដេអូ*\", \"បង្កើត *Poster*\", \"សរសេរ *Coding*\"], \"active\": [11, 12.2, 13.4]}\n  - 14.5–19s  title: {\"kicker\": \"សូម្បីតែ\", \"text\": \"បង្កើត *Game*\\nលើទូរស័ព្ទ\", \"sub\": \"ជាមួយ AI ដែលយើងប្រើ\"}\n  - 19–23.5s  checklist: {\"title\": \"AI ដែលប្រើបាន\", \"items\": [\"*Claude*\", \"*ChatGPT*\", \"*Gemini*\"], \"active\": [19.8, 20.8, 21.8]}\n  - 23.5–34s  vs: {\"title\": \"AI បានវិវត្ត\", \"left\": {\"tag\": \"ពីមុន\", \"text\": \"ត្រូវប្រើ\\nកុំព្យូទ័រ\", \"tone\": \"bad\"}, \"right\": {\"tag\": \"ឥឡូវ\", \"text\": \"Chatbot → *Cowork*\\nលើទូរស័ព្ទ\", \"tone\": \"good\", \"at\": 29}}\n  - 34–41.5s  checklist: {\"title\": \"អត្ថប្រយោជន៍\", \"items\": [\"*ងាយស្រួល* ជាងមុន\", \"សន្សំ *ពេលវេលា*\", \"ធ្វើការ *គ្រប់ទីកន្លែង*\"], \"active\": [34.4, 38, 39.6]}\n  - 41.5–48.5s  cta: {\"text\": \"មានសំណួរពី *AI*?\\nComment ខាងក្រោម\", \"keyword\": \"coHub\", \"verb\": \"Follow\"}\n\nKHMER CAPTIONS\n- Split words with Intl.Segmenter(\"km\", granularity word). Chunks are at most 20 characters, timed by each chunk's share of its SRT line; merge any chunk under 0.6 s.\n- *word* = accent colour highlight.\n\nFACE-SAFE RULES (measured per clip, not fixed)\n- Person matte: rembg u2net_human_seg at 360x640.\n- Measure hair top (3rd percentile), head centre/width and chin (shoulder line + 0.15 x head width).\n- Solve zoom (max 1.32x) and crop so the hair line sits at hair_target.\n- No graphic may cover the eyes or face. The content zone ends at least 60 px above the hair line.\n- Scale any card that doesn't fit; never overflow it.\n- Captions go under the chin when there's room above the platform UI, otherwise above the head.\n- Scrims and grids stop 40 px below the hair line. Pills and tags never wrap.\n\nAUDIO\n- Voice: highpass 80 Hz, then loudnorm I=-16 TP=-1.5 LRA=11.\n- SFX from the library (assets/sfx), auto-placed from the scene cues, then aresample 48k and alimiter. Final peak at most -1 dBTP.\n- Punch-in zoom (about 6–8 %) on alternate caption lines.\n- Skin lift only if the face is dark (brightness 1.0–1.2x, contrast +4 %, ivory warm).\n- Wall recolour through the matte (the person stays untouched)."
   }
- }
+ },
+ "anim": [
+  {
+   "id": "a1",
+   "t": "រឿងរូបគំនូរ AI",
+   "en": "AI Picture Story",
+   "v": "../media/anim/angkor-a1.mp4",
+   "poster": "../media/anim/angkor-a1.jpg",
+   "file": "style1-scene.html",
+   "d": "រូបគំនូរ ១៥ ឈុត តួអង្គដដែលគ្រប់ឈុត កាមេរ៉ារំកិលយឺតៗ និងអក្សររត់ខ្មែរ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"AI Story\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "AI Story",
+   "img": true
+  },
+  {
+   "id": "a3",
+   "t": "រូបតំណាង 3D ពន្យល់",
+   "en": "3D Icon Explainer",
+   "v": "../media/anim/angkor-a3.mp4",
+   "poster": "../media/anim/angkor-a3.jpg",
+   "file": "style3-scene.html",
+   "d": "រូបតំណាង 3D ៩ មួយឈុតមួយ ចំណងជើងខ្មែរធំ ផ្ទៃខ្មៅ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Icons\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "3D Icons",
+   "img": true
+  },
+  {
+   "id": "a4",
+   "t": "តួអង្គគំនូរជីវចលបែបរាបស្មើ",
+   "en": "Flat Cartoon Character",
+   "v": "../media/anim/angkor-a4.mp4",
+   "poster": "../media/anim/angkor-a4.jpg",
+   "d": "អ្នកណែនាំគំនូររាបស្មើ ៥ ឥរិយាបថ ឈរមុខអង្គរវត្ត កាតឆ្នាំ ផែនទី និងចម្ងាយ ហើយអក្សររត់ខ្មែរ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Flat Cartoon\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Flat Cartoon",
+   "img": true
+  },
+  {
+   "id": "a2",
+   "t": "ចលនាខ្សែបន្ទាត់",
+   "en": "Simple Line Animation",
+   "v": "../media/anim/angkor-a2.mp4",
+   "poster": "../media/anim/angkor-a2.jpg",
+   "file": "style2-scene.html",
+   "d": "មនុស្សបន្ទាត់ឡើងជណ្តើរម្តងមួយជំហាន គូរដោយកូដទាំងអស់ មិនត្រូវការរូប។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Line Stairs\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Line Stairs",
+   "img": false
+  },
+  {
+   "id": "a5",
+   "t": "តួ Mascot + ចំណងជើងធំ",
+   "en": "Mascot + Big Headline",
+   "v": "../media/anim/angkor-a5.mp4",
+   "poster": "../media/anim/angkor-a5.jpg",
+   "d": "Mascot នៅខាងក្រោម ចំណងជើងធំលេចម្តងមួយពាក្យ និងកាតកម្មវិធីនៅកណ្តាល។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Mascot\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Mascot",
+   "img": true
+  },
+  {
+   "id": "a6",
+   "t": "ល្ខោនស្បែក",
+   "en": "Shadow Puppet",
+   "v": "../media/anim/angkor-a6.mp4",
+   "poster": "../media/anim/angkor-a6.jpg",
+   "d": "តួអង្គ និងប្រាសាទជាស្រមោលខ្មៅលើផ្ទាំងក្រណាត់ពណ៌ទឹកក្រូច ដូចល្ខោនស្បែកខ្មែរ គូរដោយកូដទាំងអស់។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Shadow Puppet\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Shadow Puppet",
+   "img": false
+  },
+  {
+   "id": "a8",
+   "t": "ក្រដាសឆ្លាក់ភ្លឺ",
+   "en": "Paper-cut Lightbox",
+   "v": "../media/anim/angkor-a8.mp4",
+   "poster": "../media/anim/angkor-a8.jpg",
+   "d": "ស្រទាប់ក្រដាសឆ្លាក់ជាប្រាសាទ ផ្ទះ និងភ្នំ មានពន្លឺពីក្រោយ ដូចប្រអប់ភ្លើង។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Paper-cut Lightbox\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Paper-cut Lightbox",
+   "img": false
+  },
+  {
+   "id": "a9",
+   "t": "ផែនទី 3D ពន្យល់",
+   "en": "3D Map Explainer",
+   "v": "../media/anim/angkor-a9.mp4",
+   "poster": "../media/anim/angkor-a9.jpg",
+   "d": "កាមេរ៉ាហោះលើផែនទីដី បង្ហាញទីតាំង ផ្លូវដឹកថ្ម និងចម្ងាយ ជាមួយស្លាកឈ្មោះ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Map\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "3D Map",
+   "img": false
+  },
+  {
+   "id": "a10",
+   "t": "គូរលើក្តារស",
+   "en": "Whiteboard",
+   "v": "../media/anim/angkor-a10.mp4",
+   "poster": "../media/anim/angkor-a10.jpg",
+   "d": "ដៃគូររូប និងដ្យាក្រាមលើក្តារសម្តងមួយបន្ទាត់ តាមសំឡេងពន្យល់។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Whiteboard\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Whiteboard",
+   "img": false
+  },
+  {
+   "id": "a11",
+   "t": "រឿងភូមិ 3D",
+   "en": "3D Village Story",
+   "v": "../media/anim/angkor-a11.mp4",
+   "poster": "../media/anim/angkor-a11.jpg",
+   "d": "តួអង្គតុក្កតា 3D ក្នុងភូមិ លីថ្មមកកសាងប្រាសាទ ដូចរឿងគំនូរជីវចល។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Village\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "3D Village",
+   "img": false
+  },
+  {
+   "id": "a12",
+   "t": "ព័ត៌មានភាពយន្តឆ្នាំ ១៩២០",
+   "en": "1920s Newsreel",
+   "v": "../media/anim/angkor-a12.mp4",
+   "poster": "../media/anim/angkor-a12.jpg",
+   "d": "ដូចព័ត៌មានភាពយន្តចាស់ៗ៖ រូបខ្មៅស ស្នាមខ្សែភាពយន្ត ស៊ុមរាងការ៉េ និងកាតចំណងជើងធំ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"1920s Newsreel\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "1920s Newsreel",
+   "img": true
+  },
+  {
+   "id": "a12",
+   "t": "គំនូរពុម្ពឈើជប៉ុន",
+   "en": "Ukiyo-e Woodblock",
+   "v": "../media/anim/ukiyoe-tonlesap.mp4",
+   "poster": "../media/anim/ukiyoe-tonlesap.jpg",
+   "d": "ខ្សែបន្ទាត់ក្រាស់ ពណ៌ស្រាល និងរលកទឹក ដូចគំនូរពុម្ពឈើជប៉ុនបុរាណ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Ukiyo-e Woodblock\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Ukiyo-e Woodblock",
+   "img": false
+  },
+  {
+   "id": "a13",
+   "t": "គំនូរទឹកពណ៌",
+   "en": "Watercolor Wash",
+   "v": "../media/anim/watercolor-rainy.mp4",
+   "poster": "../media/anim/watercolor-rainy.jpg",
+   "d": "ពណ៌ទឹកហូររាយលើក្រដាស ទន់ៗ ស្ងប់ស្ងាត់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Watercolor Wash\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Watercolor Wash",
+   "img": false
+  },
+  {
+   "id": "a14",
+   "t": "គំនូរប្លង់",
+   "en": "Blueprint",
+   "v": "../media/anim/blueprint-stilthouse.mp4",
+   "poster": "../media/anim/blueprint-stilthouse.jpg",
+   "d": "ខ្សែសលើផ្ទៃខៀវ ដូចប្លង់សំណង់ គូរចេញម្តងមួយផ្នែក។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Blueprint\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Blueprint",
+   "img": false
+  },
+  {
+   "id": "a15",
+   "t": "កញ្ចក់ពណ៌",
+   "en": "Stained Glass",
+   "v": "../media/anim/stainedglass-lotus.mp4",
+   "poster": "../media/anim/stainedglass-lotus.jpg",
+   "d": "ផ្ទាំងកញ្ចក់ពណ៌ ភ្លឺឆ្លុះពន្លឺ មានស៊ុមខ្មៅ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Stained Glass\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Stained Glass",
+   "img": false
+  },
+  {
+   "id": "a16",
+   "t": "ក្តារខៀនដីស",
+   "en": "Chalkboard",
+   "v": "../media/anim/chalkboard-ai.mp4",
+   "poster": "../media/anim/chalkboard-ai.jpg",
+   "d": "សរសេរ និងគូរដោយដីសលើក្តារខៀន ដូចគ្រូបង្រៀន។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Chalkboard\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Chalkboard",
+   "img": false
+  },
+  {
+   "id": "a17",
+   "t": "ព័ត៌មានក្រាហ្វិក Isometric",
+   "en": "Isometric Infographic",
+   "v": "../media/anim/iso-website.mp4",
+   "poster": "../media/anim/iso-website.jpg",
+   "d": "រូប 3D ផ្តិតមុំ ពន្យល់ជាជំហានៗ ស្អាត និងច្បាស់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Isometric Infographic\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Isometric Infographic",
+   "img": false
+  },
+  {
+   "id": "a18",
+   "t": "ហ្គេម Pixel",
+   "en": "Pixel RPG",
+   "v": "../media/anim/pixel-rpg-skills.mp4",
+   "poster": "../media/anim/pixel-rpg-skills.jpg",
+   "d": "តួអង្គ Pixel ដូចហ្គេមចាស់ៗ មានកម្រិត ពិន្ទុ និងប្រអប់សន្ទនា។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pixel RPG\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Pixel RPG",
+   "img": false
+  },
+  {
+   "id": "a19",
+   "t": "អក្សរ Swiss Grid",
+   "en": "Swiss Grid",
+   "v": "../media/anim/swiss-typography.mp4",
+   "poster": "../media/anim/swiss-typography.jpg",
+   "d": "អក្សរធំ បន្ទាត់ត្រង់ និងក្រឡាចត្រង្គ សាមញ្ញ និងស្អាត។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Swiss Grid\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Swiss Grid",
+   "img": false
+  },
+  {
+   "id": "a20",
+   "t": "រលកសំឡេង",
+   "en": "Oscilloscope",
+   "v": "../media/anim/oscilloscope-sound.mp4",
+   "poster": "../media/anim/oscilloscope-sound.jpg",
+   "d": "ខ្សែពន្លឺបៃតងលើអេក្រង់ខ្មៅ រលកតាមសំឡេង។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Oscilloscope\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Oscilloscope",
+   "img": false
+  },
+  {
+   "id": "a21",
+   "t": "ផែនទីរថភ្លើង",
+   "en": "Transit Map",
+   "v": "../media/anim/transit-mekong.mp4",
+   "poster": "../media/anim/transit-mekong.jpg",
+   "d": "ខ្សែពណ៌ និងស្ថានីយ ដូចផែនទីរថភ្លើង បង្ហាញជាជំហាន។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Transit Map\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Transit Map",
+   "img": false
+  },
+  {
+   "id": "a22",
+   "t": "គំនូរជីវចលចាស់",
+   "en": "Rubber-hose Cartoon",
+   "v": "../media/anim/rubberhose-water.mp4",
+   "poster": "../media/anim/rubberhose-water.jpg",
+   "d": "តួអង្គដៃជើងបត់បែន ខ្មៅស ដូចគំនូរជីវចលឆ្នាំ ១៩៣០។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Rubber-hose Cartoon\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Rubber-hose Cartoon",
+   "img": false
+  },
+  {
+   "id": "a23",
+   "t": "គំនូរខ្សែប៊ិច",
+   "en": "Pen Plotter",
+   "v": "../media/anim/penplotter-plants.mp4",
+   "poster": "../media/anim/penplotter-plants.jpg",
+   "d": "ខ្សែប៊ិចស្តើងៗ គូរចេញម្តងបន្តិចៗ លើក្រដាស។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pen Plotter\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Pen Plotter",
+   "img": false
+  },
+  {
+   "id": "a24",
+   "t": "កាមេរ៉ាកម្តៅ",
+   "en": "Thermal Camera",
+   "v": "../media/anim/thermal-roof.mp4",
+   "poster": "../media/anim/thermal-roof.jpg",
+   "d": "ពណ៌ក្តៅត្រជាក់ ដូចមើលតាមកាមេរ៉ាកម្តៅ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Thermal Camera\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Thermal Camera",
+   "img": false
+  },
+  {
+   "id": "a25",
+   "t": "ចំណងជើងភាពយន្តចារកម្ម",
+   "en": "Spy Title",
+   "v": "../media/anim/spy-password.mp4",
+   "poster": "../media/anim/spy-password.jpg",
+   "d": "រាងមូល ពណ៌ក្រហម និងអក្សរធំ ដូចចំណងជើងភាពយន្តចារកម្មចាស់ៗ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Spy Title\"។ Topic: \n(១ នាទី · 16:9)",
+   "ratio": "16:9",
+   "sk": "Spy Title",
+   "img": false
+  },
+  {
+   "id": "a26",
+   "t": "គំនូរទឹកខ្មៅ",
+   "en": "Ink Wash",
+   "v": "../media/anim/inkwash-pepper.mp4",
+   "poster": "../media/anim/inkwash-pepper.jpg",
+   "d": "ទឹកខ្មៅលាយទឹក ចន្លោះទទេច្រើន ស្ងប់ស្ងាត់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Ink Wash\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Ink Wash",
+   "img": false
+  },
+  {
+   "id": "a27",
+   "t": "ពុម្ព Risograph",
+   "en": "Risograph",
+   "v": "../media/anim/riso-ai-poster.mp4",
+   "poster": "../media/anim/riso-ai-poster.jpg",
+   "d": "ពណ៌ពីរបីពណ៌ជាន់គ្នា មានគ្រាប់ ដូចផ្ទាំងបោះពុម្ព Riso។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Risograph\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Risograph",
+   "img": false
+  },
+  {
+   "id": "a28",
+   "t": "Pop Art",
+   "en": "Pop Art",
+   "v": "../media/anim/popart-icedcoffee.mp4",
+   "poster": "../media/anim/popart-icedcoffee.jpg",
+   "d": "ចំណុចពណ៌ បន្ទាត់ក្រាស់ និងពណ៌ភ្លឺ ដូចសៀវភៅរឿងគំនូរ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pop Art\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Pop Art",
+   "img": false
+  },
+  {
+   "id": "a29",
+   "t": "ភ្លើងនីអុងពេលយប់",
+   "en": "Neon Night",
+   "v": "../media/anim/neon-nightmarket.mp4",
+   "poster": "../media/anim/neon-nightmarket.jpg",
+   "d": "ភ្លើងនីអុងភ្លឺលើផ្ទៃងងឹត ដូចផ្សារពេលយប់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Neon Night\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Neon Night",
+   "img": false
+  },
+  {
+   "id": "a30",
+   "t": "អេក្រង់ Hologram",
+   "en": "Hologram UI",
+   "v": "../media/anim/holo-prompt.mp4",
+   "poster": "../media/anim/holo-prompt.jpg",
+   "d": "ផ្ទាំងពន្លឺថ្លា ដូចអេក្រង់អនាគត។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Hologram UI\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Hologram UI",
+   "img": false
+  },
+  {
+   "id": "a31",
+   "t": "Bauhaus",
+   "en": "Bauhaus",
+   "v": "../media/anim/bauhaus-color.mp4",
+   "poster": "../media/anim/bauhaus-color.jpg",
+   "d": "រាងធរណីមាត្រ និងពណ៌មូលដ្ឋាន ក្រហម លឿង ខៀវ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Bauhaus\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Bauhaus",
+   "img": false
+  },
+  {
+   "id": "a32",
+   "t": "គំនូរមនុស្សឈើ",
+   "en": "Stick Figure Doodle",
+   "v": "../media/anim/stick-pomodoro.mp4",
+   "poster": "../media/anim/stick-pomodoro.jpg",
+   "d": "មនុស្សឈើគូរដោយដៃ សាមញ្ញ និងកំប្លែង។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Stick Figure Doodle\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Stick Figure Doodle",
+   "img": false
+  },
+  {
+   "id": "a33",
+   "t": "3D Low Poly",
+   "en": "Low Poly",
+   "v": "../media/anim/lowpoly-kohrong.mp4",
+   "poster": "../media/anim/lowpoly-kohrong.jpg",
+   "d": "រូប 3D ជាផ្ទៃត្រីកោណ ពណ៌ស្រស់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Low Poly\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Low Poly",
+   "img": false
+  },
+  {
+   "id": "a34",
+   "t": "ពុម្ព Silkscreen",
+   "en": "Silkscreen Print",
+   "v": "../media/anim/silkscreen-recycle.mp4",
+   "poster": "../media/anim/silkscreen-recycle.jpg",
+   "d": "ពណ៌ពុម្ពជាន់គ្នា មិនត្រង់ល្អ ដូចពុម្ពលើក្រណាត់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Silkscreen Print\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Silkscreen Print",
+   "img": false
+  },
+  {
+   "id": "a35",
+   "t": "រាប់ថយក្រោយ",
+   "en": "Countdown",
+   "v": "../media/anim/countdown-aitools.mp4",
+   "poster": "../media/anim/countdown-aitools.jpg",
+   "d": "លេខធំរាប់ថយក្រោយ ពីលេខ ៥ ដល់ ១ ម្តងមួយ។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Countdown\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Countdown",
+   "img": false
+  },
+  {
+   "id": "a36",
+   "t": "អំពិលអំពែកពេលយប់",
+   "en": "Firefly Night",
+   "v": "../media/anim/firefly-mangrove.mp4",
+   "poster": "../media/anim/firefly-mangrove.jpg",
+   "d": "ពន្លឺអំពិលអំពែកតូចៗ ក្នុងព្រៃពេលយប់។",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Firefly Night\"។ Topic: \n(១ នាទី · 9:16)",
+   "ratio": "9:16",
+   "sk": "Firefly Night",
+   "img": false
+  }
+ ],
+ "more": [
+  {
+   "en": "Hype Relay",
+   "v": "../media/edit-more/01-hype-relay.mp4",
+   "poster": "../media/edit-more/01-hype-relay.jpg"
+  },
+  {
+   "en": "Hype Stack",
+   "v": "../media/edit-more/02-hype-stack.mp4",
+   "poster": "../media/edit-more/02-hype-stack.jpg"
+  },
+  {
+   "en": "Split Hybrid",
+   "v": "../media/edit-more/03-split-hybrid.mp4",
+   "poster": "../media/edit-more/03-split-hybrid.jpg"
+  },
+  {
+   "en": "Liquid Shine",
+   "v": "../media/edit-more/04-liquid-shine.mp4",
+   "poster": "../media/edit-more/04-liquid-shine.jpg"
+  },
+  {
+   "en": "Liquid Glass",
+   "v": "../media/edit-more/05-liquid-glass.mp4",
+   "poster": "../media/edit-more/05-liquid-glass.jpg"
+  },
+  {
+   "en": "Screen Split",
+   "v": "../media/edit-more/06-screen-split.mp4",
+   "poster": "../media/edit-more/06-screen-split.jpg"
+  },
+  {
+   "en": "Text Motion",
+   "v": "../media/edit-more/07-text-motion.mp4",
+   "poster": "../media/edit-more/07-text-motion.jpg"
+  },
+  {
+   "en": "Big Text",
+   "v": "../media/edit-more/08-big-text.mp4",
+   "poster": "../media/edit-more/08-big-text.jpg"
+  },
+  {
+   "en": "Tracking",
+   "v": "../media/edit-more/09-tracking.mp4",
+   "poster": "../media/edit-more/09-tracking.jpg"
+  },
+  {
+   "en": "Split Board",
+   "v": "../media/edit-more/10-split-board.mp4",
+   "poster": "../media/edit-more/10-split-board.jpg"
+  },
+  {
+   "en": "Claude Frame",
+   "v": "../media/edit-more/11-claude-frame.mp4",
+   "poster": "../media/edit-more/11-claude-frame.jpg"
+  },
+  {
+   "en": "Orbit Cards",
+   "v": "../media/edit-more/12-orbit-cards.mp4",
+   "poster": "../media/edit-more/12-orbit-cards.jpg"
+  },
+  {
+   "en": "Glass",
+   "v": "../media/edit-more/13-glass.mp4",
+   "poster": "../media/edit-more/13-glass.jpg"
+  },
+  {
+   "en": "Raw Vs Edited",
+   "v": "../media/edit-more/14-raw-vs-edited.mp4",
+   "poster": "../media/edit-more/14-raw-vs-edited.jpg"
+  },
+  {
+   "en": "Screen Walkthrough",
+   "v": "../media/edit-more/15-screen-walkthrough.mp4",
+   "poster": "../media/edit-more/15-screen-walkthrough.jpg"
+  },
+  {
+   "en": "Whiteboard",
+   "v": "../media/edit-more/16-whiteboard.mp4",
+   "poster": "../media/edit-more/16-whiteboard.jpg"
+  },
+  {
+   "en": "Mascot Story",
+   "v": "../media/edit-more/17-mascot-story.mp4",
+   "poster": "../media/edit-more/17-mascot-story.jpg"
+  },
+  {
+   "en": "Sample",
+   "v": "../media/edit-more/18-sample.mp4",
+   "poster": "../media/edit-more/18-sample.jpg"
+  },
+  {
+   "en": "Premium",
+   "v": "../media/edit-more/19-premium.mp4",
+   "poster": "../media/edit-more/19-premium.jpg"
+  },
+  {
+   "en": "Mascot Mix",
+   "v": "../media/edit-more/20-mascot-mix.mp4",
+   "poster": "../media/edit-more/20-mascot-mix.jpg"
+  },
+  {
+   "en": "Real Talk",
+   "v": "../media/edit-more/21-real-talk.mp4",
+   "poster": "../media/edit-more/21-real-talk.jpg"
+  },
+  {
+   "en": "Mascot Fun",
+   "v": "../media/edit-more/22-mascot-fun.mp4",
+   "poster": "../media/edit-more/22-mascot-fun.jpg"
+  },
+  {
+   "en": "Clear Explainer",
+   "v": "../media/edit-more/23-clear-explainer.mp4",
+   "poster": "../media/edit-more/23-clear-explainer.jpg"
+  },
+  {
+   "en": "Soft Clean",
+   "v": "../media/edit-more/24-soft-clean.mp4",
+   "poster": "../media/edit-more/24-soft-clean.jpg"
+  },
+  {
+   "en": "Luxe Editorial",
+   "v": "../media/edit-more/25-luxe-editorial.mp4",
+   "poster": "../media/edit-more/25-luxe-editorial.jpg"
+  },
+  {
+   "en": "Pop Kinetic",
+   "v": "../media/edit-more/26-pop-kinetic.mp4",
+   "poster": "../media/edit-more/26-pop-kinetic.jpg"
+  },
+  {
+   "en": "Offer Banner",
+   "v": "../media/edit-more/27-offer-banner.mp4",
+   "poster": "../media/edit-more/27-offer-banner.jpg"
+  },
+  {
+   "en": "Native Notes",
+   "v": "../media/edit-more/28-native-notes.mp4",
+   "poster": "../media/edit-more/28-native-notes.jpg"
+  },
+  {
+   "en": "Khmer Heritage",
+   "v": "../media/edit-more/29-khmer-heritage.mp4",
+   "poster": "../media/edit-more/29-khmer-heritage.jpg"
+  }
+ ],
+ "seven": [
+  {
+   "en": "RAW vs Edited",
+   "v": "../media/edit-more/seven/raw-vs-edited.mp4",
+   "poster": "../media/edit-more/seven/raw-vs-edited.jpg"
+  },
+  {
+   "en": "Clear Explainer",
+   "v": "../media/edit-more/seven/clear-explainer.mp4",
+   "poster": "../media/edit-more/seven/clear-explainer.jpg"
+  },
+  {
+   "en": "Khmer Heritage",
+   "v": "../media/edit-more/seven/khmer-heritage.mp4",
+   "poster": "../media/edit-more/seven/khmer-heritage.jpg"
+  },
+  {
+   "en": "Luxe Editorial",
+   "v": "../media/edit-more/seven/luxe-editorial.mp4",
+   "poster": "../media/edit-more/seven/luxe-editorial.jpg"
+  },
+  {
+   "en": "Mascot Mix",
+   "v": "../media/edit-more/seven/mascot-mix.mp4",
+   "poster": "../media/edit-more/seven/mascot-mix.jpg"
+  },
+  {
+   "en": "Offer Banner",
+   "v": "../media/edit-more/seven/offer-banner.mp4",
+   "poster": "../media/edit-more/seven/offer-banner.jpg"
+  },
+  {
+   "en": "Pop Kinetic",
+   "v": "../media/edit-more/seven/pop-kinetic.mp4",
+   "poster": "../media/edit-more/seven/pop-kinetic.jpg"
+  },
+  {
+   "en": "Soft Clean",
+   "v": "../media/edit-more/seven/soft-clean.mp4",
+   "poster": "../media/edit-more/seven/soft-clean.jpg"
+  }
+ ]
 };
