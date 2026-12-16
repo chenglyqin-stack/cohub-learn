@@ -42,13 +42,17 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 .note li{margin-bottom:6px}
 code{font:500 13px "JetBrains Mono",monospace;background:var(--hubsoft);padding:1px 6px;border-radius:5px}
 #done{display:none}
+h3{font:700 17px/1.4 "Kantumruy Pro","Outfit",sans-serif;margin:0 0 12px}
+h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.row.dl{margin-top:10px}
+.row.dl button{font:500 14px "JetBrains Mono",monospace}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="../../"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span><b>co</b>Hub</span><small>Learn</small></a></div></header>
 <main class="wrap">
  <h1>ដំឡើង coHub Skill ដោយ Token</h1>
- <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា សម្រាប់ Claude Code · Token មួយប្រើទាញយកបានតែម្ដង</p>
+ <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា សម្រាប់ Claude Code និង Cowork · Token មួយប្រើទាញយកបានតែម្ដង</p>
 
  <section class="card" id="form">
   <label for="tok">Token របស់អ្នក</label>
@@ -61,6 +65,7 @@ code{font:500 13px "JetBrains Mono",monospace;background:var(--hubsoft);padding:
 
  <section class="card" id="done">
   <h2>Token ត្រឹមត្រូវ · ទាញយករួច</h2>
+  <h3>ក. Claude Code</h3>
   <ol>
    <li>ឯកសារ <b>cohub-skills.zip</b> បានទាញយកទៅថត Downloads។ មិនឃើញ? <button class="ghost" id="again" type="button">ទាញយកម្តងទៀត</button></li>
    <li>បើក Claude Code (Tab Code ក្នុងកម្មវិធី Claude លើកុំព្យូទ័រ ឬ Terminal)</li>
@@ -68,6 +73,14 @@ code{font:500 13px "JetBrains Mono",monospace;background:var(--hubsoft);padding:
   </ol>
   <pre id="prompt"></pre>
   <button id="copy" type="button">ចម្លង Prompt</button>
+  <h3 class="sep">ខ. Cowork / កម្មវិធី Claude</h3>
+  <ol>
+   <li>ទាញយក Skill ទាំង ២ ជាឯកសារដាច់ពីគ្នា
+    <div class="row dl"><button class="ghost" id="dlEdit" type="button">cohub-editing-skill.zip</button><button class="ghost" id="dlAnim" type="button">cohub-animation.zip</button></div></li>
+   <li>បើកកម្មវិធី Claude ចូល Settings › Capabilities ហើយបើក <b>Code execution and file creation</b></li>
+   <li>ចូល Customize › Skills ចុច <b>+</b> › Upload skill ហើយ Upload ZIP ទាំង ២ ម្តងមួយៗ</li>
+   <li>បើក Cowork ហើយវាយ <code>/cohub-editing-skill preview</code> ដើម្បីសាកល្បង</li>
+  </ol>
   <p class="note">កុំបិទទំព័រនេះ រហូតដល់ដំឡើងរួច។ Token នេះប្រើទាញយកម្តងទៀតមិនបានទេ។</p>
  </section>
 
@@ -76,13 +89,14 @@ code{font:500 13px "JetBrains Mono",monospace;background:var(--hubsoft);padding:
   <ul>
    <li>Token មួយ = ទាញយក Skill បានតែម្តង</li>
    <li>ដំឡើងរួចហើយ ចង់បានកំណែថ្មី? ប្រើ Token ថ្មី ហើយផ្ញើ Prompt ដូចគ្នា៖ វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
-   <li>មើលស្ទីលទាំងអស់ក្នុងកុំព្យូទ័រ៖ វាយ <code>/cohub-editing-skill preview</code> ឬ <code>/cohub-animation preview</code> ក្នុង Claude Code</li>
+   <li>មើលស្ទីលទាំងអស់ក្នុងកុំព្យូទ័រ៖ វាយ <code>/cohub-editing-skill preview</code> ឬ <code>/cohub-animation preview</code> ក្នុង Claude Code ឬ Cowork</li>
    <li>Skill នេះសម្រាប់តែអ្នកប្រើផ្ទាល់ខ្លួនប៉ុណ្ណោះ · សូមកុំចែករំលែក ឬបង្ហោះជាសាធារណៈ</li>
-   <li>ប្រើជាមួយ Claude Code · ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
+   <li>ប្រើជាមួយ Claude Code ឬ Cowork · Claude Code ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
    <li>មិនទាន់មាន Token? ទាក់ទង coHub</li>
   </ul>
  </section>
 </main>
+<script src="jszip.min.js"></script>
 <script>
 // Token server: the coHub Apps Script web app (/exec URL).
 var LEDGER_URL = "https://script.google.com/macros/s/AKfycbzEYwNB05oJasWWFhSjgRZyM9MkmnyGhd4r8Nlm2EkWztnqLN6kNaCNCNhEQfESWJFzZQ/exec";
@@ -96,9 +110,24 @@ var ERR = {
  nofile: "ម៉ាស៊ីនមេមិនទាន់មាន Skill សូមទាក់ទង coHub",
  net: "ភ្ជាប់ម៉ាស៊ីនមេមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត"
 };
-var blobUrl = null;
+var blobUrl = null, zipBytes = null, parts = {};
 function show(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.textContent = text; }
-function save() { var a = document.createElement("a"); a.href = blobUrl; a.download = "cohub-skills.zip"; document.body.appendChild(a); a.click(); a.remove(); }
+function dl(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+function save() { dl(blobUrl, "cohub-skills.zip"); }
+// Cowork / Claude app: one ZIP per Skill (folder at the root), split in the browser.
+function saveOne(name, btn) {
+ if (parts[name]) { dl(parts[name], name + ".zip"); return; }
+ btn.disabled = true;
+ JSZip.loadAsync(zipBytes).then(function (src) {
+  var out = new JSZip(), jobs = [];
+  src.forEach(function (path, f) {
+   if (path.indexOf(name + "/") !== 0 || f.dir) return;
+   jobs.push(f.async("uint8array").then(function (d) { out.file(path, d, { date: f.date }); }));
+  });
+  return Promise.all(jobs).then(function () { return out.generateAsync({ type: "blob", compression: "DEFLATE" }); });
+ }).then(function (b) { parts[name] = URL.createObjectURL(b); btn.disabled = false; dl(parts[name], name + ".zip"); })
+  .catch(function () { btn.disabled = false; });
+}
 function promptText(t) {
  return "Install the coHub Skills on this computer:\n" +
   "1. Find cohub-skills.zip in my Downloads folder.\n" +
@@ -120,6 +149,7 @@ $("go").addEventListener("click", function () {
    if (!d.ok) { show("err", ERR[d.error] || ERR.invalid); b.disabled = false; return; }
    var bin = atob(d.file), arr = new Uint8Array(bin.length);
    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+   zipBytes = arr;
    blobUrl = URL.createObjectURL(new Blob([arr], { type: "application/zip" }));
    save();
    $("prompt").textContent = promptText(t);
@@ -128,6 +158,8 @@ $("go").addEventListener("click", function () {
   .catch(function () { show("err", ERR.net); b.disabled = false; });
 });
 $("again").addEventListener("click", save);
+$("dlEdit").addEventListener("click", function () { saveOne("cohub-editing-skill", this); });
+$("dlAnim").addEventListener("click", function () { saveOne("cohub-animation", this); });
 $("copy").addEventListener("click", function () {
  var b = this; navigator.clipboard.writeText($("prompt").textContent).then(function () { b.textContent = "ចម្លងរួច"; setTimeout(function () { b.textContent = "ចម្លង Prompt"; }, 1600); });
 });
