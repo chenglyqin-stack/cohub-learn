@@ -40,6 +40,7 @@ ol{margin:0;padding-left:22px}ol li{margin-bottom:10px}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:500 13px/1.6 "JetBrains Mono",monospace;margin:12px 0}
 .note{color:var(--soft);font-size:14px}
 .note li{margin-bottom:6px}
+code{font:500 13px "JetBrains Mono",monospace;background:var(--hubsoft);padding:1px 6px;border-radius:5px}
 #done{display:none}
 </style>
 </head>
@@ -74,6 +75,8 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
   <h2>ចំណាំ</h2>
   <ul>
    <li>Token មួយ = ទាញយក Skill បានតែម្តង</li>
+   <li>ដំឡើងរួចហើយ ចង់បានកំណែថ្មី? ប្រើ Token ថ្មី ហើយផ្ញើ Prompt ដូចគ្នា៖ វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
+   <li>មើលស្ទីលទាំងអស់ក្នុងកុំព្យូទ័រ៖ វាយ <code>/cohub-editing-skill preview</code> ឬ <code>/cohub-animation preview</code> ក្នុង Claude Code</li>
    <li>Skill នេះសម្រាប់តែអ្នកប្រើផ្ទាល់ខ្លួនប៉ុណ្ណោះ · សូមកុំចែករំលែក ឬបង្ហោះជាសាធារណៈ</li>
    <li>ប្រើជាមួយ Claude Code · ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
    <li>មិនទាន់មាន Token? ទាក់ទង coHub</li>
@@ -100,7 +103,7 @@ function promptText(t) {
  return "Install the coHub Skills on this computer:\n" +
   "1. Find cohub-skills.zip in my Downloads folder.\n" +
   "2. Unzip it into ~/.claude/skills/ (on Windows: %USERPROFILE%\\.claude\\skills\\) so that the folders\n" +
-  "   cohub-editing-skill and cohub-animation sit directly inside skills/. Replace older copies.\n" +
+  "   cohub-editing-skill and cohub-animation sit directly inside skills/. Replace older copies (this also updates an older install).\n" +
   "3. Check that Python 3.10+, Node.js 18+ and FFmpeg are installed. Install what is missing and ask me before each install.\n" +
   "4. Tell me when it is done, then tell me to restart Claude Code.";
 }
