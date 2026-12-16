@@ -588,15 +588,15 @@ footer a{color:var(--hub);text-decoration:none}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
-<script src="content.js?v=20261215-h0118"></script>
-<script src="catalog.js?v=20261215-h0118"></script>
-<script src="sites.js?v=20261215-h0118"></script>
-<script src="site-pack.js?v=20261215-h0118"></script>
-<script src="tips.js?v=20261215-h0118"></script>
-<script src="styles.js?v=20261215-h0118"></script>
-<script src="illus.js?v=20261215-h0118"></script>
-<script src="demos.js?v=20261215-h0118"></script>
-<script src="edit-pack.js?v=20261215-h0118"></script>
+<script src="content.js?v=20261216-h1615"></script>
+<script src="catalog.js?v=20261216-h1615"></script>
+<script src="sites.js?v=20261216-h1615"></script>
+<script src="site-pack.js?v=20261216-h1615"></script>
+<script src="tips.js?v=20261216-h1615"></script>
+<script src="styles.js?v=20261216-h1615"></script>
+<script src="illus.js?v=20261216-h1615"></script>
+<script src="demos.js?v=20261216-h1615"></script>
+<script src="edit-pack.js?v=20261216-h1615"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1014,7 +1014,7 @@ function openVid(id){
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
   const t = x ? x.en : "ថតតែម្តង កាត់តបាន ១២ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
   modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
-   <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។ វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
+   <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">${k.note ? esc(k.note) : "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។"} វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
    ${x ? `<div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(x.p)}">ចម្លង Prompt</button><a class="btn line" href="${k.video}" download>ទាញយកវីដេអូ</a></div>` : ""}</div>`);
 }
 /* RAW 和成片：滚到眼前时一起静音播放，离开就暂停 */
@@ -1113,7 +1113,7 @@ document.addEventListener("click", e => {
   const v = e.target.tagName === "VIDEO" ? e.target : null; if (!v || v.controls || v.closest("#modal")) return;
   e.preventDefault();
   const row = v.closest(".arow"); if (row) return openVid(row.id.slice(2));
-  const du = v.closest(".duo[data-sid]"); if (du && v !== du.querySelector("video")) return openVid(du.dataset.sid);
+  const du = v.closest(".duo[data-sid]"); if (du && v === du.querySelector("figure:last-child video")) return openVid(du.dataset.sid);
   document.querySelectorAll("video").forEach(x => { x.muted = true; });
   modal(`<div class="vw"><video src="${v.currentSrc || v.src}" poster="${v.poster || ""}" controls autoplay playsinline></video></div>`);
 });
