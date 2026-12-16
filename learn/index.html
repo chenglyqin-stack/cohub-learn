@@ -1034,27 +1034,23 @@ function packTop(){
 function skillInst(){
   return `<div class="adl"><a class="btn hub" href="command-skill/token/">ដំឡើង Skill ដោយ Token</a></div>
   <details class="spec inst"><summary>របៀបដំឡើង Skill (ម្តងប៉ុណ្ណោះ)</summary>
-    <p class="small">Skill មិនត្រូវការគណនី ពាក្យសម្ងាត់ ឬ API key ក្នុង Prompt ទេ។ មិនចាំបាច់ពន្លា ZIP ពេល Upload។</p>
+    <p class="small">Skill ទាញយកបានតែតាមទំព័រ Token ប៉ុណ្ណោះ។ Token មួយទាញយកបានតែម្តង។ Skill សម្រាប់តែអ្នកប្រើផ្ទាល់ខ្លួន សូមកុំចែករំលែក ឬបង្ហោះជាសាធារណៈ។</p>
     <div class="ways">
-    <section><h4><b>1</b> Website claude.ai</h4><ol>
-     <li>Settings › Capabilities › បើក Code execution and file creation</li>
-     <li>Customize › Skills › + › Upload a skill ហើយជ្រើស ZIP</li>
-     <li>Skill មួយទៀត Upload ម្តងទៀត</li></ol>
-     <p class="small">ដំណើរការក្នុង Cloud របស់ Claude៖ វីដេអូខ្លី និងឯកសារតូចៗ ល្អជាង។</p></section>
-    <section><h4><b>2</b> ទូរស័ព្ទ និង Tablet</h4><ol>
-     <li>Upload Skill លើ Website ម្តងសិន (ទូរស័ព្ទ Upload មិនបាន)</li>
-     <li>គណនីតែមួយ ប្រើលើទូរស័ព្ទបានភ្លាម</li></ol></section>
-    <section><h4><b>3</b> App Claude លើកុំព្យូទ័រ (Tab Code)</h4><ol>
-     <li>ដំឡើង Python, Node.js និង FFmpeg</li>
-     <li>ពន្លា ZIP ហើយចម្លង Folder ទៅ <code>%USERPROFILE%\\.claude\\skills\\</code> (Windows) ឬ <code>~/.claude/skills/</code> (Mac)</li>
-     <li>បើក Tab <b>Code</b> ជ្រើស Folder វីដេអូ ហើយវាយ <code>/cohub-editing-skill</code> ឬ <code>/cohub-animation</code></li></ol>
-     <p class="small">ណែនាំ៖ កាត់តលើកុំព្យូទ័ររបស់អ្នក វីដេអូវែងក៏បាន។</p></section>
+    <section><h4><b>1</b> ទទួល Token</h4><ol>
+     <li>ទទួល Token ពី coHub (COHUB-XXXX-XXXX-XXXX)</li>
+     <li>ដំឡើង Claude Code ហើយចូលគណនី Claude បង់ប្រាក់</li></ol></section>
+    <section><h4><b>2</b> ទាញយក</h4><ol>
+     <li>ចុច «ដំឡើង Skill ដោយ Token» ខាងលើ</li>
+     <li>វាយ Token ហើយទាញយក <code>cohub-skills.zip</code> (Skill ទាំងពីរ)</li></ol></section>
+    <section><h4><b>3</b> ដំឡើងក្នុង Claude Code</h4><ol>
+     <li>ចម្លង Prompt ដំឡើង ពីទំព័រ Token</li>
+     <li>ផ្ញើទៅ Claude Code (Tab Code ក្នុង App ឬ Terminal)៖ Claude ពន្លា ZIP ទៅ <code>~/.claude/skills/</code> ហើយពិនិត្យ Python, Node.js និង FFmpeg</li>
+     <li>បិទ ហើយបើក Claude Code ម្តងទៀត</li></ol></section>
     <section><h4><b>4</b> ហៅប្រើ</h4><ol>
      <li>កាត់ត៖ <code>/cohub-editing-skill style [ឈ្មោះស្ទីល]</code></li>
      <li>វីដេអូចលនា៖ ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic</li>
-     <li>កំណែថ្មី៖ ទាញយក ZIP ម្តងទៀត លុប Skill ចាស់ ហើយ Upload ថ្មី</li></ol></section>
+     <li>កំណែថ្មី៖ សុំ Token ថ្មីពី coHub</li></ol></section>
     </div>
-    <p class="small">ឈ្មោះ Menu អាចប្តូរតាមកំណែកម្មវិធី។</p>
    </details>`;
 }
 function posters(){
