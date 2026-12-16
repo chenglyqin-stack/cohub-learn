@@ -246,6 +246,27 @@ window.STYLES = {
    "en": "Lesson Slides 16:9",
    "img": "../img/styles/s12.webp",
    "p": "/cohub-editing-skill style Lesson Slides 16:9\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s13",
+   "t": "Tech Board",
+   "en": "Tech Board",
+   "img": "../media/edit-pack/13-tech-board.jpg",
+   "p": "/cohub-editing-skill style Tech Board\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s14",
+   "t": "UI Countdown",
+   "en": "UI Countdown",
+   "img": "../media/edit-pack/14-ui-countdown.jpg",
+   "p": "/cohub-editing-skill style UI Countdown\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s15",
+   "t": "Faceless UI",
+   "en": "Faceless UI",
+   "img": "../media/edit-pack/15-faceless-ui.jpg",
+   "p": "/cohub-editing-skill style Faceless UI\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
   }
  ]
 };
