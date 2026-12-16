@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token · coHub Skill</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Kantumruy+Pro:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFAF7,#15120F);--card:light-dark(#FFFFFF,#1E1915);--ink:light-dark(#241B17,#F1EBE4);--soft:light-dark(#6B5F57,#A89C92);
+ --line:light-dark(#E6E0D8,#332B26);--hub:light-dark(#1E7A74,#5CC2B8);--on:light-dark(#FFFFFF,#15120F);--hubsoft:light-dark(#DCEFEC,#163A37);
+ --gin:light-dark(#D67A34,#E8955A);--bad:light-dark(#B3261E,#F2B8B5);--badsoft:light-dark(#FBE9E7,#3A1A17)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Kantumruy Pro","Outfit",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:600 20px "Outfit",sans-serif}
+.logo b{color:var(--hub);font-weight:600}.logo small{color:var(--soft);font-size:14px;margin-left:4px}
+main{padding:40px 0 64px}
+h1{font:700 30px/1.35 "Kantumruy Pro","Outfit",sans-serif;margin:0 0 8px}
+h2{font:700 20px/1.4 "Kantumruy Pro","Outfit",sans-serif;margin:0 0 12px}
+.lead{color:var(--soft);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px}
+label{display:block;font-weight:500;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 260px;min-width:0;font:500 18px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--hub);outline-offset:1px}
+button{font:500 16px "Kantumruy Pro","Outfit",sans-serif;padding:12px 20px;border:0;border-radius:10px;background:var(--hub);color:var(--on);cursor:pointer}
+button[disabled]{opacity:.55;cursor:wait}
+button.ghost{background:var(--hubsoft);color:var(--ink)}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.msg.err{display:block;background:var(--badsoft);color:var(--bad)}
+.msg.ok{display:block;background:var(--hubsoft)}
+ol{margin:0;padding-left:22px}ol li{margin-bottom:10px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:500 13px/1.6 "JetBrains Mono",monospace;margin:12px 0}
+.note{color:var(--soft);font-size:14px}
+.note li{margin-bottom:6px}
+#done{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span><b>co</b>Hub</span><small>Learn</small></a></div></header>
+<main class="wrap">
+ <h1>ដំឡើង coHub Skill ដោយ Token</h1>
+ <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា សម្រាប់ Claude Code · Token មួយប្រើបានតែម្ដង លើកុំព្យូទ័រមួយ</p>
+
+ <section class="card" id="form">
+  <label for="tok">Token របស់អ្នក</label>
+  <div class="row">
+   <input id="tok" autocomplete="off" spellcheck="false" placeholder="COHUB-XXXX-XXXX-XXXX" maxlength="24">
+   <button id="go" type="button">ផ្ទៀងផ្ទាត់ និងទាញយក</button>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+ </section>
+
+ <section class="card" id="done">
+  <h2>Token ត្រឹមត្រូវ · ទាញយករួច</h2>
+  <ol>
+   <li>ឯកសារ <b>cohub-skills.zip</b> បានទាញយកទៅថត Downloads។ មិនឃើញ? <button class="ghost" id="again" type="button">ទាញយកម្តងទៀត</button></li>
+   <li>បើក Claude Code (Tab Code ក្នុងកម្មវិធី Claude លើកុំព្យូទ័រ ឬ Terminal)</li>
+   <li>ចម្លង Prompt ខាងក្រោម ហើយផ្ញើទៅ Claude Code</li>
+  </ol>
+  <pre id="prompt"></pre>
+  <button id="copy" type="button">ចម្លង Prompt</button>
+  <p class="note">កុំបិទទំព័រនេះ រហូតដល់ដំឡើងរួច។ Token នេះប្រើទាញយកម្តងទៀតមិនបានទេ។</p>
+ </section>
+
+ <section class="card note">
+  <h2>ចំណាំ</h2>
+  <ul>
+   <li>Token មួយ = ទាញយកម្តង និងបើក Skill លើកុំព្យូទ័រមួយ</li>
+   <li>Skill ពិនិត្យ Token រាល់ពេលចាប់ផ្តើម ដូច្នេះត្រូវមានអ៊ីនធឺណិត</li>
+   <li>Token មិនត្រឹមត្រូវ ឬប្រើលើកុំព្យូទ័រផ្សេង → Skill ឈប់ ហើយលុបខ្លួនឯង</li>
+   <li>ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
+   <li>មិនទាន់មាន Token? ទាក់ទង coHub</li>
+  </ul>
+ </section>
+</main>
+<script>
+// Token server: the coHub Apps Script web app (/exec URL).
+var LEDGER_URL = "https://script.google.com/macros/s/AKfycbzEYwNB05oJasWWFhSjgRZyM9MkmnyGhd4r8Nlm2EkWztnqLN6kNaCNCNhEQfESWJFzZQ/exec";
+var $ = function (id) { return document.getElementById(id); };
+var PAT = /^COHUB-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/;
+var ERR = {
+ format: "Token ត្រូវមានទម្រង់ COHUB-XXXX-XXXX-XXXX",
+ invalid: "Token នេះមិនត្រឹមត្រូវ សូមពិនិត្យម្តងទៀត",
+ used: "Token នេះបានប្រើរួចហើយ",
+ void: "Token នេះត្រូវបានបិទ សូមទាក់ទង coHub",
+ nofile: "ម៉ាស៊ីនមេមិនទាន់មាន Skill សូមទាក់ទង coHub",
+ net: "ភ្ជាប់ម៉ាស៊ីនមេមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត"
+};
+var blobUrl = null;
+function show(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.textContent = text; }
+function save() { var a = document.createElement("a"); a.href = blobUrl; a.download = "cohub-skills.zip"; document.body.appendChild(a); a.click(); a.remove(); }
+function promptText(t) {
+ return "Install the coHub Skills on this computer:\n" +
+  "1. Find cohub-skills.zip in my Downloads folder.\n" +
+  "2. Unzip it into ~/.claude/skills/ (on Windows: %USERPROFILE%\\.claude\\skills\\) so that the folders\n" +
+  "   cohub-editing-skill and cohub-animation sit directly inside skills/. Replace older copies.\n" +
+  "3. Unlock them with my token. From ~/.claude/skills/cohub-editing-skill run:\n" +
+  "   python -I -X utf8 scripts/cohub_token.py activate " + t + "\n" +
+  "   (use python3 if python is not found)\n" +
+  "4. Tell me the result. If it says UNLOCKED, tell me to restart Claude Code.";
+}
+$("tok").addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/\s/g, ""); });
+$("tok").addEventListener("keydown", function (e) { if (e.key === "Enter") $("go").click(); });
+$("go").addEventListener("click", function () {
+ var t = $("tok").value.trim().toUpperCase();
+ if (!PAT.test(t)) { show("err", ERR.format); return; }
+ if (!LEDGER_URL) { show("err", ERR.net); return; }
+ var b = this; b.disabled = true; show("ok", "កំពុងផ្ទៀងផ្ទាត់...");
+ fetch(LEDGER_URL + "?action=claim&token=" + encodeURIComponent(t))
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+   if (!d.ok) { show("err", ERR[d.error] || ERR.invalid); b.disabled = false; return; }
+   var bin = atob(d.file), arr = new Uint8Array(bin.length);
+   for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+   blobUrl = URL.createObjectURL(new Blob([arr], { type: "application/zip" }));
+   save();
+   $("prompt").textContent = promptText(t);
+   $("form").style.display = "none"; $("done").style.display = "block";
+  })
+  .catch(function () { show("err", ERR.net); b.disabled = false; });
+});
+$("again").addEventListener("click", save);
+$("copy").addEventListener("click", function () {
+ var b = this; navigator.clipboard.writeText($("prompt").textContent).then(function () { b.textContent = "ចម្លងរួច"; setTimeout(function () { b.textContent = "ចម្លង Prompt"; }, 1600); });
+});
+</script>
+</body>
+</html>

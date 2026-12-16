@@ -899,7 +899,7 @@ function deckBk(sl, label, course){
     const num = s.num ? `<div class="num"><span class="nn">${esc(s.num)}</span>${s.np?`<span class="nt">${esc(s.np)}</span>`:""}</div>` : "";
     const pills = s.pl ? `<div class="pl">${s.pl.map((x,k)=>`<span class="${k%2?"o":""}">${esc(x)}</span>`).join("")}</div>` : "";
     const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}${s.num?"":`<h3>${esc(s.h)}</h3>`}
-    ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}${s.dl?`<div class="sdl">${s.dl.map(d=>`<a class="btn${d.main?" hub":" line"}" href="${esc(d.href)}" download>${esc(d.t)}</a>`).join("")}</div>`:""}
+    ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}${s.dl?`<div class="sdl">${s.dl.map(d=>`<a class="btn${d.main?" hub":" line"}" href="${esc(d.href)}"${/\/$/.test(d.href)?' target="_blank" rel="noopener"':" download"}>${esc(d.t)}</a>`).join("")}</div>`:""}
     ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}${s.vids && s.vids.length > 1?`<div class="vids" style="${s.vids.every(v => v.r === "16:9") ? "max-width:100%;" : (s.vids.every(v => !v.r) && s.vids.length < 3 ? `max-width:max(${s.vids.length * 15}cqw, min(100%, 260px));` : "")}--n:${s.vids.length}">${s.vids.map(v=>`<figure><div class="avw"><video src="${esc(v.src)}" poster="${esc(v.poster||"")}"${v.r === "16:9" ? ' style="aspect-ratio:16/9"' : ""} muted loop playsinline autoplay preload="none"></video></div><figcaption>${esc(v.t)}</figcaption></figure>`).join("")}</div>`:""}
     ${s.cover?`<span class="by">ជាមួយ Ly Kimsear · coHub Learn</span>`:""}`;
     /* 幻灯片配图：content.js 里给幻灯片加 img（和 alt）。封面图只装饰，alt 留空。图片找不到时自动隐藏，不会出现破图。 */
@@ -1032,7 +1032,7 @@ function packTop(){
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។</p></div></section>`;
 }
 function skillInst(){
-  return `<div class="adl"><a class="btn hub" href="../media/skills/cohub-editing-skill.zip" download>ទាញយក Skill កាត់តវីដេអូ · 0.3 MB</a><a class="btn hub" href="../media/skills/cohub-animation.zip" download>ទាញយក Skill វីដេអូចលនា · 0.2 MB</a></div>
+  return `<div class="adl"><a class="btn hub" href="command-skill/token/">ដំឡើង Skill ដោយ Token</a></div>
   <details class="spec inst"><summary>របៀបដំឡើង Skill (ម្តងប៉ុណ្ណោះ)</summary>
     <p class="small">Skill មិនត្រូវការគណនី ពាក្យសម្ងាត់ ឬ API key ក្នុង Prompt ទេ។ មិនចាំបាច់ពន្លា ZIP ពេល Upload។</p>
     <div class="ways">
