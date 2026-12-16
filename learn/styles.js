@@ -1,4 +1,4 @@
-/* coHub Learn · 海报样例 20 个 + 视频剪辑风格 13 种。Prompt 用英文，[ ] 里换成自己的信息。新的高棉文请母语者检查。 */
+/* coHub Learn · 海报样例 20 个 + 视频剪辑风格 29 种。Prompt 用英文，[ ] 里换成自己的信息。新的高棉文请母语者检查。 */
 window.STYLES = {
  "posters": [
   {
@@ -267,6 +267,104 @@ window.STYLES = {
    "en": "Faceless UI",
    "img": "../media/edit-pack/15-faceless-ui.jpg",
    "p": "/cohub-editing-skill style Faceless UI\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s16",
+   "t": "Big Text",
+   "en": "Big Text",
+   "img": "../media/edit-pack/16-big-text.jpg",
+   "p": "/cohub-editing-skill style Big Text\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s17",
+   "t": "Text Motion",
+   "en": "Text Motion",
+   "img": "../media/edit-pack/17-text-motion.jpg",
+   "p": "/cohub-editing-skill style Text Motion\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s18",
+   "t": "Tracking",
+   "en": "Tracking",
+   "img": "../media/edit-pack/18-tracking.jpg",
+   "p": "/cohub-editing-skill style Tracking\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s19",
+   "t": "Glass",
+   "en": "Glass",
+   "img": "../media/edit-pack/19-glass.jpg",
+   "p": "/cohub-editing-skill style Glass\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s20",
+   "t": "Liquid Glass",
+   "en": "Liquid Glass",
+   "img": "../media/edit-pack/20-liquid-glass.jpg",
+   "p": "/cohub-editing-skill style Liquid Glass\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s21",
+   "t": "Liquid Shine",
+   "en": "Liquid Shine",
+   "img": "../media/edit-pack/21-liquid-shine.jpg",
+   "p": "/cohub-editing-skill style Liquid Shine\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s22",
+   "t": "Split Board",
+   "en": "Split Board",
+   "img": "../media/edit-pack/22-split-board.jpg",
+   "p": "/cohub-editing-skill style Split Board\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s23",
+   "t": "Claude Frame",
+   "en": "Claude Frame",
+   "img": "../media/edit-pack/23-claude-frame.jpg",
+   "p": "/cohub-editing-skill style Claude Frame\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s24",
+   "t": "Orbit Cards",
+   "en": "Orbit Cards",
+   "img": "../media/edit-pack/24-orbit-cards.jpg",
+   "p": "/cohub-editing-skill style Orbit Cards\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s25",
+   "t": "Screen Split",
+   "en": "Screen Split",
+   "img": "../media/edit-pack/25-screen-split.jpg",
+   "p": "/cohub-editing-skill style Screen Split\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s26",
+   "t": "Premium",
+   "en": "Premium",
+   "img": "../media/edit-pack/26-premium.jpg",
+   "p": "/cohub-editing-skill style Premium\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s27",
+   "t": "Real Talk",
+   "en": "Real Talk",
+   "img": "../media/edit-pack/27-real-talk.jpg",
+   "p": "/cohub-editing-skill style Real Talk\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s28",
+   "t": "Mascot Mix",
+   "en": "Mascot Mix",
+   "img": "../media/edit-pack/28-mascot-mix.jpg",
+   "p": "/cohub-editing-skill style Mascot Mix\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+  },
+  {
+   "id": "s29",
+   "t": "Raw vs Edited",
+   "en": "Raw vs Edited",
+   "img": "../media/edit-pack/29-raw-vs-edited.jpg",
+   "p": "/cohub-editing-skill style Raw vs Edited (Big Text)\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
   }
- ]
+]
 };

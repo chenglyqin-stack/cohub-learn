@@ -134,7 +134,21 @@ window.EDITPACK = {
   },
   "s13": {"video": "../media/edit-pack/13-tech-board.mp4", "poster": "../media/edit-pack/13-tech-board.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.2 របស់ coHub។"},
   "s14": {"video": "../media/edit-pack/14-ui-countdown.mp4", "poster": "../media/edit-pack/14-ui-countdown.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.2 របស់ coHub។"},
-  "s15": {"video": "../media/edit-pack/15-faceless-ui.mp4", "poster": "../media/edit-pack/15-faceless-ui.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.2 របស់ coHub។"}
+  "s15": {"video": "../media/edit-pack/15-faceless-ui.mp4", "poster": "../media/edit-pack/15-faceless-ui.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.2 របស់ coHub។"},
+  "s16": {"video": "../media/edit-pack/16-big-text.mp4", "poster": "../media/edit-pack/16-big-text.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s17": {"video": "../media/edit-pack/17-text-motion.mp4", "poster": "../media/edit-pack/17-text-motion.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s18": {"video": "../media/edit-pack/18-tracking.mp4", "poster": "../media/edit-pack/18-tracking.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s19": {"video": "../media/edit-pack/19-glass.mp4", "poster": "../media/edit-pack/19-glass.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s20": {"video": "../media/edit-pack/20-liquid-glass.mp4", "poster": "../media/edit-pack/20-liquid-glass.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s21": {"video": "../media/edit-pack/21-liquid-shine.mp4", "poster": "../media/edit-pack/21-liquid-shine.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s22": {"video": "../media/edit-pack/22-split-board.mp4", "poster": "../media/edit-pack/22-split-board.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s23": {"video": "../media/edit-pack/23-claude-frame.mp4", "poster": "../media/edit-pack/23-claude-frame.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s24": {"video": "../media/edit-pack/24-orbit-cards.mp4", "poster": "../media/edit-pack/24-orbit-cards.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s25": {"video": "../media/edit-pack/25-screen-split.mp4", "poster": "../media/edit-pack/25-screen-split.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s26": {"video": "../media/edit-pack/26-premium.mp4", "poster": "../media/edit-pack/26-premium.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s27": {"video": "../media/edit-pack/27-real-talk.mp4", "poster": "../media/edit-pack/27-real-talk.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s28": {"video": "../media/edit-pack/28-mascot-mix.mp4", "poster": "../media/edit-pack/28-mascot-mix.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
+  "s29": {"video": "../media/edit-pack/29-raw-vs-edited.mp4", "poster": "../media/edit-pack/29-raw-vs-edited.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"}
  },
  "anim": [
   {
@@ -571,7 +585,16 @@ window.EDITPACK = {
    "ratio": "9:16",
    "sk": "Firefly Night",
    "img": false
-  }
+  },
+  {"id": "a37", "t": "អក្សរលោតតាមចង្វាក់", "en": "Pop Kinetic", "v": "../media/anim/pop-kinetic-krolan.mp4", "poster": "../media/anim/pop-kinetic-krolan.jpg", "d": "ពណ៌ភ្លឺ អក្សរធំលោតតាមចង្វាក់ភ្លេង សមសម្រាប់ម្ហូប និងផលិតផលថ្មី។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pop Kinetic\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Pop Kinetic", "img": false},
+  {"id": "a38", "t": "បដាបញ្ចុះតម្លៃ", "en": "Offer Banner", "v": "../media/anim/offer-banner-case.mp4", "poster": "../media/anim/offer-banner-case.jpg", "d": "ផ្ទាំងក្រហម ស្លាកតម្លៃលោត ម៉ោងរាប់ថយក្រោយ និងប៊ូតុងឆាត សម្រាប់ប្រូម៉ូសិន។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Offer Banner\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Offer Banner", "img": false},
+  {"id": "a39", "t": "ស្អាតស្រាល", "en": "Soft Clean", "v": "../media/anim/soft-clean-sunscreen.mp4", "poster": "../media/anim/soft-clean-sunscreen.jpg", "d": "ពណ៌ស្រាល ម្តងមួយចំណុច ផលិតផលលេចចេញយឺតៗ សម្រាប់ការថែរក្សាខ្លួន។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Soft Clean\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Soft Clean", "img": false},
+  {"id": "a40", "t": "ប្រណីតបែបទស្សនាវដ្តី", "en": "Luxe Editorial", "v": "../media/anim/luxe-editorial-silk.mp4", "poster": "../media/anim/luxe-editorial-silk.jpg", "d": "ផ្ទៃខ្មៅ ពន្លឺរំកិលលើវត្ថុ ខ្សែមាស សម្រាប់ផលិតផលពិសេស និងអំណោយ។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Luxe Editorial\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Luxe Editorial", "img": false},
+  {"id": "a41", "t": "ពន្យល់ ៣ ជំហាន", "en": "Clear Explainer", "v": "../media/anim/clear-explainer-qr.mp4", "poster": "../media/anim/clear-explainer-qr.jpg", "d": "កាតលេខជំហានរុញចូលម្តងមួយ មានបន្ទាត់ភ្ជាប់ និងរូបតំណាងគ្រប់ជំហាន។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Clear Explainer\"។ Topic: \n(១ នាទី · 16:9)", "ratio": "16:9", "sk": "Clear Explainer", "img": false},
+  {"id": "a42", "t": "កំណត់ចំណាំទូរស័ព្ទ", "en": "Native Notes", "v": "../media/anim/native-notes-exam.mp4", "poster": "../media/anim/native-notes-exam.jpg", "d": "ដូចកំណត់ចំណាំក្នុងទូរស័ព្ទ៖ វាយអក្សរ គូសធីក និងអក្សរដៃ សម្រាប់បញ្ជីគន្លឹះ។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Native Notes\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Native Notes", "img": false},
+  {"id": "a43", "t": "បេតិកភណ្ឌខ្មែរ", "en": "Khmer Heritage", "v": "../media/anim/khmer-heritage-newyear.mp4", "poster": "../media/anim/khmer-heritage-newyear.jpg", "d": "ពណ៌មាសលើក្រហម ស៊ុមក្បាច់ ផ្កាឈូករីក សម្រាប់ពិធីបុណ្យ និងការជូនពរ។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Khmer Heritage\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Khmer Heritage", "img": false},
+  {"id": "a44", "t": "រឿងតួ Mascot", "en": "Mascot Story", "v": "../media/anim/mascot-story-coco.mp4", "poster": "../media/anim/mascot-story-coco.jpg", "d": "តួឆ្មាសម្តែងរឿងខ្លី បញ្ហា → ដំណោះស្រាយ មានសំឡេងពីរ។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Mascot Story\"។ Topic: \n(១ នាទី · 16:9)", "ratio": "16:9", "sk": "Mascot Story", "img": false},
+  {"id": "a45", "t": "បង្ហាញលើអេក្រង់", "en": "Screen Walkthrough", "v": "../media/anim/screen-walkthrough-reply.mp4", "poster": "../media/anim/screen-walkthrough-reply.jpg", "d": "បង្ហាញម្តងមួយជំហាន ក្នុងផ្ទាំងកម្មវិធី Chat និង AI ពង្រីកលើចំណុចសំខាន់។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Screen Walkthrough\"។ Topic: \n(១ នាទី · 16:9)", "ratio": "16:9", "sk": "Screen Walkthrough", "img": false}
  ],
  "more": [
   {
