@@ -168,203 +168,203 @@ window.STYLES = {
    "t": "ផ្ទាំងកញ្ចក់ខ្មៅ",
    "en": "Dark Glass HUD",
    "img": "../img/styles/s01.webp",
-   "p": "/cohub-editing-skill style Dark Glass HUD\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Dark Glass HUD"
   },
   {
    "id": "s02",
    "t": "ស្ទីលទស្សនាវដ្តី",
    "en": "Clean Editorial",
    "img": "../img/styles/s02.webp",
-   "p": "/cohub-editing-skill style Clean Editorial\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Clean Editorial"
   },
   {
    "id": "s03",
    "t": "អ័ព្ទស + ស្ទីកឃ័រ",
    "en": "Mist + Stickers",
    "img": "../img/styles/s03.webp",
-   "p": "/cohub-editing-skill style Mist + Stickers\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Mist + Stickers"
   },
   {
    "id": "s04",
    "t": "ស្ទីលសាមញ្ញ ពណ៌ក្រែម",
    "en": "Cream Minimal",
    "img": "../img/styles/s04.webp",
-   "p": "/cohub-editing-skill style Cream Minimal\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Cream Minimal"
   },
   {
    "id": "s05",
    "t": "បែងពីរ ៥០/៥០",
    "en": "Dark Split 50/50",
    "img": "../img/styles/s05.webp",
-   "p": "/cohub-editing-skill style Dark Split 50/50\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Dark Split 50/50"
   },
   {
    "id": "s06",
    "t": "ស្ទីលខ្សែព្រមាន",
    "en": "Caution Tape",
    "img": "../img/styles/s06.webp",
-   "p": "/cohub-editing-skill style Caution Tape\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Caution Tape"
   },
   {
    "id": "s07",
    "t": "អក្សរនៅពីក្រោយមនុស្ស",
    "en": "Behind-Speaker Matte",
    "img": "../img/styles/s07.webp",
-   "p": "/cohub-editing-skill style Behind-Speaker Matte\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Behind-Speaker Matte"
   },
   {
    "id": "s08",
    "t": "ស្ទីលព័ត៌មាន",
    "en": "News Frame",
    "img": "../img/styles/s08.webp",
-   "p": "/cohub-editing-skill style News Frame\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style News Frame"
   },
   {
    "id": "s09",
    "t": "ស្ទីលចលនាលើក្បាល",
    "en": "Above-Head Kinetic",
    "img": "../img/styles/s09.webp",
-   "p": "/cohub-editing-skill style Above-Head Kinetic\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Above-Head Kinetic"
   },
   {
    "id": "s10",
    "t": "ស្ទីលកុំព្យូទ័រ",
    "en": "Geek UI Stage",
    "img": "../img/styles/s10.webp",
-   "p": "/cohub-editing-skill style Geek UI Stage\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Geek UI Stage"
   },
   {
    "id": "s11",
    "t": "ស្ទីលមេឃ ចំណុចតូច",
    "en": "Halftone Sky",
    "img": "../img/styles/s11.webp",
-   "p": "/cohub-editing-skill style Halftone Sky\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Halftone Sky"
   },
   {
    "id": "s12",
    "t": "ស្ទីល Slide មេរៀន",
    "en": "Lesson Slides 16:9",
    "img": "../img/styles/s12.webp",
-   "p": "/cohub-editing-skill style Lesson Slides 16:9\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Lesson Slides 16:9"
   },
   {
    "id": "s13",
    "t": "Tech Board",
    "en": "Tech Board",
    "img": "../media/edit-pack/13-tech-board.jpg",
-   "p": "/cohub-editing-skill style Tech Board\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Tech Board"
   },
   {
    "id": "s14",
    "t": "UI Countdown",
    "en": "UI Countdown",
    "img": "../media/edit-pack/14-ui-countdown.jpg",
-   "p": "/cohub-editing-skill style UI Countdown\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style UI Countdown"
   },
   {
    "id": "s15",
    "t": "Faceless UI",
    "en": "Faceless UI",
    "img": "../media/edit-pack/15-faceless-ui.jpg",
-   "p": "/cohub-editing-skill style Faceless UI\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Faceless UI"
   },
   {
    "id": "s16",
    "t": "Big Text",
    "en": "Big Text",
    "img": "../media/edit-pack/16-big-text.jpg",
-   "p": "/cohub-editing-skill style Big Text\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Big Text"
   },
   {
    "id": "s17",
    "t": "Text Motion",
    "en": "Text Motion",
    "img": "../media/edit-pack/17-text-motion.jpg",
-   "p": "/cohub-editing-skill style Text Motion\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Text Motion"
   },
   {
    "id": "s18",
    "t": "Tracking",
    "en": "Tracking",
    "img": "../media/edit-pack/18-tracking.jpg",
-   "p": "/cohub-editing-skill style Tracking\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Tracking"
   },
   {
    "id": "s19",
    "t": "Glass",
    "en": "Glass",
    "img": "../media/edit-pack/19-glass.jpg",
-   "p": "/cohub-editing-skill style Glass\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Glass"
   },
   {
    "id": "s20",
    "t": "Liquid Glass",
    "en": "Liquid Glass",
    "img": "../media/edit-pack/20-liquid-glass.jpg",
-   "p": "/cohub-editing-skill style Liquid Glass\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Liquid Glass"
   },
   {
    "id": "s21",
    "t": "Liquid Shine",
    "en": "Liquid Shine",
    "img": "../media/edit-pack/21-liquid-shine.jpg",
-   "p": "/cohub-editing-skill style Liquid Shine\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Liquid Shine"
   },
   {
    "id": "s22",
    "t": "Split Board",
    "en": "Split Board",
    "img": "../media/edit-pack/22-split-board.jpg",
-   "p": "/cohub-editing-skill style Split Board\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Split Board"
   },
   {
    "id": "s23",
    "t": "Claude Frame",
    "en": "Claude Frame",
    "img": "../media/edit-pack/23-claude-frame.jpg",
-   "p": "/cohub-editing-skill style Claude Frame\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Claude Frame"
   },
   {
    "id": "s24",
    "t": "Orbit Cards",
    "en": "Orbit Cards",
    "img": "../media/edit-pack/24-orbit-cards.jpg",
-   "p": "/cohub-editing-skill style Orbit Cards\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Orbit Cards"
   },
   {
    "id": "s25",
    "t": "Screen Split",
    "en": "Screen Split",
    "img": "../media/edit-pack/25-screen-split.jpg",
-   "p": "/cohub-editing-skill style Screen Split\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Screen Split"
   },
   {
    "id": "s26",
    "t": "Premium",
    "en": "Premium",
    "img": "../media/edit-pack/26-premium.jpg",
-   "p": "/cohub-editing-skill style Premium\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Premium"
   },
   {
    "id": "s27",
    "t": "Real Talk",
    "en": "Real Talk",
    "img": "../media/edit-pack/27-real-talk.jpg",
-   "p": "/cohub-editing-skill style Real Talk\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Real Talk"
   },
   {
    "id": "s28",
    "t": "Mascot Mix",
    "en": "Mascot Mix",
    "img": "../media/edit-pack/28-mascot-mix.jpg",
-   "p": "/cohub-editing-skill style Mascot Mix\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Mascot Mix"
   },
   {
    "id": "s29",
    "t": "Raw vs Edited",
    "en": "Raw vs Edited",
    "img": "../media/edit-pack/29-raw-vs-edited.jpg",
-   "p": "/cohub-editing-skill style Raw vs Edited (Big Text)\n\nVideo: [D:\\videos\\my-broll.mp4]\nSRT: [D:\\videos\\my-broll.srt]"
+   "p": "/cohub-editing-skill style Raw vs Edited (Big Text)"
   }
 ]
 };
