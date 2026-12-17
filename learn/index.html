@@ -1027,7 +1027,7 @@ function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ១២ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
    <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ១២ ស្ទីល</h2><p>ប្រើវីដេអូដើម និង .SRT ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
-   <ol class="esteps"><li>ដំឡើង Skill ក្នុង Claude (ម្តងប៉ុណ្ណោះ)</li><li>រៀបចំវីដេអូ B-roll ដើម</li><li>រៀបចំ .SRT ដែលកាត់ចន្លោះទំនេរ និងកែកំហុសរួច</li><li>ជ្រើសស្ទីល ចម្លង Prompt ប្តូរ [ ] ជាទីតាំងឯកសារ ហើយផ្ញើទៅ Claude</li></ol>
+   <ol class="esteps"><li>ដំឡើង Skill ក្នុង Claude (ម្តងប៉ុណ្ណោះ)</li><li>ផ្ញើវីដេអូ B-roll ដើម (ជ្រើសស្ទីល ចម្លង Prompt ឬវាយតែ /cohub-editing-skill)</li><li>ឆ្លើយកាតសំណួរតែមួយ៖ .SRT ស្ទីល Brand Kit</li><li>មើលរូប ៣–៤ ពេញចិត្តទើប Render</li></ol>
    ${skillInst()}
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។</p></div></section>`;
 }
@@ -1069,6 +1069,7 @@ function flowBox(S){
   const F = EPK().flow; if (!F) return `<section class="smp"><h2>${esc(S.edit.h)}</h2>${stepList(S.edit.steps)}</section>`;
   const node = (n, i) => {
     const media = n.demo && window.DEMO ? DEMO(n.demo, true) : n.clip ? `<video src="${n.clip}" poster="${n.poster}" autoplay muted loop playsinline preload="metadata"></video>`
+      : n.img ? `<img src="${n.img}" alt="${esc(n.h)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block">`
       : `<div class="srtani">${n.srt.map(([t, x], j) => `<div class="cue" style="--d:${j}"><span class="mono">${j+1}</span><span class="mono tc">${esc(t)}</span><span>${esc(x)}</span></div>`).join("")}<div class="cue cut" style="--d:2"><span class="mono">3</span><span class="mono tc">— ចន្លោះទំនេរ —</span><span>អឺ... អឺ...</span></div></div>`;
     const checks = n.checks ? `<ul class="fchk">${n.checks.map((c, j) => `<li style="--d:${j}">${esc(c)}</li>`).join("")}</ul>` : "";
     const ps = ""; /* Template Video：每个风格只留一个复制按钮 */
