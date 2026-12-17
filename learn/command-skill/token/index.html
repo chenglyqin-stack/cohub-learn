@@ -46,13 +46,24 @@ h3{font:700 17px/1.4 "Kantumruy Pro","Outfit",sans-serif;margin:0 0 12px}
 h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .row.dl{margin-top:10px}
 .row.dl button{font:500 14px "JetBrains Mono",monospace}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tab{background:var(--hubsoft);color:var(--ink);font-weight:700}
+.tab[aria-selected="true"]{background:var(--hub);color:var(--on)}
+.cmd{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:600 14px "Outfit",sans-serif;color:var(--soft)}
+.cmd .cp{padding:6px 14px;font-size:14px}
+.cmd+pre{margin-top:6px}
+.uses{display:grid;gap:16px;margin-top:14px}
+.uses>div{border-top:1px solid var(--line);padding-top:14px}
+.uses pre{margin:8px 0 6px;font-family:"JetBrains Mono","Kantumruy Pro",monospace}
+.uses b{display:block}
+.uses a{color:var(--hub)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="../../"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span><b>co</b>Hub</span><small>Learn</small></a></div></header>
 <main class="wrap">
  <h1>ដំឡើង coHub Skill ដោយ Token</h1>
- <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា សម្រាប់ Claude Code និង Cowork · Token មួយប្រើទាញយកបានតែម្ដង</p>
+ <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា · ដំឡើងបាន ៣ វិធី៖ Terminal, Claude Code ឬ Cowork · Token មួយប្រើទាញយកបានតែម្ដង</p>
 
  <section class="card" id="form">
   <label for="tok">Token របស់អ្នក</label>
@@ -65,32 +76,70 @@ h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 
  <section class="card" id="done">
   <h2>Token ត្រឹមត្រូវ · ទាញយករួច</h2>
-  <h3>ក. Claude Code</h3>
+  <p>ឯកសារ <b>cohub-skills.zip</b> បានទាញយកទៅថត Downloads។ មិនឃើញ? <button class="ghost" id="again" type="button">ទាញយកម្តងទៀត</button></p>
+  <p class="note">ជ្រើសរើស <b>១ វិធី</b> ក្នុងចំណោម ៣ ខាងក្រោម</p>
+  <div class="tabs" role="tablist"><button type="button" class="tab" data-w="term" aria-selected="true">ក. Terminal</button><button type="button" class="tab" data-w="cc" aria-selected="false">ខ. Claude Code</button><button type="button" class="tab" data-w="cw" aria-selected="false">គ. Cowork</button></div>
+
+  <div class="way" id="w-term">
+  <h3>ក. Terminal (ដំឡើងដោយខ្លួនឯង)</h3>
   <ol>
-   <li>ឯកសារ <b>cohub-skills.zip</b> បានទាញយកទៅថត Downloads។ មិនឃើញ? <button class="ghost" id="again" type="button">ទាញយកម្តងទៀត</button></li>
-   <li>បើក Claude Code (Tab Code ក្នុងកម្មវិធី Claude លើកុំព្យូទ័រ ឬ Terminal)</li>
-   <li>ចម្លង Prompt ខាងក្រោម ហើយផ្ញើទៅ Claude Code</li>
+   <li>Windows៖ ចុច Start វាយ <b>PowerShell</b> ហើយបើក (មិនមែន Command Prompt) · Mac៖ បើក <b>Terminal</b></li>
+   <li>ចម្លងបន្ទាត់ខាងក្រោម បិទភ្ជាប់ (Right-click) ហើយចុច Enter · វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
+  </ol>
+  <div class="cmd"><span>Windows PowerShell</span><button class="ghost cp" type="button" data-for="cmdWin">ចម្លង</button></div>
+  <pre id="cmdWin">$d="$env:USERPROFILE\.claude\skills"; New-Item -ItemType Directory -Force $d | Out-Null; Remove-Item -Recurse -Force "$d\cohub-editing-skill","$d\cohub-animation" -ErrorAction SilentlyContinue; Expand-Archive -Force "$env:USERPROFILE\Downloads\cohub-skills.zip" $d; Get-ChildItem $d</pre>
+  <div class="cmd"><span>Mac Terminal</span><button class="ghost cp" type="button" data-for="cmdMac">ចម្លង</button></div>
+  <pre id="cmdMac">mkdir -p ~/.claude/skills &amp;&amp; rm -rf ~/.claude/skills/cohub-editing-skill ~/.claude/skills/cohub-animation &amp;&amp; unzip -oq ~/Downloads/cohub-skills.zip -d ~/.claude/skills &amp;&amp; ls ~/.claude/skills</pre>
+  <ol start="3">
+   <li>ឃើញ <code>cohub-editing-skill</code> និង <code>cohub-animation</code> = ដំឡើងរួច</li>
+   <li>ត្រូវមាន Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ · មិនប្រាកដ? ប្រើវិធី ខ. Claude Code ជំនួសវិញ វាពិនិត្យ និងដំឡើងឱ្យ</li>
+   <li>វាយ <code>claude</code> ដើម្បីបើក Claude Code ហើយសាកល្បងតាម «របៀបប្រើ Skill» ខាងក្រោម</li>
+  </ol>
+  </div>
+
+  <div class="way" id="w-cc" hidden>
+  <h3>ខ. Claude Code (ឱ្យ Claude ដំឡើងឱ្យ)</h3>
+  <ol>
+   <li>បើក Claude Code (Tab Code ក្នុងកម្មវិធី Claude លើកុំព្យូទ័រ ឬវាយ <code>claude</code> ក្នុង Terminal)</li>
+   <li>ចម្លង Prompt ខាងក្រោម ហើយផ្ញើទៅ Claude Code · រាល់ពេលសួរ «Allow?» ចុច Yes</li>
   </ol>
   <pre id="prompt"></pre>
   <button id="copy" type="button">ចម្លង Prompt</button>
-  <h3 class="sep">ខ. Cowork / កម្មវិធី Claude</h3>
+  <ol start="3"><li>ពេល Claude ប្រាប់ថារួច បិទ Claude Code ហើយបើកម្តងទៀត</li></ol>
+  </div>
+
+  <div class="way" id="w-cw" hidden>
+  <h3>គ. Cowork / កម្មវិធី Claude</h3>
   <ol>
    <li>ទាញយក Skill ទាំង ២ ជាឯកសារដាច់ពីគ្នា
     <div class="row dl"><button class="ghost" id="dlEdit" type="button">cohub-editing-skill.zip</button><button class="ghost" id="dlAnim" type="button">cohub-animation.zip</button></div></li>
    <li>បើកកម្មវិធី Claude ចូល Settings › Capabilities ហើយបើក <b>Create and edit files</b></li>
    <li>ក្នុងរបារខាងឆ្វេង ចុច <b>Plugins</b> · បើមាន Cohub editing skill ឬ Cohub animation ចាស់ ចុច ⋯ ហើយលុបវាចេញមុន</li>
    <li>ចុច <b>Add › Upload plugin</b> ហើយ Upload ZIP ទាំង ២ ម្តងមួយៗ · ពិនិត្យក្នុង Tab Skills ថាបើករួច</li>
-   <li>បើក Cowork ហើយវាយ <code>/cohub-editing-skill preview</code> ដើម្បីសាកល្បង</li>
   </ol>
+  </div>
   <p class="note">កុំបិទទំព័រនេះ រហូតដល់ដំឡើងរួច។ Token នេះប្រើទាញយកម្តងទៀតមិនបានទេ។</p>
+ </section>
+
+ <section class="card" id="use">
+  <h2>របៀបប្រើ Skill</h2>
+  <p class="note">វាយក្នុង Claude Code ឬ Cowork · ចាប់ផ្តើមដោយ <code>/</code> ហើយឈ្មោះ Skill នឹងលេចឡើង</p>
+  <div class="uses">
+   <div><b>មើលស្ទីលទាំងអស់</b><pre>/cohub-editing-skill preview</pre><pre>/cohub-animation preview</pre><span class="note">បើកម៉ឺនុយស្ទីល មានវីដេអូគំរូ និង Prompt ចម្លងបាន</span></div>
+   <div><b>កាត់តវីដេអូ</b><pre>/cohub-editing-skill style Big Text
+
+Video: [D:\videos\my-broll.mp4]
+SRT: [D:\videos\my-broll.srt]</pre><span class="note">ប្តូរ [ ] ជាទីតាំងវីដេអូ និង .SRT របស់អ្នក</span></div>
+   <div><b>វីដេអូចលនា</b><pre>/cohub-animation ធ្វើវីដេអូស្ទីល "Mascot Story"។ Topic: [ប្រធានបទរបស់អ្នក]</pre><span class="note">Claude នឹងសួរអ្នកអំពីតួអង្គ សំឡេង AI ឬសំឡេងខ្លួនឯង មុនពេលធ្វើ</span></div>
+   <div><b>Prompt តាមស្ទីលនីមួយៗ</b><span class="note">មើលនៅទំព័រ <a href="../../#edits">Template Video</a></span></div>
+  </div>
  </section>
 
  <section class="card note">
   <h2>ចំណាំ</h2>
   <ul>
    <li>Token មួយ = ទាញយក Skill បានតែម្តង</li>
-   <li>ដំឡើងរួចហើយ ចង់បានកំណែថ្មី? ប្រើ Token ថ្មី ហើយផ្ញើ Prompt ដូចគ្នា៖ វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
-   <li>មើលស្ទីលទាំងអស់ក្នុងកុំព្យូទ័រ៖ វាយ <code>/cohub-editing-skill preview</code> ឬ <code>/cohub-animation preview</code> ក្នុង Claude Code ឬ Cowork</li>
+   <li>ដំឡើងរួចហើយ ចង់បានកំណែថ្មី? ប្រើ Token ថ្មី ហើយធ្វើវិធីដដែល (Terminal ឬ Prompt)៖ វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
    <li>Skill នេះសម្រាប់តែអ្នកប្រើផ្ទាល់ខ្លួនប៉ុណ្ណោះ · សូមកុំចែករំលែក ឬបង្ហោះជាសាធារណៈ</li>
    <li>ប្រើជាមួយ Claude Code ឬ Cowork · Claude Code ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
    <li>មិនទាន់មាន Token? ទាក់ទង coHub</li>
@@ -164,6 +213,13 @@ $("dlAnim").addEventListener("click", function () { saveOne("cohub-animation", t
 $("copy").addEventListener("click", function () {
  var b = this; navigator.clipboard.writeText($("prompt").textContent).then(function () { b.textContent = "ចម្លងរួច"; setTimeout(function () { b.textContent = "ចម្លង Prompt"; }, 1600); });
 });
+document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () {
+ document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+ document.querySelectorAll(".way").forEach(function (w) { w.hidden = w.id !== "w-" + t.dataset.w; });
+}); });
+document.querySelectorAll(".cp").forEach(function (b) { b.addEventListener("click", function () {
+ navigator.clipboard.writeText($(b.dataset.for).textContent).then(function () { b.textContent = "ចម្លងរួច"; setTimeout(function () { b.textContent = "ចម្លង"; }, 1600); });
+}); });
 </script>
 </body>
 </html>
