@@ -95,6 +95,12 @@ const css = `
 .demo .tl2 i.cut{background:#E0634F}
 .demo .tl2 i.cut.gone{flex:.0001;opacity:0}
 .demo .lbl{position:absolute;left:4cqi;bottom:3cqi;z-index:2;background:#11514D;color:#fff;border-radius:2cqi;padding:1cqi 2.4cqi;font-weight:600;font-size:2.7cqi}
+.demo.cl .lb2.bt{top:auto;bottom:calc(var(--u)*2.4)}
+.demo.cl .qc{border:1px solid #3A302A;background:#26201C;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1.8) calc(var(--u)*2.2);display:flex;flex-direction:column;gap:calc(var(--u)*1.1);width:100%}
+.demo.cl .qc b.q{font:600 calc(var(--u)*2.5)/1.4 "Kantumruy Pro",sans-serif;color:#F0E6DA}
+.demo.cl .qc .op{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1)}
+.demo.cl .qc .op span{border:1px solid #3A302A;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font:500 calc(var(--u)*2.2)/1.45 "Kantumruy Pro","Outfit",sans-serif;color:#CFC3B8;transition:background .4s,color .4s,border-color .4s}
+.demo.cl .qc .op span.pk{background:#1E7A74;border-color:#1E7A74;color:#fff}
 `;
 const s = (n, h, cls = "", tag = "div") => `<${tag} data-s="${n}" class="${cls}">${h}</${tag}>`;
 const bar = url => `<div class="bar"><i></i><i></i><i></i><span class="url">${url}</span></div>`;
@@ -192,6 +198,19 @@ const D = {
    ${s(4, `<div style="display:flex;gap:2cqi">${[0,1,2,3].map(k=>`<div class="thumb" style="width:9cqi;aspect-ratio:16/9;${k?"":""}"></div>`).join("")}</div>`)}
   </div>${s(5, "Script → character → voice → scenes", "lbl")}</div>` },
 
+ /* new student flow: send the video, the Skill asks ONE question card (SRT source, style, brand kit), then works */
+ ask: { n: 6, h: `<div class="demo cl"><div class="hd"><span class="nm">✱ Claude</span><small>cohub-editing-skill</small></div>
+   <div class="cb" style="bottom:calc(var(--u)*10);gap:calc(var(--u)*1.4)">
+    ${s(1, `<span class="fc"><em>MP4</em>my-video.mp4</span> /cohub-editing-skill`, "cme")}
+    ${s(2, `<b class="av">✱</b><div class="qc">
+      <b class="q">១. .SRT</b><div class="op"><span class="o1">① Gemini Key</span><span>② .SRT របស់ខ្ញុំ</span><span>③ Claude កាត់ខ្លួនឯង</span></div>
+      <b class="q">២. ស្ទីល</b><div class="op"><span>ជ្រើសខ្លួនឯង</span><span class="o2">Claude ណែនាំ</span></div>
+      <b class="q">៣. Brand Kit</b><div class="op"><span class="o3">ប្រើ</span><span>មិនប្រើ</span></div></div>`, "cai")}
+    ${s(4, `① Gemini · Claude ណែនាំ · ប្រើ Brand Kit`, "cme")}
+    ${s(5, `<b class="av">✱</b><div>.SRT ✓ · ស្ទីល <b>Dark Glass HUD</b> · Brand Kit <span class="ok">✓</span></div>`, "cai")}
+   </div>
+   ${s(6, "សួរតែម្តង", "lb2 bt")}
+  </div>`, on: (el, k) => { el.querySelectorAll(".qc .o1,.qc .o2,.qc .o3").forEach(x => x.classList.toggle("pk", k >= 3)); } },
  /* the real "send to Claude" step: attach the video and .SRT, type the Skill prompt, send, Claude works */
  send: { n: 8, h: `<div class="demo cl"><div class="hd"><span class="nm">✱ Claude</span><small>cohub-editing-skill</small></div>
    <div class="cb">
