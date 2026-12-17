@@ -2,41 +2,30 @@
 window.EDITPACK = {
  "flow": [
   {
-   "h": "វីដេអូ B-roll ដើម",
-   "d": "ថតម្តង និយាយឱ្យច្បាស់ ៣០–៦០ វិនាទី",
+   "h": "ផ្ញើវីដេអូទៅ Claude",
+   "d": "ភ្ជាប់វីដេអូ B-roll ដើម (និង .SRT បើមាន) ហើយវាយ /cohub-editing-skill",
    "clip": "../media/edit-pack/flow-1-raw.mp4",
    "poster": "../media/edit-pack/flow-1-raw.jpg",
    "tag": "RAW",
    "step": -1
   },
   {
-   "h": "ធ្វើ .SRT ហើយសម្អាត",
-   "d": "Gemini ស្តាប់សំឡេង ហើយសរសេរ .SRT បន្ទាប់មកកាត់ចន្លោះទំនេរ និងកែពាក្យខុស",
-   "srt": [
-    [
-     "00:00:00,000 --> 00:00:02,000",
-     "AI ប្រើបានតែលើកុំព្យូទ័រមែន?"
-    ],
-    [
-     "00:00:02,000 --> 00:00:04,500",
-     "ចម្លើយគឺមិនមែនទេ AI អាចប្រើលើទូរស័ព្ទដៃបាន"
-    ]
-   ],
-   "tag": ".SRT",
-   "step": 0
-  },
-  {
-   "h": "ផ្ញើទៅ Claude",
-   "d": "ភ្ជាប់វីដេអូ និង .SRT វាយ Prompt ស្ទីល ហើយចុចផ្ញើ។ Claude ធ្វើប្រហែល ៤–៥ នាទី",
-   "clip": "../media/edit-pack/flow-3-send.mp4",
-   "poster": "../media/edit-pack/flow-3-send.jpg",
+   "h": "Skill សួរតែម្តង",
+   "d": "ឆ្លើយកាតតែមួយ៖ .SRT (① Gemini Key ② .SRT របស់អ្នក ③ Claude កាត់ខ្លួនឯង មិនត្រូវ ១០០%) ស្ទីល (ជ្រើស ឬឱ្យ Claude ណែនាំ) និង Brand Kit (ប្រើ ឬមិនប្រើ)",
    "tag": "Claude",
-   "step": 1,
-   "demo": "send"
+   "step": 0,
+   "demo": "ask"
   },
   {
-   "h": "ពិនិត្យ ៥ ចំណុច ហើយកែ",
-   "d": "សុំ AI កែម្តងមួយចំណុច រហូតពេញចិត្ត",
+   "h": "មើលរូប ៣–៤ មុន Render",
+   "d": "ពេញចិត្ត ចុច OK។ មិនពេញចិត្ត ប្រាប់លេខរូប ហើយកែមុន Render",
+   "img": "../media/edit-pack/flow-3-preview.jpg",
+   "tag": "Preview",
+   "step": 1
+  },
+  {
+   "h": "Render ហើយពិនិត្យ",
+   "d": "Claude Render វីដេអូពេញ ហើយពិនិត្យ ៥ ចំណុចមុនផ្ញើ MP4 មកវិញ។ ឃើញអ្វីខុស សុំកែម្តងមួយចំណុច",
    "clip": "../media/edit-pack/flow-4-result.mp4",
    "poster": "../media/edit-pack/flow-4-result.jpg",
    "tag": "Dark Glass HUD",
