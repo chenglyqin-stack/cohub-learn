@@ -169,6 +169,16 @@ const D = {
    ${s(4, "MCP = a cable to another app", "lbl")}
    ${s(5, `Plugin = Skill + MCP in one`, "lbl")}
   </div>`, on: (el, k) => { const l = el.querySelectorAll(".lbl"); l[0].style.display = k >= 5 ? "none" : ""; } },
+ /* no Gemini key: own .SRT (or Claude cuts by itself) + Skill */
+ nokey: { n: 5, h: `<div class="demo" style="background:#FBFAF7">
+   <div data-s="3" style="position:absolute;left:26.5%;top:28%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74">→</div><div data-s="4" style="position:absolute;left:66.5%;top:28%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74">→</div>
+   <div data-s="1" class="node" style="left:4%;width:22%;top:14%">Video<br><small style="font-weight:400">your voice</small></div>
+   <div data-s="2" class="node" style="left:4%;width:22%;top:42%">.SRT<br><small style="font-weight:400">your own · CapCut</small></div>
+   <div data-s="3" class="node c" style="left:35%;width:30%;top:26%">Claude<br><small style="font-weight:400">Code or Cowork + Skill</small></div>
+   <div data-s="4" class="node" style="left:75%;width:21%;top:27%;background:#11514D;color:#fff;border:0">MP4<br><small style="font-weight:400">edited</small></div>
+   ${s(3, "No key needed", "lbl")}
+   ${s(5, "No .SRT? Claude cuts by itself (not 100%)", "lbl")}
+  </div>`, on: (el, k) => { const l = el.querySelectorAll(".lbl"); l[0].style.display = k >= 5 ? "none" : ""; } },
  /* Gemini listens (voice -> .SRT with the student's key), Claude Code + Skill cuts */
  gemini: { n: 6, h: `<div class="demo" style="background:#FBFAF7">
    <div data-s="2" style="position:absolute;left:29.5%;top:16%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div><div data-s="3" style="position:absolute;left:65%;top:16%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div><div data-s="4" style="position:absolute;left:20%;top:37%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">↘</div><div data-s="4" style="position:absolute;left:70%;top:37%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">↙</div><div data-s="5" style="position:absolute;left:67.5%;top:56%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div>
