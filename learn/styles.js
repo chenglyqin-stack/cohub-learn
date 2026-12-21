@@ -270,10 +270,10 @@ window.STYLES = {
   },
   {
    "id": "s16",
-   "t": "Big Text",
-   "en": "Big Text",
+   "t": "Big Text Classic",
+   "en": "Big Text Classic",
    "img": "../media/edit-pack/16-big-text.jpg",
-   "p": "/cohub-editing-skill style Big Text"
+   "p": "/cohub-editing-skill style Big Text Classic"
   },
   {
    "id": "s17",
@@ -284,10 +284,10 @@ window.STYLES = {
   },
   {
    "id": "s18",
-   "t": "Tracking",
-   "en": "Tracking",
+   "t": "Tracking Classic",
+   "en": "Tracking Classic",
    "img": "../media/edit-pack/18-tracking.jpg",
-   "p": "/cohub-editing-skill style Tracking"
+   "p": "/cohub-editing-skill style Tracking Classic"
   },
   {
    "id": "s19",
@@ -298,45 +298,45 @@ window.STYLES = {
   },
   {
    "id": "s20",
-   "t": "Liquid Glass",
-   "en": "Liquid Glass",
+   "t": "Liquid Glass Classic",
+   "en": "Liquid Glass Classic",
    "img": "../media/edit-pack/20-liquid-glass.jpg",
-   "p": "/cohub-editing-skill style Liquid Glass"
+   "p": "/cohub-editing-skill style Liquid Glass Classic"
   },
   {
    "id": "s21",
-   "t": "Liquid Shine",
-   "en": "Liquid Shine",
+   "t": "Liquid Shine Classic",
+   "en": "Liquid Shine Classic",
    "img": "../media/edit-pack/21-liquid-shine.jpg",
-   "p": "/cohub-editing-skill style Liquid Shine"
+   "p": "/cohub-editing-skill style Liquid Shine Classic"
   },
   {
    "id": "s22",
-   "t": "Split Board",
-   "en": "Split Board",
+   "t": "Split Board Classic",
+   "en": "Split Board Classic",
    "img": "../media/edit-pack/22-split-board.jpg",
-   "p": "/cohub-editing-skill style Split Board"
+   "p": "/cohub-editing-skill style Split Board Classic"
   },
   {
    "id": "s23",
-   "t": "Claude Frame",
-   "en": "Claude Frame",
+   "t": "Claude Frame Classic",
+   "en": "Claude Frame Classic",
    "img": "../media/edit-pack/23-claude-frame.jpg",
-   "p": "/cohub-editing-skill style Claude Frame"
+   "p": "/cohub-editing-skill style Claude Frame Classic"
   },
   {
    "id": "s24",
-   "t": "Orbit Cards",
-   "en": "Orbit Cards",
+   "t": "Orbit Cards Classic",
+   "en": "Orbit Cards Classic",
    "img": "../media/edit-pack/24-orbit-cards.jpg",
-   "p": "/cohub-editing-skill style Orbit Cards"
+   "p": "/cohub-editing-skill style Orbit Cards Classic"
   },
   {
    "id": "s25",
-   "t": "Screen Split",
-   "en": "Screen Split",
+   "t": "Screen Split Classic",
+   "en": "Screen Split Classic",
    "img": "../media/edit-pack/25-screen-split.jpg",
-   "p": "/cohub-editing-skill style Screen Split"
+   "p": "/cohub-editing-skill style Screen Split Classic"
   },
   {
    "id": "s26",
@@ -364,7 +364,7 @@ window.STYLES = {
    "t": "Raw vs Edited",
    "en": "Raw vs Edited",
    "img": "../media/edit-pack/29-raw-vs-edited.jpg",
-   "p": "/cohub-editing-skill style Raw vs Edited (Big Text)"
+   "p": "/cohub-editing-skill style Raw vs Edited (Big Text Classic)"
   }
 ]
 };
