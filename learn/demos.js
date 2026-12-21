@@ -169,6 +169,29 @@ const D = {
    ${s(4, "MCP = a cable to another app", "lbl")}
    ${s(5, `Plugin = Skill + MCP in one`, "lbl")}
   </div>`, on: (el, k) => { const l = el.querySelectorAll(".lbl"); l[0].style.display = k >= 5 ? "none" : ""; } },
+ /* no Gemini key: own .SRT (or Claude cuts by itself) + Skill */
+ nokey: { n: 5, h: `<div class="demo" style="background:#FBFAF7">
+   <div data-s="3" style="position:absolute;left:26.5%;top:28%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74">→</div><div data-s="4" style="position:absolute;left:66.5%;top:28%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74">→</div>
+   <div data-s="1" class="node" style="left:4%;width:22%;top:14%">Video<br><small style="font-weight:400">your voice</small></div>
+   <div data-s="2" class="node" style="left:4%;width:22%;top:42%">.SRT<br><small style="font-weight:400">your own · CapCut</small></div>
+   <div data-s="3" class="node c" style="left:35%;width:30%;top:26%">Claude<br><small style="font-weight:400">Code or Cowork + Skill</small></div>
+   <div data-s="4" class="node" style="left:75%;width:21%;top:27%;background:#11514D;color:#fff;border:0">MP4<br><small style="font-weight:400">edited</small></div>
+   ${s(3, "No key needed", "lbl")}
+   ${s(5, "No .SRT? Claude cuts by itself (not 100%)", "lbl")}
+  </div>`, on: (el, k) => { const l = el.querySelectorAll(".lbl"); l[0].style.display = k >= 5 ? "none" : ""; } },
+ /* Gemini listens (voice -> .SRT with the student's key), Claude Code + Skill cuts */
+ gemini: { n: 6, h: `<div class="demo" style="background:#FBFAF7">
+   <div data-s="2" style="position:absolute;left:29.5%;top:16%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div><div data-s="3" style="position:absolute;left:65%;top:16%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div><div data-s="4" style="position:absolute;left:20%;top:37%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">↘</div><div data-s="4" style="position:absolute;left:70%;top:37%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">↙</div><div data-s="5" style="position:absolute;left:67.5%;top:56%;font:700 8cqi/1 Outfit,sans-serif;color:#1E7A74;transform:rotate(0deg)">→</div>
+   <div data-s="1" class="node" style="left:4%;width:21%;top:11%">Video<br><small style="font-weight:400">your voice</small></div>
+   <div data-s="2" class="node c" style="left:39%;width:22%;top:9%;background:#1E7A74">Gemini<br><small style="font-weight:400">listens</small></div>
+   <div data-s="2" class="node" style="left:36%;width:28%;top:29%;font-size:2.4cqi;background:#FDF1E7;border-color:#F0C9A6">KEY · saved on your PC</div>
+   <div data-s="3" class="node" style="left:75%;width:21%;top:11%">.SRT<br><small style="font-weight:400">words + times</small></div>
+   <div data-s="4" class="node c" style="left:33%;width:34%;top:50%">Claude Code<br><small style="font-weight:400">+ coHub Skill · cuts</small></div>
+   <div data-s="5" class="node" style="left:75%;width:21%;top:52%;background:#11514D;color:#fff;border:0">MP4<br><small style="font-weight:400">edited</small></div>
+   ${s(2, "Gemini listens: voice → .SRT", "lbl")}
+   ${s(4, "Claude cuts: video + .SRT + Skill", "lbl")}
+   ${s(6, "Key = free pass · on your PC, never in chat", "lbl")}
+  </div>`, on: (el, k) => { const l = el.querySelectorAll(".lbl"); l[0].style.display = k >= 4 ? "none" : ""; l[1].style.display = k >= 6 ? "none" : ""; } },
  /* voice to .SRT, then clean it */
  srt: { n: 5, h: `<div class="demo"><div class="body" style="inset:0;padding:4cqi 5cqi">
    <div class="wave">${Array.from({length:22},(_,k)=>`<i style="height:${30+((k*37)%60)}%;animation-delay:${(k%5)*.12}s"></i>`).join("")}</div>
