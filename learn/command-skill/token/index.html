@@ -92,7 +92,7 @@ h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
    <li>ដំឡើងរួចហើយ ចង់បានកំណែថ្មី? ប្រើ Token ថ្មី ហើយផ្ញើ Prompt ដូចគ្នា៖ វាជំនួស Skill ចាស់ដោយស្វ័យប្រវត្តិ</li>
    <li>មើលស្ទីលទាំងអស់ក្នុងកុំព្យូទ័រ៖ វាយ <code>/cohub-editing-skill preview</code> ឬ <code>/cohub-animation preview</code> ក្នុង Claude Code ឬ Cowork</li>
    <li>Skill នេះសម្រាប់តែអ្នកប្រើផ្ទាល់ខ្លួនប៉ុណ្ណោះ · សូមកុំចែករំលែក ឬបង្ហោះជាសាធារណៈ</li>
-   <li>ប្រើជាមួយ Claude Code ឬ Cowork · Claude Code ត្រូវការ Python 3.10+, Node.js 18+ និង FFmpeg លើកុំព្យូទ័រ</li>
+   <li>ប្រើជាមួយ Claude Code ឬ Cowork · Claude Code ត្រូវការ Python 3.12 ឬ 3.13, Node.js 22+ និង FFmpeg លើកុំព្យូទ័រ</li>
    <li>មិនទាន់មាន Token? ទាក់ទង coHub</li>
   </ul>
  </section>
@@ -113,6 +113,7 @@ var ERR = {
 };
 var blobUrl = null, zipBytes = null, parts = {};
 function show(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.textContent = text; }
+function b64(s) { var bin = atob(s), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
 function dl(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 function save() { dl(blobUrl, "cohub-skills.zip"); }
 // Cowork / Claude app: one ZIP per Skill (folder at the root), split in the browser.
@@ -123,6 +124,7 @@ function saveOne(name, btn) {
   var out = new JSZip(), jobs = [];
   src.forEach(function (path, f) {
    if (path.indexOf(name + "/") !== 0 || f.dir) return;
+   if (path.indexOf(name + "/cove/") === 0) return; // class kit = computer only (Claude app upload allows max 200 files)
    jobs.push(f.async("uint8array").then(function (d) { out.file(path, d, { date: f.date }); }));
   });
   return Promise.all(jobs).then(function () { return out.generateAsync({ type: "blob", compression: "DEFLATE" }); });
@@ -134,7 +136,8 @@ function promptText(t) {
   "1. Find cohub-skills.zip in my Downloads folder.\n" +
   "2. Unzip it into ~/.claude/skills/ (on Windows: %USERPROFILE%\\.claude\\skills\\) so that the folders\n" +
   "   cohub-editing-skill and cohub-animation sit directly inside skills/. Replace older copies (this also updates an older install).\n" +
-  "3. Check that Python 3.10+, Node.js 18+ and FFmpeg are installed. Install what is missing and ask me before each install.\n" +
+  "3. Check that Python 3.12 or 3.13, Node.js 22+ and FFmpeg are installed. Install what is missing and ask me before each install.\n" +
+  "   Then set up the class kit for cohub-editing-skill as its INSTALL.md says (venv, requirements, 4 models, Selling Templates, class test). Ask me before each install.\n" +
   "4. Tell me when it is done, then tell me to restart Claude Code.";
 }
 $("tok").addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/\s/g, ""); });
@@ -144,17 +147,35 @@ $("go").addEventListener("click", function () {
  if (!PAT.test(t)) { show("err", ERR.format); return; }
  if (!LEDGER_URL) { show("err", ERR.net); return; }
  var b = this; b.disabled = true; show("ok", "កំពុងផ្ទៀងផ្ទាត់...");
- fetch(LEDGER_URL + "?action=claim&token=" + encodeURIComponent(t))
-  .then(function (r) { return r.json(); })
-  .then(function (d) {
-   if (!d.ok) { show("err", ERR[d.error] || ERR.invalid); b.disabled = false; return; }
-   var bin = atob(d.file), arr = new Uint8Array(bin.length);
-   for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  function go(d) {
+   var n = d.parts || 1, got = [b64(d.file)];
+   function next() {
+    if (got.length >= n) return Promise.resolve();
+    show("ok", "កំពុងទាញយក " + (got.length + 1) + "/" + n + "...");
+    return fetch(LEDGER_URL + "?action=part&token=" + encodeURIComponent(t) + "&i=" + (got.length + 1))
+     .then(function (r) { return r.json(); })
+     .then(function (x) { if (!x.ok) throw new Error(x.error || "part"); got.push(b64(x.file)); return next(); });
+   }
+   return next().then(function () {
+   var len = 0; got.forEach(function (g) { len += g.length; });
+   var arr = new Uint8Array(len), off = 0;
+   got.forEach(function (g) { arr.set(g, off); off += g.length; });
    zipBytes = arr;
    blobUrl = URL.createObjectURL(new Blob([arr], { type: "application/zip" }));
    save();
    $("prompt").textContent = promptText(t);
    $("form").style.display = "none"; $("done").style.display = "block";
+   });
+  }
+ fetch(LEDGER_URL + "?action=claim&token=" + encodeURIComponent(t))
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+   // A split package whose download broke can be fetched again for 2 hours after the claim.
+   if (!d.ok && d.error === "used") return fetch(LEDGER_URL + "?action=part&token=" + encodeURIComponent(t) + "&i=1")
+    .then(function (r) { return r.json(); })
+    .then(function (x) { if (!x.ok) { show("err", ERR.used || ERR.invalid); b.disabled = false; return; } return go(x); });
+   if (!d.ok) { show("err", ERR[d.error] || ERR.invalid); b.disabled = false; return; }
+   return go(d);
   })
   .catch(function () { show("err", ERR.net); b.disabled = false; });
 });
