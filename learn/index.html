@@ -593,10 +593,10 @@ footer a{color:var(--hub);text-decoration:none}
 <script src="sites.js?v=20261216-h1615"></script>
 <script src="site-pack.js?v=20261216-h1615"></script>
 <script src="tips.js?v=20261216-h1615"></script>
-<script src="styles.js?v=20261221-classic"></script>
+<script src="styles.js?v=20261224-39"></script>
 <script src="illus.js?v=20261216-h1615"></script>
 <script src="demos.js?v=20261216-h1615"></script>
-<script src="edit-pack.js?v=20261216-raksa"></script>
+<script src="edit-pack.js?v=20261224-39"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1012,7 +1012,7 @@ function openVid(id){
    <div class="info"><div style="display:flex;gap:6px">${tag(an.en)}</div><h2>${esc(an.t)}</h2><p class="small">${esc(an.d)} វីដេអូចលនាធ្វើថ្មីដោយ coHub មានសំឡេង AI និង SFX។</p>
    <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(an.p)}">ចម្លង Prompt</button>${an.zip ? `<a class="btn line" href="${an.zip}" download>ទាញយកសម្ភារៈហាត់ · ${esc(an.zipSize)}</a>` : ""}</div></div>`); }
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
-  const t = x ? x.en : "ថតតែម្តង កាត់តបាន ១២ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
+  const t = x ? x.en : "ថតតែម្តង កាត់តបាន ៣៩ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
   modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
    <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">${k.note ? esc(k.note) : "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។"} វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
    ${x ? `<div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(x.p)}">ចម្លង Prompt</button><a class="btn line" href="${k.video}" download>ទាញយកវីដេអូ</a></div>` : ""}</div>`);
@@ -1025,8 +1025,8 @@ const duoIO = "IntersectionObserver" in window ? new IntersectionObserver(es => 
 function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll("#main .duo").forEach(d => duoIO.observe(d)); } }
 function packTop(){
   const P = EPK(); if (!P.showreel) return "";
-  return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ១២ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
-   <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ១២ ស្ទីល</h2><p>ប្រើវីដេអូដើម និង .SRT ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
+  return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ៣៩ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
+   <div class="ebd"><h2>ថតតែម្តង កាត់តបាន ៣៩ ស្ទីល</h2><p>ប្រើវីដេអូដើម និង .SRT ដូចគ្នានឹងវីដេអូខាងក្រោម ហើយសាកធ្វើតាម។</p>
    <ol class="esteps"><li>រៀបចំកុំព្យូទ័រតាម <a href="setup/">ការណែនាំ Setup</a> ហើយដំឡើង Skill (ម្តងប៉ុណ្ណោះ)</li><li>ផ្ញើវីដេអូ B-roll ដើម (ជ្រើសស្ទីល ចម្លង Prompt ឬវាយតែ /cohub-editing-skill)</li><li>ឆ្លើយកាតសំណួរតែមួយ៖ .SRT ស្ទីល Brand Kit</li><li>មើលរូប ៣–៤ ពេញចិត្តទើប Render</li></ol>
    ${skillInst()}
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive។ ពេលធ្វើវីដេអូខ្លួនឯង ប្រើវីដេអូ និង .SRT របស់អ្នក។</p></div></section>`;
