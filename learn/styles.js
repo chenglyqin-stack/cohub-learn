@@ -365,6 +365,13 @@ window.STYLES = {
    "en": "Raw vs Edited",
    "img": "../media/edit-pack/29-raw-vs-edited.jpg",
    "p": "/cohub-editing-skill style Raw vs Edited (Big Text Classic)"
+  },
+  {
+   "id": "s30",
+   "t": "Type & Get",
+   "en": "Type & Get",
+   "img": "../media/edit-pack/30-type-and-get.jpg",
+   "p": "/cohub-editing-skill style Type & Get (Dark Glass HUD, Big Text Classic, News Frame, Geek UI Stage, Halftone Sky, Tech Board)"
   }
 ]
 };
