@@ -596,7 +596,7 @@ footer a{color:var(--hub);text-decoration:none}
 <script src="styles.js?v=20261224-40"></script>
 <script src="illus.js?v=20261216-h1615"></script>
 <script src="demos.js?v=20261216-h1615"></script>
-<script src="edit-pack.js?v=20261224-40"></script>
+<script src="edit-pack.js?v=20261224-kit2"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -1011,6 +1011,11 @@ function openVid(id){
     return modal(`<div class="vw"><video src="${an.v}" poster="${an.poster}" controls autoplay playsinline preload="metadata"></video></div>
    <div class="info"><div style="display:flex;gap:6px">${tag(an.en)}</div><h2>${esc(an.t)}</h2><p class="small">${esc(an.d)} វីដេអូចលនាធ្វើថ្មីដោយ coHub មានសំឡេង AI និង SFX។</p>
    <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(an.p)}">ចម្លង Prompt</button>${an.zip ? `<a class="btn line" href="${an.zip}" download>ទាញយកសម្ភារៈហាត់ · ${esc(an.zipSize)}</a>` : ""}</div></div>`); }
+  const kt = (EPK().kit||[]).find(a => a.id === id);
+  if (kt) { document.querySelectorAll("video").forEach(v => { v.muted = true; });
+    return modal(`<div class="vw"><video src="${kt.v}" poster="${kt.poster}" controls autoplay playsinline preload="metadata"></video></div>
+   <div class="info"><div style="display:flex;gap:6px">${tag("Toolkit")}</div><h2>${esc(kt.en)}</h2><p class="small">${esc(kt.t)} · ${esc(kt.d)}</p>
+   <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(kt.p)}">ចម្លង Prompt</button></div></div>`); }
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
   const t = x ? x.en : "ថតតែម្តង កាត់តបាន ៣៩ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
   modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
@@ -1022,7 +1027,7 @@ const duoIO = "IntersectionObserver" in window ? new IntersectionObserver(es => 
   const vs = [...e.target.querySelectorAll("video")];
   if (e.isIntersecting) { vs.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); } else vs.forEach(v => v.pause());
 }), {threshold: 0.4}) : null;
-function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll("#main .duo").forEach(d => duoIO.observe(d)); } }
+function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll("#main .duo, #main .arow.kit").forEach(d => duoIO.observe(d)); } }
 function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ៣៩ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
@@ -1088,12 +1093,13 @@ function edits(){
    ${flowBox(S)}
    <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
    <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>
+   ${kitSec()}
    ${animSec()}
    ${S.more.map(m => `<h2 class="subh">${esc(m.h)}</h2><section class="smp two" id="s-${m.id}"><div class="pim"><img src="${m.img}" alt="${esc(m.h)}" loading="lazy"></div><div>${stepList(m.steps)}${m.lesson ? `<p class="small" style="margin:14px 0 0"><a href="#lesson/${m.lesson}" style="color:var(--hub)">មេរៀនទី ${m.lesson.split("/")[1]} →</a></p>` : ""}</div></section>`).join("")}
    ${S.extra.length ? `<h2 class="subh">វីដេអូ</h2><div class="plist">${S.extra.map(promptById).filter(p => p && shownPrompt(p)).map(p => promptRow(p)).join("")}</div>` : ""}</div>`;
   return `<div class="wrap"><div class="ptitle"><h1>Template Video</h1><p>គំរូវីដេអូដែល coHub ធ្វើ៖ ស្ទីលកាត់តវីដេអូ និងវីដេអូចលនា ហើយយើងបន្ថែមស្ទីលថ្មីជានិច្ច។ ចូលចិត្តមួយណា ចម្លង Prompt ហើយផ្ញើទៅ Claude។ ប្តូរពាក្យក្នុង [ ] ជាមុន។</p></div>${tvTabs()}
    <div class="bar"><span class="small">ឆ្វេង៖ វីដេអូដើម · ស្តាំ៖ បន្ទាប់ពីកាត់ត</span></div>
-   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>${animSec()}</div>`;
+   <div class="plist">${E.map(x => styleRow(x, "edit")).join("")}</div>${moreSec()}</details>${kitSec()}${animSec()}</div>`;
 }
 /* Template Video：页内分类跳转 + 动画模板区（数据在 edit-pack.js 的 anim / animZip） */
 function moreSec(){
@@ -1106,9 +1112,9 @@ document.addEventListener("mouseover", e => { const v = e.target.closest && e.ta
 document.addEventListener("mouseout", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v) v.pause(); });
 function tvTabs(){
   const A = (window.EDITPACK||{}).anim || [], n = ((window.STYLES||{edits:[]}).edits||[]).length;
-  return `<nav class="tvtabs" aria-label="Template Video"><a href="#" data-jump="tv-edit">ស្ទីលកាត់តវីដេអូ</a>${A.length ? `<a href="#" data-jump="tv-anim">វីដេអូចលនា</a>` : ""}</nav><details class="tvsec" id="tv-edit" open><summary><h2>ស្ទីលកាត់តវីដេអូ</h2><span class="tvc" aria-hidden="true"></span></summary>`;
+  return `<nav class="tvtabs" aria-label="Template Video"><a href="#" data-jump="tv-edit">ស្ទីលកាត់តវីដេអូ</a>${(EPK().kit||[]).length ? `<a href="#" data-jump="tv-kit">Toolkit</a><a href="#" data-jump="tv-kit-sell">Marketing និងការលក់</a>` : ""}${A.length ? `<a href="#" data-jump="tv-anim">វីដេអូចលនា</a>` : ""}</nav><details class="tvsec" id="tv-edit" open><summary><h2>ស្ទីលកាត់តវីដេអូ</h2><span class="tvc" aria-hidden="true"></span></summary>`;
 }
-document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); } });
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { const dt = el.closest("details"); if (dt) dt.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); /* 图片加载会把页面推开：到了再校准一次 */ let y0 = -1, n = 0; const fix = () => { if (scrollY !== y0 && n++ < 20) { y0 = scrollY; return setTimeout(fix, 150); } if (Math.abs(el.getBoundingClientRect().top - 80) > 60) el.scrollIntoView({block:"start"}); }; setTimeout(fix, 300); } });
 /* 点任何预览视频 → 大窗口从头有声播放完整版（动画/剪辑风格用原来的窗口，其他直接放大） */
 document.addEventListener("click", e => {
   const v = e.target.tagName === "VIDEO" ? e.target : null; if (!v || v.controls || v.closest("#modal")) return;
@@ -1153,6 +1159,20 @@ function animRow(a){
   return `<article class="arow${a.ratio === "16:9" ? " h" : ""}" id="s-${a.id}"><div class="avw"><video src="${a.v}" poster="${a.poster}" muted loop playsinline autoplay preload="metadata"></video></div>
    <div class="aright"><span class="mono small">${esc(a.en)}</span><h3>${esc(a.t)}</h3><p class="small">${esc(a.d.replace(/\s*ប្រធានបទ៖.*$/, ""))}</p></div>
    <div class="aact"><button class="btn line" type="button" data-vid="${a.id}">មើលវីដេអូ</button><button class="cp" type="button" data-copy="${esc(a.p)}">ចម្លង Prompt</button></div></article>`;
+}
+/* Toolkit：课程套件（class kit）的风格，数据在 edit-pack.js 的 kit。视频滚到眼前才播放 */
+function kitRow(a){
+  return `<article class="arow kit" id="s-${a.id}"><div class="avw"><video src="${a.v}" poster="${a.poster}" muted loop playsinline preload="none"></video></div>
+   <div class="aright"><h3>${esc(a.en)}</h3><p class="small"><b>${esc(a.t)}</b> · ${esc(a.d)}</p></div>
+   <div class="aact"><button class="btn line" type="button" data-vid="${a.id}">មើលវីដេអូ</button><button class="cp" type="button" data-copy="${esc(a.p)}">ចម្លង Prompt</button></div></article>`;
+}
+function kitSec(){
+  const K = EPK().kit || []; if (!K.length) return "";
+  const grp = (g, t, u) => `<section class="agrp" id="tv-kit-${g}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows gv">${K.filter(a => a.g === g).map(kitRow).join("")}</div></section>`;
+  return `<details class="tvsec" id="tv-kit" open><summary><h2>Toolkit</h2><span class="tvc" aria-hidden="true"></span></summary>
+   <p class="small" style="margin:-4px 0 12px">ថតខ្លួនឯងនិយាយ ហើយជ្រើសស្ទីលមួយ ដើម្បីធ្វើវីដេអូរបស់អ្នក។ ពណ៌ និង Logo យកតាម Brand Kit របស់អ្នក។ ស្ទីលទាំងនេះដំណើរការតែក្នុង Claude Code លើកុំព្យូទ័រ។</p>
+   <p class="small ause">បើអ្នកមិនទាន់ដំឡើងផ្នែក Toolkit សូមផ្ញើ Prompt នេះទៅ Claude Code មុន (ម្តងប៉ុណ្ណោះ)៖ <button class="cp" type="button" data-copy="/cohub-editing-skill do the class kit setup from INSTALL.md">ចម្លង Prompt ដំឡើង Toolkit</button></p>
+   ${grp("talk", "វីដេអូនិយាយ", "TikTok · Reels · Shorts")}${grp("sell", "Marketing និងការលក់", "ផលិតផល · សេវាកម្ម · ប្រូម៉ូសិន")}</details>`;
 }
 function animSec(){
   const A = (window.EDITPACK||{}).anim || []; if (!A.length) return "";
