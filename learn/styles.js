@@ -368,10 +368,10 @@ window.STYLES = {
   },
   {
    "id": "s30",
-   "t": "Type & Get",
-   "en": "Type & Get",
-   "img": "../media/edit-pack/30-type-and-get.jpg",
-   "p": "/cohub-editing-skill style Type & Get (Dark Glass HUD, Big Text Classic, News Frame, Geek UI Stage, Halftone Sky, Tech Board)"
+   "t": "Black & Clay",
+   "en": "Black & Clay",
+   "img": "../media/edit-pack/30-black-clay.jpg",
+   "p": "/cohub-editing-skill style Black & Clay"
   },
   {
    "id": "s31",
