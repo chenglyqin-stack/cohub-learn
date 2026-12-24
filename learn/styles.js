@@ -372,6 +372,69 @@ window.STYLES = {
    "en": "Type & Get",
    "img": "../media/edit-pack/30-type-and-get.jpg",
    "p": "/cohub-editing-skill style Type & Get (Dark Glass HUD, Big Text Classic, News Frame, Geek UI Stage, Halftone Sky, Tech Board)"
+  },
+  {
+   "id": "s31",
+   "t": "UI Depth",
+   "en": "UI Depth",
+   "img": "../media/edit-pack/31-ui-depth.jpg",
+   "p": "/cohub-editing-skill style UI Depth"
+  },
+  {
+   "id": "s32",
+   "t": "Swiss Grid",
+   "en": "Swiss Grid",
+   "img": "../media/edit-pack/32-swiss-grid.jpg",
+   "p": "/cohub-editing-skill style Swiss Grid"
+  },
+  {
+   "id": "s33",
+   "t": "Keynote",
+   "en": "Keynote",
+   "img": "../media/edit-pack/33-keynote.jpg",
+   "p": "/cohub-editing-skill style Keynote"
+  },
+  {
+   "id": "s34",
+   "t": "Podcast Split",
+   "en": "Podcast Split",
+   "img": "../media/edit-pack/34-podcast-split.jpg",
+   "p": "/cohub-editing-skill style Podcast Split"
+  },
+  {
+   "id": "s35",
+   "t": "News Broadcast",
+   "en": "News Broadcast",
+   "img": "../media/edit-pack/35-news-broadcast.jpg",
+   "p": "/cohub-editing-skill style News Broadcast"
+  },
+  {
+   "id": "s36",
+   "t": "Cinematic",
+   "en": "Cinematic",
+   "img": "../media/edit-pack/36-cinematic-trailer.jpg",
+   "p": "/cohub-editing-skill style Cinematic"
+  },
+  {
+   "id": "s37",
+   "t": "Whiteboard",
+   "en": "Whiteboard",
+   "img": "../media/edit-pack/37-whiteboard.jpg",
+   "p": "/cohub-editing-skill style Whiteboard"
+  },
+  {
+   "id": "s38",
+   "t": "Glitch HUD",
+   "en": "Glitch HUD",
+   "img": "../media/edit-pack/38-glitch-hud.jpg",
+   "p": "/cohub-editing-skill style Glitch HUD"
+  },
+  {
+   "id": "s39",
+   "t": "Retro VHS",
+   "en": "Retro VHS",
+   "img": "../media/edit-pack/39-retro-vhs.jpg",
+   "p": "/cohub-editing-skill style Retro VHS"
   }
 ]
 };

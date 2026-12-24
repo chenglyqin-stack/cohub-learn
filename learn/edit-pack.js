@@ -138,7 +138,16 @@ window.EDITPACK = {
   "s27": {"video": "../media/edit-pack/27-real-talk.mp4", "poster": "../media/edit-pack/27-real-talk.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
   "s28": {"video": "../media/edit-pack/28-mascot-mix.mp4", "poster": "../media/edit-pack/28-mascot-mix.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
   "s29": {"video": "../media/edit-pack/29-raw-vs-edited.mp4", "poster": "../media/edit-pack/29-raw-vs-edited.jpg", "wide": false, "note": "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill v2.4 របស់ coHub។"},
-  "s30": {"video": "../media/edit-pack/30-type-and-get.mp4", "poster": "../media/edit-pack/30-type-and-get.jpg", "wide": false, "note": "វាយ Command ម្តងមួយ ចេញស្ទីលម្តងមួយ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី ក្នុង ១២ ស្ទីល។"}
+  "s30": {"video": "../media/edit-pack/30-type-and-get.mp4", "poster": "../media/edit-pack/30-type-and-get.jpg", "wide": false, "note": "វាយ Command ម្តងមួយ ចេញស្ទីលម្តងមួយ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី ក្នុង ១២ ស្ទីល។"},
+  "s31": {"video": "../media/edit-pack/31-ui-depth.mp4", "poster": "../media/edit-pack/31-ui-depth.jpg", "wide": false, "note": "ពាក្យធំនៅខាងក្រោយក្បាល កាតកញ្ចក់អណ្តែតខាងលើ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s32": {"video": "../media/edit-pack/32-swiss-grid.mp4", "poster": "../media/edit-pack/32-swiss-grid.jpg", "wide": false, "note": "ក្រឡាបន្ទាត់ខ្មៅ ប្លុកក្រហម លេខធំ និងរូបអ្នកនិយាយស ខ្មៅ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s33": {"video": "../media/edit-pack/33-keynote.mp4", "poster": "../media/edit-pack/33-keynote.jpg", "wide": false, "note": "ឆាកខ្មៅ អក្សរពណ៌ជម្រាល និងវីដេអូក្នុងកាតមានស្រមោលឆ្លុះ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s34": {"video": "../media/edit-pack/34-podcast-split.mp4", "poster": "../media/edit-pack/34-podcast-split.jpg", "wide": false, "note": "កាមេរ៉ាពីរ មានរលកសំឡេង និងស្លាកឈ្មោះ ដូច Podcast។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s35": {"video": "../media/edit-pack/35-news-broadcast.mp4", "poster": "../media/edit-pack/35-news-broadcast.jpg", "wide": false, "note": "ស្ទូឌីយោព័ត៌មាន មានភូគោលវិល របារចំណងជើង និងអក្សររត់។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s36": {"video": "../media/edit-pack/36-cinematic-trailer.mp4", "poster": "../media/edit-pack/36-cinematic-trailer.jpg", "wide": false, "note": "របារខ្មៅ ពណ៌បែបភាពយន្ត និងចំណងជើងអក្សរមានជើង។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s37": {"video": "../media/edit-pack/37-whiteboard.mp4", "poster": "../media/edit-pack/37-whiteboard.jpg", "wide": false, "note": "ហ្វឺតសរសេរ និងគូរលើក្រដាសក្រឡា អ្នកនិយាយក្នុងរង្វង់។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s38": {"video": "../media/edit-pack/38-glitch-hud.mp4", "poster": "../media/edit-pack/38-glitch-hud.jpg", "wide": false, "note": "អេក្រង់ស្កេនពណ៌បៃតង ចាប់មុខ និងវាយអក្សរដូច Terminal។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"},
+  "s39": {"video": "../media/edit-pack/39-retro-vhs.mp4", "poster": "../media/edit-pack/39-retro-vhs.jpg", "wide": false, "note": "កាសែតវីដេអូចាស់ មាន PLAY បន្ទាត់រំខាន និងកាលបរិច្ឆេទ។ វីដេអូដើមដូចគ្នា ៤៨ វិនាទី។"}
  },
  "anim": [
   {
