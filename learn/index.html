@@ -537,7 +537,9 @@ body.nofs{overflow:hidden}
 
 <!-- 弹窗 -->
 <style>
-.ov{position:fixed;inset:0;z-index:50;background:#241B17b3;display:none;place-items:center;padding:20px}
+.still{display:grid;max-width:100%;min-width:0}.still>*{grid-area:1/1}.still video{cursor:pointer!important}
+.still i{place-self:end;margin:10px;width:40px;height:40px;border-radius:50%;background:#241B17b3;pointer-events:none;z-index:1;display:grid;place-items:center}.still i::before{content:"";margin-left:4px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.ov{position:fixed;inset:0;z-index:10000;background:#241B17b3;display:none;place-items:center;padding:20px}
 .ov.open{display:grid}
 .modal{background:var(--card);border-radius:20px;width:min(1100px,100%);max-height:calc(100svh - 40px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);position:relative}
 .modal .vw{background:#15120F;display:grid;place-items:center;position:relative;min-height:300px}
@@ -548,6 +550,7 @@ body.nofs{overflow:hidden}
 .duo.wide figure:last-child video{aspect-ratio:16/9;height:auto;width:100%;max-width:300px}
 .duo figcaption{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B5F57}
 .duo .arr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gin);color:var(--ink);display:grid;place-items:center;font-size:18px}
+@media(max-width:820px){.duo figure{flex:1 1 0;min-width:0}.duo .still{width:100%}}
 @media(max-width:820px){.duo{gap:8px;padding:16px 8px}.duo video{height:auto;width:100%}.duo .arr{width:28px;height:28px;font-size:14px}}
 .epack{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0 8px}
 .epack .reel{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#15120F;cursor:pointer;aspect-ratio:9/16;width:100%}
@@ -738,7 +741,7 @@ document.addEventListener("input", e => {
   const E = (window.STYLES||{edits:[]}).edits, x = E.find(y => y.id === $("#sb-style").value) || E[0];
   const t = sampleText(x.en, $("#sb-v").value.trim(), $("#sb-s").value.trim());
   $("#sb-out").textContent = t; $("#sb-copy").dataset.copy = t;
-  if (e.target.id === "sb-style") { $("#sb-prev").innerHTML = duo(x); if (typeof watchDuo === "function") watchDuo(); }
+  if (e.target.id === "sb-style") { $("#sb-prev").innerHTML = duo(x); watchStills(); }
 });
 function promptRow(p, cls = ""){
   const locked = !p.free && !member;
@@ -940,7 +943,7 @@ function deckGo(d, how){
   const s = [...d.querySelectorAll(".sl")], cur = s.findIndex(x => x.classList.contains("on"));
   const k = how[0]==="=" ? +how.slice(1) : Math.min(s.length-1, Math.max(0, cur + (+how)));
   s.forEach((x,j) => x.classList.toggle("on", j===k));
-  s[k+1]?.querySelector("img.si")?.setAttribute("loading","eager"); s[k+1]?.querySelectorAll("video[data-src]").forEach(showPoster);
+  s[k+1]?.querySelector("img.si")?.setAttribute("loading","eager"); s[k+1]?.querySelectorAll("video[data-pic]").forEach(showPoster);
   d.querySelectorAll(".dots button").forEach((b,j) => b.setAttribute("aria-current", j===k));
   d.querySelector(".n").textContent = `${k+1} / ${s.length}`;
   d.querySelector('[data-dk="-1"]').disabled = k===0; d.querySelector('[data-dk="1"]').disabled = k===s.length-1;
@@ -1023,28 +1026,30 @@ function openVid(id){
    <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">${k.note ? esc(k.note) : "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។"} វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
    ${x ? `<div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(x.p)}">ចម្លង Prompt</button><a class="btn line" href="${k.video}" download>ទាញយកវីដេអូ</a></div>` : ""}</div>`);
 }
-/* ===== 样片播放（慢网速也要顺）=====
-   卡片：滚到附近才载入封面，滚到眼前才载入 10 秒预览版，离开就暂停，走远就释放。
-   大窗口：放完整原片；网速跟不上时自动换成 360p 省流量版，从同一秒继续。
-   轻量版由 tools/make_lite.py 生成，清单在 media-lite.js；清单里没有的视频直接用原片。 */
+/* ===== 样片播放 =====
+   默认全部停止：卡片只显示封面和播放按钮，不载入视频。点视频或「មើលវីដេអូ」才在大窗口播放，关闭就全部停。
+   大窗口放完整原片；网速跟不上时自动换成 360p 省流量版，从同一秒继续。
+   省流量版由 tools/make_lite.py 生成，清单在 media-lite.js；清单里没有的视频直接用原片。 */
 const NET = navigator.connection || {};
 let slowNet = !!NET.saveData || /2g|3g/.test(NET.effectiveType || "");
-const noAuto = () => !!NET.saveData || /2g/.test(NET.effectiveType || "");
 const vidUrl = (src, kind) => { const k = src.replace(/^.*?media\//, "").replace(/\.mp4.*$/, ""), e = (window.MEDIALITE || {})[k];
   return !e ? src : (e[kind] ? `../media/lite/${k}.${kind}.mp4` : src.replace(/\?.*$/, "")) + "?v=" + e.v; };
-const cardV = (src, poster, attr = "") => `<video ${attr} data-full="${esc(src)}" data-src="${esc(vidUrl(src, "pv"))}" data-pic="${esc(poster || "")}" muted loop playsinline preload="none"></video>`;
+const cardV = (src, poster, attr = "") => `<span class="still"><video ${attr} data-full="${esc(src)}" data-pic="${esc(poster || "")}" muted playsinline preload="none"></video><i aria-hidden="true"></i></span>`;
 const bigV = (src, poster) => `<video data-lo="${esc(vidUrl(src, "lo"))}" src="${esc(vidUrl(src, slowNet ? "lo" : "full"))}" poster="${esc(poster || "")}" controls autoplay playsinline preload="auto"></video>`;
-const dropV = v => { v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } };
+const dropV = v => { clearTimeout(v._st); v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } };
 const showPoster = v => { if (v.dataset.pic && !v.poster) v.poster = v.dataset.pic; };
-const playV = v => { showPoster(v); if (noAuto() || $("#ov").classList.contains("open")) return; if (!v.getAttribute("src")) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); };
-const nearIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? showPoster(e.target) : dropV(e.target)), {rootMargin: "100% 0px"}) : null;
-const playIO = nearIO && new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? playV(e.target) : e.target.pause()), {threshold: 0.35});
-function watchDuo(){ const vs = document.querySelectorAll("#main video[data-src]"); if (!nearIO) return vs.forEach(playV);
-  nearIO.disconnect(); playIO.disconnect(); vs.forEach(v => { nearIO.observe(v); playIO.observe(v); }); }
+/* 封面滚到附近才载入 */
+const nearIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { showPoster(e.target); nearIO.unobserve(e.target); } }), {rootMargin: "100% 0px"}) : null;
+function watchStills(){ const vs = document.querySelectorAll("#main video[data-pic]"); if (!nearIO) return vs.forEach(showPoster); nearIO.disconnect(); vs.forEach(v => nearIO.observe(v)); }
+/* 声音规则：只有开着的大窗口能出声，而且同一时间只有一个。关闭时把大窗口的视频整个拿掉，后面的计时器就不能再把它播起来 */
+const isBig = v => v.isConnected && !!v.closest("#modal") && $("#ov").classList.contains("open");
+const killBig = () => $("#modal").querySelectorAll("video").forEach(v => { dropV(v); v.remove(); });
+document.addEventListener("play", e => { const v = e.target; if (v.tagName === "VIDEO" && !isBig(v)) { v.muted = true; if (!v.closest("#main")) v.pause(); }
+  if (!v.muted) document.querySelectorAll("video,audio").forEach(x => { if (x !== v && !x.muted) x.pause(); }); }, true);
 /* 大窗口卡住（开头 6 秒没画面，或中途停 2.5 秒）→ 换省流量版，之后的视频也直接用它 */
-function goLite(v){ const lo = v.dataset.lo; if (!lo || !v.isConnected || v.getAttribute("src") === lo) return; slowNet = true;
+function goLite(v){ const lo = v.dataset.lo; if (!lo || !isBig(v) || v.getAttribute("src") === lo) return; slowNet = true;
   const t = v.currentTime; v.src = lo; v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, {once: true}); v.play().catch(() => {}); }
-["loadstart", "waiting"].forEach(n => document.addEventListener(n, e => { const v = e.target; if (!v.dataset || !v.dataset.lo) return;
+["loadstart", "waiting"].forEach(n => document.addEventListener(n, e => { const v = e.target; if (!v.dataset || !v.dataset.lo || !isBig(v)) return;
   clearTimeout(v._st); v._st = setTimeout(() => { if (!v.played.length || (v.readyState < 3 && !v.paused)) goLite(v); }, n === "waiting" ? 2500 : 6000); }, true));
 document.addEventListener("error", e => { if (e.target.dataset && e.target.dataset.lo) goLite(e.target); }, true);
 function packTop(){
@@ -1127,8 +1132,6 @@ function moreSec(){
   return `${(P.seven||[]).length ? `<h3 class="mh">វីដេអូដូចគ្នា ៧ ស្ទីល · ៣៩ វិនាទី</h3><p class="small mp">វីដេអូដើមតែមួយ កាត់តជា ៧ ស្ទីលខុសគ្នា។ ចុចវីដេអូ ដើម្បីមើលពេញ និងស្តាប់សំឡេង។</p><div class="mwall s7">${P.seven.map(card).join("")}</div>` : ""}
    ${(P.more||[]).length ? `<h3 class="mh">ស្ទីលបន្ថែម</h3><p class="small mp">គំរូខ្លីៗ ៥–៦ វិនាទី។ Prompt នៃស្ទីលទាំងនេះ នឹងបន្ថែមឆាប់ៗ។</p><div class="mwall">${P.more.map(card).join("")}</div>` : ""}`;
 }
-document.addEventListener("mouseover", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v && v.paused) v.play().catch(() => {}); });
-document.addEventListener("mouseout", e => { const v = e.target.closest && e.target.closest(".mcard video"); if (v) v.pause(); });
 function tvTabs(){
   const A = (window.EDITPACK||{}).anim || [], n = ((window.STYLES||{edits:[]}).edits||[]).length;
   return `<nav class="tvtabs" aria-label="Template Video"><a href="#" data-jump="tv-edit">ស្ទីលកាត់តវីដេអូ</a>${(EPK().kit||[]).length ? `<a href="#" data-jump="tv-kit">Toolkit</a><a href="#" data-jump="tv-kit-sell">Marketing និងការលក់</a>` : ""}${A.length ? `<a href="#" data-jump="tv-anim">វីដេអូចលនា</a>` : ""}</nav><details class="tvsec" id="tv-edit" open><summary><h2>ស្ទីលកាត់តវីដេអូ</h2><span class="tvc" aria-hidden="true"></span></summary>`;
@@ -1278,9 +1281,11 @@ function kbItem(id){
 }
 
 /* ===== 弹窗 ===== */
-function modal(html){ document.querySelectorAll("#main video[data-src]").forEach(dropV); $("#modal").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button>` + html; $("#ov").classList.add("open"); document.body.style.overflow = "hidden"; }
-function close(){ $("#modal").querySelectorAll("video").forEach(dropV); const was = $("#ov").classList.contains("open"); $("#ov").classList.remove("open"); document.body.style.overflow = ""; if (was) watchDuo(); }
+function modal(html){ killBig(); (document.fullscreenElement || document.body).append($("#ov")); /* 幻灯片全屏时，大窗口要放进全屏里才看得到 */
+  $("#modal").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button>` + html; $("#ov").classList.add("open"); document.body.style.overflow = "hidden"; }
+function close(){ killBig(); const was = $("#ov").classList.contains("open"); $("#ov").classList.remove("open"); document.body.style.overflow = ""; if (was) document.body.append($("#ov")); }
 $("#ov").addEventListener("click", e => { if (e.target.id === "ov") close(); });
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && $("#ov").closest(".deck")) close(); });
 
 /* ===== 事件 ===== */
 document.addEventListener("click", async e => {
@@ -1338,7 +1343,7 @@ function route(){
   else if (a === "kb") html = b ? kbItem(b) : kb();
   else if (a === "search") { html = search(b || ""); cur = ""; }
   else { html = home(); cur = "home"; }
-  $("#main").innerHTML = html; paintNav(cur); watchDuo();
+  $("#main").innerHTML = html; paintNav(cur); watchStills();
   if (a === "edits" && b && document.getElementById("s-"+b)) { const el = document.getElementById("s-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
   else if (a === "prompts" && b && document.getElementById("p-"+b)) { const el = document.getElementById("p-"+b); el.classList.add("flash"); el.scrollIntoView({block:"start"}); setTimeout(() => el.classList.remove("flash"), 2200); }
   else if (a !== "keywords" || !b) scrollTo(0, 0);
