@@ -597,6 +597,7 @@ footer a{color:var(--hub);text-decoration:none}
 <script src="illus.js?v=20261216-h1615"></script>
 <script src="demos.js?v=20261216-h1615"></script>
 <script src="edit-pack.js?v=20261224-kit2"></script>
+<script src="media-lite.js"></script>
 <script>
 {
 const L = window.LEARN, C = window.CATALOG;
@@ -703,7 +704,7 @@ function promptCard(p){
 /* 剪辑课的 Prompt 配真实素材（来自 AI Edit Pack 的同一段 B-roll）*/
 function realMedia(id){
   const P = EPK(), E = (window.STYLES||{edits:[]}).edits; if (!P.raw) return "";
-  const vid = (src, poster, cap) => `<figure class="rm"><video src="${src}" poster="${poster}" autoplay muted loop playsinline preload="metadata"></video><figcaption>${cap}</figcaption></figure>`;
+  const vid = (src, poster, cap) => `<figure class="rm">${cardV(src, poster)}<figcaption>${cap}</figcaption></figure>`;
   const srt = `<figure class="rm"><div class="srtani">${[["00:00:00,000 --> 00:00:02,000","AI ប្រើបានតែលើកុំព្យូទ័រមែន?"],["00:00:02,000 --> 00:00:04,500","ចម្លើយគឺមិនមែនទេ AI អាចប្រើលើទូរស័ព្ទដៃបាន"]].map(([t,x],j)=>`<div class="cue" style="--d:${j}"><span class="mono">${j+1}</span><span class="mono tc">${t}</span><span>${x}</span></div>`).join("")}<div class="cue cut" style="--d:2"><span class="mono">3</span><span class="mono tc">— ចន្លោះទំនេរ —</span><span>អឺ... អឺ...</span></div></div><figcaption>.SRT</figcaption></figure>`;
   const res = () => vid("../media/edit-pack/flow-4-result.mp4", "../media/edit-pack/flow-4-result.jpg", "ពិនិត្យ ៥ ចំណុច");
   const M = {
@@ -900,15 +901,15 @@ function deckBk(sl, label, course){
     const pills = s.pl ? `<div class="pl">${s.pl.map((x,k)=>`<span class="${k%2?"o":""}">${esc(x)}</span>`).join("")}</div>` : "";
     const tx = `${s.cover?`<span class="k">${esc(label)} · ${esc(course||"")}</span>`:""}${s.num?"":`<h3>${esc(s.h)}</h3>`}
     ${s.num?`<span class="nk">${esc(s.h)}</span>${num}`:""}${s.p?`<p>${esc(s.p)}</p>`:""}${list}${tcards}${steps}${cmp}${pills}${s.dl?`<div class="sdl">${s.dl.map(d=>`<a class="btn${d.main?" hub":" line"}" href="${esc(d.href)}"${/\/$/.test(d.href)?' target="_blank" rel="noopener"':" download"}>${esc(d.t)}</a>`).join("")}</div>`:""}
-    ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}${s.vids && s.vids.length > 1?`<div class="vids" style="${s.vids.every(v => v.r === "16:9") ? "max-width:100%;" : (s.vids.every(v => !v.r) && s.vids.length < 3 ? `max-width:max(${s.vids.length * 15}cqw, min(100%, 260px));` : "")}--n:${s.vids.length}">${s.vids.map(v=>`<figure><div class="avw"><video src="${esc(v.src)}" poster="${esc(v.poster||"")}"${v.r === "16:9" ? ' style="aspect-ratio:16/9"' : ""} muted loop playsinline autoplay preload="none"></video></div><figcaption>${esc(v.t)}</figcaption></figure>`).join("")}</div>`:""}
+    ${s.code?`<div class="ed"><div class="eh"><span></span><span></span><span></span><em>prompt.txt</em></div><pre>${esc(s.code)}</pre></div>`:""}${s.big?`<div class="big">${esc(s.big)}</div>`:""}${s.vids && s.vids.length > 1?`<div class="vids" style="${s.vids.every(v => v.r === "16:9") ? "max-width:100%;" : (s.vids.every(v => !v.r) && s.vids.length < 3 ? `max-width:max(${s.vids.length * 15}cqw, min(100%, 260px));` : "")}--n:${s.vids.length}">${s.vids.map(v=>`<figure><div class="avw">${cardV(v.src, v.poster, v.r === "16:9" ? 'style="aspect-ratio:16/9"' : "")}</div><figcaption>${esc(v.t)}</figcaption></figure>`).join("")}</div>`:""}
     ${s.cover?`<span class="by">ជាមួយ Ly Kimsear · coHub Learn</span>`:""}`;
     /* 幻灯片配图：content.js 里给幻灯片加 img（和 alt）。封面图只装饰，alt 留空。图片找不到时自动隐藏，不会出现破图。 */
     const ill = !s.img && s.ic && window.ILL && ILL[s.ic];
     const wide = s.cards || s.st || s.cmp || s.code || (s.vids && s.vids.length > 1) || cards;
-    const v1 = !s.img && s.vids && s.vids.length === 1 ? `<figure class="v1${s.vids[0].r === "16:9" ? " w" : ""}"><video src="${esc(s.vids[0].src)}" poster="${esc(s.vids[0].poster||"")}" muted loop playsinline autoplay preload="metadata"></video>${s.vids[0].t?`<figcaption>${esc(s.vids[0].t)}</figcaption>`:""}</figure>` : "";
+    const v1 = !s.img && s.vids && s.vids.length === 1 ? `<figure class="v1${s.vids[0].r === "16:9" ? " w" : ""}">${cardV(s.vids[0].src, s.vids[0].poster)}${s.vids[0].t?`<figcaption>${esc(s.vids[0].t)}</figcaption>`:""}</figure>` : "";
     const dm = v1 || (!s.img && s.demo && window.DEMO && DEMO(s.demo));
     if ((dm || (ill && !wide)) && !s.cover) s = {...s, _ill:1};
-    const im = dm ? `<div class="fig ill dfig">${dm}</div>` : s._ill ? `<div class="fig ill">${ill}</div>` : s.img && /\.mp4$/.test(s.img) ? `<div class="fig"><video class="si" src="${esc(s.img)}" poster="${esc(s.img.replace(/\.mp4$/, ".jpg"))}" muted loop playsinline autoplay preload="metadata"></video></div>` : s.img ? `<div class="fig"><img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async"></div>` : "";
+    const im = dm ? `<div class="fig ill dfig">${dm}</div>` : s._ill ? `<div class="fig ill">${ill}</div>` : s.img && /\.mp4$/.test(s.img) ? `<div class="fig">${cardV(s.img, s.img.replace(/\.mp4$/, ".jpg"), 'class="si"')}</div>` : s.img ? `<div class="fig"><img class="si" src="${esc(s.img)}" alt="${esc(s.alt||"")}" loading="${j<2?"eager":"lazy"}" decoding="async"></div>` : "";
     const hi = !dm && ill && (wide || s.cover) ? `<span class="hill">${ill}</span>` : "";
     const head = `<div class="sh"><span class="lg">${DK_LOGO}<span><b>co</b>Hub</span><i>Learn</i></span><span class="pg">${two(j+1)} / ${two(sl.length)}</span></div>`;
     const body = (s.img || s._ill) ? (s.cover ? `<div class="tx">${tx}</div>${im}` : `${im}<div class="tx">${tx}</div>`) : `<div class="tx">${tx}</div>`;
@@ -939,7 +940,7 @@ function deckGo(d, how){
   const s = [...d.querySelectorAll(".sl")], cur = s.findIndex(x => x.classList.contains("on"));
   const k = how[0]==="=" ? +how.slice(1) : Math.min(s.length-1, Math.max(0, cur + (+how)));
   s.forEach((x,j) => x.classList.toggle("on", j===k));
-  s[k+1]?.querySelector("img.si")?.setAttribute("loading","eager");
+  s[k+1]?.querySelector("img.si")?.setAttribute("loading","eager"); s[k+1]?.querySelectorAll("video[data-src]").forEach(showPoster);
   d.querySelectorAll(".dots button").forEach((b,j) => b.setAttribute("aria-current", j===k));
   d.querySelector(".n").textContent = `${k+1} / ${s.length}`;
   d.querySelector('[data-dk="-1"]').disabled = k===0; d.querySelector('[data-dk="1"]').disabled = k===s.length-1;
@@ -1002,32 +1003,50 @@ const packBits = x => { const k = EPK().styles[x.id]; if (!k) return {};
   return {extra: `<button class="btn line" type="button" data-vid="${esc(x.id)}">មើលវីដេអូ</button>`,
     more: ""}; };
 const duo = x => { const k = EPK().styles[x.id], r = EPK().raw; if (!k || !r) return "";
-  const v = (src, po, cap) => `<figure><video src="${src}" poster="${po}" muted loop playsinline preload="none"></video><figcaption>${esc(cap)}</figcaption></figure>`;
+  const v = (src, po, cap) => `<figure>${cardV(src, po)}<figcaption>${esc(cap)}</figcaption></figure>`;
   return `<div class="duo${k.wide ? " wide" : ""}" data-sid="${esc(x.id)}">${v(r.video, r.poster, "RAW")}<span class="arr">→</span>${v(k.video, k.poster, x.en)}</div>`; };
 const styleRow = (x, kind) => promptRow({id:x.id, cat: kind === "edit" ? "Style " + x.id.slice(1) : (PSUB.find(([k]) => k === x.sub)||[])[1], tool: "Claude", t: kind === "edit" ? x.en : x.t, media: kind === "edit" ? duo(x) : "", img:x.img, demo:x.demo, free:true, p:x.p, how: kind === "edit" && T() && T().samples ? T().samples.edit.how : "", ...(kind === "edit" ? packBits(x) : {})}, kind === "edit" ? "vid" : "tall");
 function openVid(id){
   const an = ((window.EDITPACK||{}).anim||[]).find(a => a.id === id);
   if (an) { document.querySelectorAll("video").forEach(v => { v.muted = true; }); document.querySelectorAll("[data-snd]").forEach(b => { b.setAttribute("aria-pressed","false"); b.textContent = "បើកសំឡេង"; });
-    return modal(`<div class="vw"><video src="${an.v}" poster="${an.poster}" controls autoplay playsinline preload="metadata"></video></div>
+    return modal(`<div class="vw">${bigV(an.v, an.poster)}</div>
    <div class="info"><div style="display:flex;gap:6px">${tag(an.en)}</div><h2>${esc(an.t)}</h2><p class="small">${esc(an.d)} វីដេអូចលនាធ្វើថ្មីដោយ coHub មានសំឡេង AI និង SFX។</p>
    <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(an.p)}">ចម្លង Prompt</button>${an.zip ? `<a class="btn line" href="${an.zip}" download>ទាញយកសម្ភារៈហាត់ · ${esc(an.zipSize)}</a>` : ""}</div></div>`); }
   const kt = (EPK().kit||[]).find(a => a.id === id);
   if (kt) { document.querySelectorAll("video").forEach(v => { v.muted = true; });
-    return modal(`<div class="vw"><video src="${kt.v}" poster="${kt.poster}" controls autoplay playsinline preload="metadata"></video></div>
+    return modal(`<div class="vw">${bigV(kt.v, kt.poster)}</div>
    <div class="info"><div style="display:flex;gap:6px">${tag("Toolkit")}</div><h2>${esc(kt.en)}</h2><p class="small">${esc(kt.t)} · ${esc(kt.d)}</p>
    <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(kt.p)}">ចម្លង Prompt</button></div></div>`); }
   const x = (window.STYLES || {edits:[]}).edits.find(e => e.id === id), k = EPK().styles[id] || (id === "reel" ? EPK().showreel : null); if (!k) return;
   const t = x ? x.en : "ថតតែម្តង កាត់តបាន ៣៩ ស្ទីល", en = x ? x.en : "coHub · AI Edit Skill";
-  modal(`<div class="vw"><video src="${k.video}" poster="${k.poster}" controls autoplay playsinline preload="metadata"></video></div>
+  modal(`<div class="vw">${bigV(k.video, k.poster)}</div>
    <div class="info"><div style="display:flex;gap:6px">${tag(en)}</div><h2>${esc(t)}</h2><p class="small">${k.note ? esc(k.note) : "វីដេអូដើមដូចគ្នា ៤៨ វិនាទី កាត់តដោយ Skill របស់ coHub។"} វីដេអូនេះបង្រួមទំហំ សម្រាប់មើលលើគេហទំព័រ។</p>
    ${x ? `<div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><button class="cp" type="button" data-copy="${esc(x.p)}">ចម្លង Prompt</button><a class="btn line" href="${k.video}" download>ទាញយកវីដេអូ</a></div>` : ""}</div>`);
 }
-/* RAW 和成片：滚到眼前时一起静音播放，离开就暂停 */
-const duoIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
-  const vs = [...e.target.querySelectorAll("video")];
-  if (e.isIntersecting) { vs.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); } else vs.forEach(v => v.pause());
-}), {threshold: 0.4}) : null;
-function watchDuo(){ if (duoIO) { duoIO.disconnect(); document.querySelectorAll("#main .duo, #main .arow.kit").forEach(d => duoIO.observe(d)); } }
+/* ===== 样片播放（慢网速也要顺）=====
+   卡片：滚到附近才载入封面，滚到眼前才载入 10 秒预览版，离开就暂停，走远就释放。
+   大窗口：放完整原片；网速跟不上时自动换成 360p 省流量版，从同一秒继续。
+   轻量版由 tools/make_lite.py 生成，清单在 media-lite.js；清单里没有的视频直接用原片。 */
+const NET = navigator.connection || {};
+let slowNet = !!NET.saveData || /2g|3g/.test(NET.effectiveType || "");
+const noAuto = () => !!NET.saveData || /2g/.test(NET.effectiveType || "");
+const vidUrl = (src, kind) => { const k = src.replace(/^.*?media\//, "").replace(/\.mp4.*$/, ""), e = (window.MEDIALITE || {})[k];
+  return !e ? src : (e[kind] ? `../media/lite/${k}.${kind}.mp4` : src.replace(/\?.*$/, "")) + "?v=" + e.v; };
+const cardV = (src, poster, attr = "") => `<video ${attr} data-full="${esc(src)}" data-src="${esc(vidUrl(src, "pv"))}" data-pic="${esc(poster || "")}" muted loop playsinline preload="none"></video>`;
+const bigV = (src, poster) => `<video data-lo="${esc(vidUrl(src, "lo"))}" src="${esc(vidUrl(src, slowNet ? "lo" : "full"))}" poster="${esc(poster || "")}" controls autoplay playsinline preload="auto"></video>`;
+const dropV = v => { v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } };
+const showPoster = v => { if (v.dataset.pic && !v.poster) v.poster = v.dataset.pic; };
+const playV = v => { showPoster(v); if (noAuto() || $("#ov").classList.contains("open")) return; if (!v.getAttribute("src")) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); };
+const nearIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? showPoster(e.target) : dropV(e.target)), {rootMargin: "100% 0px"}) : null;
+const playIO = nearIO && new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? playV(e.target) : e.target.pause()), {threshold: 0.35});
+function watchDuo(){ const vs = document.querySelectorAll("#main video[data-src]"); if (!nearIO) return vs.forEach(playV);
+  nearIO.disconnect(); playIO.disconnect(); vs.forEach(v => { nearIO.observe(v); playIO.observe(v); }); }
+/* 大窗口卡住（开头 6 秒没画面，或中途停 2.5 秒）→ 换省流量版，之后的视频也直接用它 */
+function goLite(v){ const lo = v.dataset.lo; if (!lo || !v.isConnected || v.getAttribute("src") === lo) return; slowNet = true;
+  const t = v.currentTime; v.src = lo; v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, {once: true}); v.play().catch(() => {}); }
+["loadstart", "waiting"].forEach(n => document.addEventListener(n, e => { const v = e.target; if (!v.dataset || !v.dataset.lo) return;
+  clearTimeout(v._st); v._st = setTimeout(() => { if (!v.played.length || (v.readyState < 3 && !v.paused)) goLite(v); }, n === "waiting" ? 2500 : 6000); }, true));
+document.addEventListener("error", e => { if (e.target.dataset && e.target.dataset.lo) goLite(e.target); }, true);
 function packTop(){
   const P = EPK(); if (!P.showreel) return "";
   return `<section class="epack"><button class="reel" type="button" data-vid="reel" aria-label="មើលវីដេអូ ៣៩ ស្ទីល"><img src="${P.showreel.poster}" alt="" loading="lazy"><span class="play">▶</span></button>
@@ -1072,7 +1091,7 @@ function posters(){
 function flowBox(S){
   const F = EPK().flow; if (!F) return `<section class="smp"><h2>${esc(S.edit.h)}</h2>${stepList(S.edit.steps)}</section>`;
   const node = (n, i) => {
-    const media = n.demo && window.DEMO ? DEMO(n.demo, true) : n.clip ? `<video src="${n.clip}" poster="${n.poster}" autoplay muted loop playsinline preload="metadata"></video>`
+    const media = n.demo && window.DEMO ? DEMO(n.demo, true) : n.clip ? `${cardV(n.clip, n.poster)}`
       : n.img ? `<img src="${n.img}" alt="${esc(n.h)}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block">`
       : `<div class="srtani">${n.srt.map(([t, x], j) => `<div class="cue" style="--d:${j}"><span class="mono">${j+1}</span><span class="mono tc">${esc(t)}</span><span>${esc(x)}</span></div>`).join("")}<div class="cue cut" style="--d:2"><span class="mono">3</span><span class="mono tc">— ចន្លោះទំនេរ —</span><span>អឺ... អឺ...</span></div></div>`;
     const checks = n.checks ? `<ul class="fchk">${n.checks.map((c, j) => `<li style="--d:${j}">${esc(c)}</li>`).join("")}</ul>` : "";
@@ -1122,7 +1141,7 @@ document.addEventListener("click", e => {
   const row = v.closest(".arow"); if (row) return openVid(row.id.slice(2));
   const du = v.closest(".duo[data-sid]"); if (du && v === du.querySelector("figure:last-child video")) return openVid(du.dataset.sid);
   document.querySelectorAll("video").forEach(x => { x.muted = true; });
-  modal(`<div class="vw"><video src="${v.currentSrc || v.src}" poster="${v.poster || ""}" controls autoplay playsinline></video></div>`);
+  modal(`<div class="vw">${bigV(v.dataset.full || v.currentSrc || v.src, v.poster || v.dataset.pic)}</div>`);
 });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-snd]"); if (!b) return; const v = b.parentNode.querySelector("video"); const on = b.getAttribute("aria-pressed") !== "true";
   document.querySelectorAll("[data-snd]").forEach(x => { x.setAttribute("aria-pressed","false"); x.textContent = "បើកសំឡេង"; x.parentNode.querySelector("video").muted = true; });
@@ -1156,13 +1175,13 @@ function animFlow(){
 }
 /* 动画一行：左边 demo 视频，右边制作流程 */
 function animRow(a){
-  return `<article class="arow${a.ratio === "16:9" ? " h" : ""}" id="s-${a.id}"><div class="avw"><video src="${a.v}" poster="${a.poster}" muted loop playsinline autoplay preload="metadata"></video></div>
+  return `<article class="arow${a.ratio === "16:9" ? " h" : ""}" id="s-${a.id}"><div class="avw">${cardV(a.v, a.poster)}</div>
    <div class="aright"><span class="mono small">${esc(a.en)}</span><h3>${esc(a.t)}</h3><p class="small">${esc(a.d.replace(/\s*ប្រធានបទ៖.*$/, ""))}</p></div>
    <div class="aact"><button class="btn line" type="button" data-vid="${a.id}">មើលវីដេអូ</button><button class="cp" type="button" data-copy="${esc(a.p)}">ចម្លង Prompt</button></div></article>`;
 }
 /* Toolkit：课程套件（class kit）的风格，数据在 edit-pack.js 的 kit。视频滚到眼前才播放 */
 function kitRow(a){
-  return `<article class="arow kit" id="s-${a.id}"><div class="avw"><video src="${a.v}" poster="${a.poster}" muted loop playsinline preload="none"></video></div>
+  return `<article class="arow kit" id="s-${a.id}"><div class="avw">${cardV(a.v, a.poster)}</div>
    <div class="aright"><h3>${esc(a.en)}</h3><p class="small"><b>${esc(a.t)}</b> · ${esc(a.d)}</p></div>
    <div class="aact"><button class="btn line" type="button" data-vid="${a.id}">មើលវីដេអូ</button><button class="cp" type="button" data-copy="${esc(a.p)}">ចម្លង Prompt</button></div></article>`;
 }
@@ -1263,8 +1282,8 @@ function kbItem(id){
 }
 
 /* ===== 弹窗 ===== */
-function modal(html){ $("#modal").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button>` + html; $("#ov").classList.add("open"); document.body.style.overflow = "hidden"; }
-function close(){ $("#modal").querySelectorAll("video").forEach(v => v.pause()); $("#ov").classList.remove("open"); document.body.style.overflow = ""; }
+function modal(html){ document.querySelectorAll("#main video[data-src]").forEach(dropV); $("#modal").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button>` + html; $("#ov").classList.add("open"); document.body.style.overflow = "hidden"; }
+function close(){ $("#modal").querySelectorAll("video").forEach(dropV); const was = $("#ov").classList.contains("open"); $("#ov").classList.remove("open"); document.body.style.overflow = ""; if (was) watchDuo(); }
 $("#ov").addEventListener("click", e => { if (e.target.id === "ov") close(); });
 
 /* ===== 事件 ===== */
