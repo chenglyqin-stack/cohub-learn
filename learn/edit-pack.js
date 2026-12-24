@@ -157,11 +157,11 @@ window.EDITPACK = {
    "v": "../media/anim/angkor-a1.mp4",
    "poster": "../media/anim/angkor-a1.jpg",
    "file": "style1-scene.html",
-   "d": "រូបគំនូរ ១៥ ឈុត តួអង្គដដែលគ្រប់ឈុត កាមេរ៉ារំកិលយឺតៗ និងអក្សររត់ខ្មែរ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "រឿងនិទានជាគំនូរប្រេងមានចលនា ស្នាមជក់តាមរាងមនុស្ស សត្វ និងធម្មជាតិ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"AI Story\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "AI Story",
-   "img": true
+   "img": false
   },
   {
    "id": "a3",
@@ -170,11 +170,11 @@ window.EDITPACK = {
    "v": "../media/anim/angkor-a3.mp4",
    "poster": "../media/anim/angkor-a3.jpg",
    "file": "style3-scene.html",
-   "d": "រូបតំណាង 3D ៩ មួយឈុតមួយ ចំណងជើងខ្មែរធំ ផ្ទៃខ្មៅ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "វេទិកាមូលវិលមួយជុំ វត្ថុ 3D ធំមួយក្នុងមួយឈុត និងចំណងជើងឈរលើវេទិកា។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Icons\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "3D Icons",
-   "img": true
+   "img": false
   },
   {
    "id": "a4",
@@ -182,11 +182,11 @@ window.EDITPACK = {
    "en": "Flat Cartoon Character",
    "v": "../media/anim/angkor-a4.mp4",
    "poster": "../media/anim/angkor-a4.jpg",
-   "d": "អ្នកណែនាំគំនូររាបស្មើ ៥ ឥរិយាបថ ឈរមុខអង្គរវត្ត កាតឆ្នាំ ផែនទី និងចម្ងាយ ហើយអក្សររត់ខ្មែរ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "គំនូររាបស្មើទំនើប មនុស្ស ម៉ូតូ និងផ្លូវមានចលនា ចំណងជើងគូរលើផ្លាកតាមផ្លូវ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Flat Cartoon\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "Flat Cartoon",
-   "img": true
+   "img": false
   },
   {
    "id": "a2",
@@ -195,7 +195,7 @@ window.EDITPACK = {
    "v": "../media/anim/angkor-a2.mp4",
    "poster": "../media/anim/angkor-a2.jpg",
    "file": "style2-scene.html",
-   "d": "មនុស្សបន្ទាត់ឡើងជណ្តើរម្តងមួយជំហាន គូរដោយកូដទាំងអស់ មិនត្រូវការរូប។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "ខ្សែពន្លឺមួយបត់ខ្លួនជារូបគ្រប់ឈុត៖ ផ្លូវ ខ្សែកោង និងជណ្តើរ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Line Stairs\"។ Topic: \n(១ នាទី · 9:16)",
    "ratio": "9:16",
    "sk": "Line Stairs",
@@ -207,11 +207,11 @@ window.EDITPACK = {
    "en": "Mascot + Big Headline",
    "v": "../media/anim/angkor-a5.mp4",
    "poster": "../media/anim/angkor-a5.jpg",
-   "d": "Mascot នៅខាងក្រោម ចំណងជើងធំលេចម្តងមួយពាក្យ និងកាតកម្មវិធីនៅកណ្តាល។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "តួដំរីតូចផ្លុំចំណងជើងចេញពីប្រមោយ ហើយលេងជាមួយវត្ថុធំៗ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Mascot\"។ Topic: \n(១ នាទី · 9:16)",
    "ratio": "9:16",
    "sk": "Mascot",
-   "img": true
+   "img": false
   },
   {
    "id": "a6",
@@ -219,7 +219,7 @@ window.EDITPACK = {
    "en": "Shadow Puppet",
    "v": "../media/anim/angkor-a6.mp4",
    "poster": "../media/anim/angkor-a6.jpg",
-   "d": "តួអង្គ និងប្រាសាទជាស្រមោលខ្មៅលើផ្ទាំងក្រណាត់ពណ៌ទឹកក្រូច ដូចល្ខោនស្បែកខ្មែរ គូរដោយកូដទាំងអស់។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "តួស្បែកឆ្លាក់ពីក្រោយក្រណាត់ភ្លឺ ដូចល្ខោនស្បែកខ្មែរ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Shadow Puppet\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "Shadow Puppet",
@@ -231,7 +231,7 @@ window.EDITPACK = {
    "en": "Paper-cut Lightbox",
    "v": "../media/anim/angkor-a8.mp4",
    "poster": "../media/anim/angkor-a8.jpg",
-   "d": "ស្រទាប់ក្រដាសឆ្លាក់ជាប្រាសាទ ផ្ទះ និងភ្នំ មានពន្លឺពីក្រោយ ដូចប្រអប់ភ្លើង។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "ក្រដាសកាត់ច្រើនស្រទាប់ក្នុងប្រអប់ឈើ មានពន្លឺចង្កៀងពីក្រោយ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Paper-cut Lightbox\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "Paper-cut Lightbox",
@@ -243,7 +243,7 @@ window.EDITPACK = {
    "en": "3D Map Explainer",
    "v": "../media/anim/angkor-a9.mp4",
    "poster": "../media/anim/angkor-a9.jpg",
-   "d": "កាមេរ៉ាហោះលើផែនទីដី បង្ហាញទីតាំង ផ្លូវដឹកថ្ម និងចម្ងាយ ជាមួយស្លាកឈ្មោះ។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "កាមេរ៉ាហោះលើគំរូដី 3D បង្ហាញទីតាំង ផ្លូវ និងចម្ងាយ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Map\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "3D Map",
@@ -255,7 +255,7 @@ window.EDITPACK = {
    "en": "Whiteboard",
    "v": "../media/anim/angkor-a10.mp4",
    "poster": "../media/anim/angkor-a10.jpg",
-   "d": "ដៃគូររូប និងដ្យាក្រាមលើក្តារសម្តងមួយបន្ទាត់ តាមសំឡេងពន្យល់។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "ប៊ិចពិតគូរម្តងមួយបន្ទាត់លើក្តារស រួចបង្ហាញក្តារទាំងមូល។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Whiteboard\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "Whiteboard",
@@ -267,7 +267,7 @@ window.EDITPACK = {
    "en": "3D Village Story",
    "v": "../media/anim/angkor-a11.mp4",
    "poster": "../media/anim/angkor-a11.jpg",
-   "d": "តួអង្គតុក្កតា 3D ក្នុងភូមិ លីថ្មមកកសាងប្រាសាទ ដូចរឿងគំនូរជីវចល។ ប្រធានបទ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "d": "តួអង្គ 3D ក្នុងភូមិខ្មែរ ដើមឈើ ផ្ទះ និងវាលស្រែ មានសំឡេងពីរ។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Village\"។ Topic: \n(១ នាទី · 9:16)",
    "ratio": "9:16",
    "sk": "3D Village",
@@ -279,14 +279,14 @@ window.EDITPACK = {
    "en": "1920s Newsreel",
    "v": "../media/anim/angkor-a12.mp4",
    "poster": "../media/anim/angkor-a12.jpg",
-   "d": "ដូចព័ត៌មានភាពយន្តចាស់ៗ៖ រូបខ្មៅស ស្នាមខ្សែភាពយន្ត ស៊ុមរាងការ៉េ និងកាតចំណងជើងធំ។",
+   "d": "ភាពយន្តសខ្មៅឆ្នាំ ១៩២០ មានគ្រាប់ ស្នាមឆ្នូត និងចំណងជើងលើផ្លាកពិត។",
    "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"1920s Newsreel\"។ Topic: \n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "1920s Newsreel",
-   "img": true
+   "img": false
   },
   {
-   "id": "a12",
+   "id": "a12b",
    "t": "គំនូរពុម្ពឈើជប៉ុន",
    "en": "Ukiyo-e Woodblock",
    "v": "../media/anim/ukiyoe-tonlesap.mp4",
@@ -585,7 +585,7 @@ window.EDITPACK = {
    "sk": "Firefly Night",
    "img": false
   },
-  {"id": "a37", "t": "អក្សរលោតតាមចង្វាក់", "en": "Pop Kinetic", "v": "../media/anim/pop-kinetic-krolan.mp4", "poster": "../media/anim/pop-kinetic-krolan.jpg", "d": "ពណ៌ភ្លឺ អក្សរធំលោតតាមចង្វាក់ភ្លេង សមសម្រាប់ម្ហូប និងផលិតផលថ្មី។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pop Kinetic\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Pop Kinetic", "img": false},
+  {"id": "a37", "t": "អក្សរលោតតាមចង្វាក់", "en": "Pop Kinetic", "v": "../media/anim/pop-kinetic-krolan.mp4", "poster": "../media/anim/pop-kinetic-krolan.jpg", "d": "អក្សរ 3D រលោងធំពេញអេក្រង់ យឺត ធ្លាក់ និងមានទម្ងន់ សម្រាប់ម្ហូប និងផលិតផលថ្មី។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Pop Kinetic\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Pop Kinetic", "img": false},
   {"id": "a38", "t": "បដាបញ្ចុះតម្លៃ", "en": "Offer Banner", "v": "../media/anim/offer-banner-case.mp4", "poster": "../media/anim/offer-banner-case.jpg", "d": "ផ្ទាំងក្រហម ស្លាកតម្លៃលោត ម៉ោងរាប់ថយក្រោយ និងប៊ូតុងឆាត សម្រាប់ប្រូម៉ូសិន។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Offer Banner\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Offer Banner", "img": false},
   {"id": "a39", "t": "ស្អាតស្រាល", "en": "Soft Clean", "v": "../media/anim/soft-clean-sunscreen.mp4", "poster": "../media/anim/soft-clean-sunscreen.jpg", "d": "ពណ៌ស្រាល ម្តងមួយចំណុច ផលិតផលលេចចេញយឺតៗ សម្រាប់ការថែរក្សាខ្លួន។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Soft Clean\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Soft Clean", "img": false},
   {"id": "a40", "t": "ប្រណីតបែបទស្សនាវដ្តី", "en": "Luxe Editorial", "v": "../media/anim/luxe-editorial-silk.mp4", "poster": "../media/anim/luxe-editorial-silk.jpg", "d": "ផ្ទៃខ្មៅ ពន្លឺរំកិលលើវត្ថុ ខ្សែមាស សម្រាប់ផលិតផលពិសេស និងអំណោយ។", "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Luxe Editorial\"។ Topic: \n(១ នាទី · 9:16)", "ratio": "9:16", "sk": "Luxe Editorial", "img": false},
