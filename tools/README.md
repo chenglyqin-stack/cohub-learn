@@ -16,3 +16,7 @@
 - 用任何方式关闭（✕、点外面、Esc、返回、换页）后，声音要立刻停，过几秒也不能再响。
 - 同一时间只能有一个视频在响。
 - 上线前，电脑和手机尺寸都要试过：先在网站根目录开本地服务器，再运行 `node tools/check_sound.cjs http://127.0.0.1:8080/learn/`，最后一行要是 `failed 0`。
+
+## 高棉文 / 英文切换
+- 网站以高棉文为准，英文在 `learn/lang-en.js`（Token 页在 `learn/command-skill/token/lang-en.js`），按「高棉文: 英文」一一对应。没有英文的句子会继续显示高棉文。
+- 新加或修改高棉文之后，运行 `node tools/check_lang.cjs http://127.0.0.1:8080/learn/`，它会列出还没有英文的句子，并确认学生复制的 Prompt 没有因为切换语言而改变。最后一行要是 `failed 0`。

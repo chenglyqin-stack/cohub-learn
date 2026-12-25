@@ -20,6 +20,9 @@ header{border-bottom:1px solid var(--line)}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 header .wrap{display:flex;align-items:center;height:64px}
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:600 20px "Outfit",sans-serif}
+.lang{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:var(--hubsoft)}
+.lang button{padding:0 12px;min-height:36px;border-radius:999px;background:transparent;color:var(--ink);font-size:14px}
+.lang button[aria-pressed=true]{background:var(--hub);color:var(--on)}
 .logo b{color:var(--hub);font-weight:600}.logo small{color:var(--soft);font-size:14px;margin-left:4px}
 main{padding:40px 0 64px}
 h1{font:700 30px/1.35 "Kantumruy Pro","Outfit",sans-serif;margin:0 0 8px}
@@ -49,7 +52,7 @@ h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="../../"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span><b>co</b>Hub</span><small>Learn</small></a></div></header>
+<header><div class="wrap"><a class="logo" href="../../"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="var(--hub)" stroke-width="4"/><circle cx="20" cy="20" r="4.6" fill="var(--gin)"/><circle cx="20" cy="7" r="3.3" fill="var(--hub)"/><circle cx="8.7" cy="26.5" r="3.3" fill="var(--hub)"/><circle cx="31.3" cy="26.5" r="3.3" fill="var(--hub)"/></svg><span><b>co</b>Hub</span><small>Learn</small></a><div class="lang" role="group" aria-label="Language" data-nolang><button type="button" data-lang="km" aria-pressed="true" lang="km">ខ្មែរ</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div></div></header>
 <main class="wrap">
  <h1>ដំឡើង coHub Skill ដោយ Token</h1>
  <p class="lead">Skill កាត់តវីដេអូ និង Skill វីដេអូចលនា សម្រាប់ Claude Code និង Cowork · Token មួយប្រើទាញយកបានតែម្ដង</p>
@@ -97,6 +100,9 @@ h3.sep{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
   </ul>
  </section>
 </main>
+<script src="../../lang.js?v=20261225-1"></script>
+<script src="lang-en.js?v=20261225-1"></script>
+<script>LANG.start();</script>
 <script src="jszip.min.js"></script>
 <script>
 // Token server: the coHub Apps Script web app (/exec URL).
@@ -151,7 +157,7 @@ $("go").addEventListener("click", function () {
    var n = d.parts || 1, got = [b64(d.file)];
    function next() {
     if (got.length >= n) return Promise.resolve();
-    show("ok", "កំពុងទាញយក " + (got.length + 1) + "/" + n + "...");
+    show("ok", LANG.t("កំពុងទាញយក") + " " + (got.length + 1) + "/" + n + "...");
     return fetch(LEDGER_URL + "?action=part&token=" + encodeURIComponent(t) + "&i=" + (got.length + 1))
      .then(function (r) { return r.json(); })
      .then(function (x) { if (!x.ok) throw new Error(x.error || "part"); got.push(b64(x.file)); return next(); });
