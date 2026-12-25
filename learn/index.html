@@ -1165,12 +1165,16 @@ function procSteps(a){
     ${x.p && !x.zip ? `<div class="ptxt"><span class="mono small">${esc(x.pl || "Prompt")}</span><pre>${esc(x.p)}</pre></div>` : ""}${x.zip ? `<p class="small">ប្រើប៊ូតុង «ចម្លង Prompt» និង «ទាញយកសម្ភារៈហាត់» នៅក្រោមវីដេអូ។</p>` : ""}</div></li>`).join("");
   return `<ol>${st}</ol>`;
 }
-/* 做一条动画视频的总流程（画面全部由代码画，不需要生图） */
+/* 做一条动画视频的总流程（分支：5 种风格要先用 Gemini 生图，其余由代码画） */
 function animFlow(){
+  const AN = (window.EDITPACK||{}).anim || [];
   const S = [["ស្វែងរកប្រធានបទ","អ្វីដែលអ្នកមើលចង់ដឹង","Claude"],["ស្គ្រីបទាំងមូល","ចំណងជើង + បន្ទាត់ម្តងមួយឈុត","Claude"],["សំឡេង (VO)","សំឡេង AI ឬថតខ្លួនឯង + SFX","VO"],["ជ្រើស Prompt ស្ទីល","ចម្លង Prompt ឬ Skill របស់ស្ទីល","coHub"]];
   const box = (n,[t,d,tool],c="") => `<div class="fbx${c}"><span class="fn">${n}</span><b>${t}</b><span class="small">${d}</span><span class="tool">${tool}</span></div>`;
   return `<div class="aflow"><h3>របៀបធ្វើវីដេអូចលនាមួយ</h3><div class="frow">${S.map((s,i) => box(i+1,s)).join('<span class="far">→</span>')}</div>
-   <div class="frow">${[["ផ្ញើទៅ Claude","Prompt ស្ទីល + ប្រធានបទ · Skill គូររូបដោយកូដ ហើយជ្រើស SFX ពិត","Claude"],["ពិនិត្យ ហើយកែ","ប្រាប់ Claude ថាត្រូវកែអ្វី","Claude"],["រួចរាល់","ទាញយក MP4 ហើយប៉ុស្តិ៍","ប៉ុស្តិ៍"]].map((s,i) => box(i+5,s,i===2?" end":"")).join('<span class="far">→</span>')}</div></div>`;
+   <div class="fbr"><span class="fq">ស្ទីលនេះត្រូវការរូបទេ?</span><div class="fsplit">
+    <div class="fopt">${box(5,["ត្រូវការរូប","Skill ឱ្យ Prompt រូប → បង្កើតរូបក្នុង Gemini ឬ Flow → ដាក់ក្នុង Folder images","Gemini · Flow"]," y")}<span class="small">${esc(AN.filter(a => a.img).map(a => a.t).join(" · "))}</span></div>
+    <div class="fopt">${box(5,["មិនត្រូវការរូប","រូបគូរដោយកូដ ដាក់តែប្រធានបទ ស្គ្រីប និងសំឡេង","Claude"]," n")}<span class="small">ស្ទីលផ្សេងទៀតទាំង ${AN.filter(a => !a.img).length}</span></div></div></div>
+   <div class="frow">${[["ផ្ញើទៅ Claude","Prompt ស្ទីល + ប្រធានបទ · Skill ធ្វើចលនា ហើយជ្រើស SFX ពិត","Claude"],["ពិនិត្យ ហើយកែ","ប្រាប់ Claude ថាត្រូវកែអ្វី","Claude"],["រួចរាល់","ទាញយក MP4 ហើយប៉ុស្តិ៍","ប៉ុស្តិ៍"]].map((s,i) => box(i+6,s,i===2?" end":"")).join('<span class="far">→</span>')}</div></div>`;
 }
 /* 动画一行：左边 demo 视频，右边制作流程 */
 function animRow(a){
@@ -1195,9 +1199,9 @@ function kitSec(){
 function animSec(){
   const A = (window.EDITPACK||{}).anim || []; if (!A.length) return "";
   return `<details class="tvsec" id="tv-anim" open><summary><h2>វីដេអូចលនា (Animation)</h2><span class="tvc" aria-hidden="true"></span></summary>
-   <p class="small" style="margin:-4px 0 12px">គ្រប់ស្ទីលធ្វើតាមលំហូរដូចគ្នា ខុសគ្នាតែ Prompt។ យើងផ្តល់លំហូរ និង Prompt រចនា។ រូបទាំងអស់គូរដោយកូដ ហើយសំឡេង SFX ជាសំឡេងថតពិត ត្រូវតាមឈុតនីមួយៗ។ សំឡេងនិយាយ អ្នកថតខ្លួនឯង ឬឱ្យ AI និយាយ។</p>
+   <p class="small" style="margin:-4px 0 12px">គ្រប់ស្ទីលធ្វើតាមលំហូរដូចគ្នា ខុសគ្នាតែ Prompt។ យើងផ្តល់លំហូរ និង Prompt រចនា។ មាន ៥ ស្ទីលប្រើរូបពី Gemini ស្ទីលផ្សេងទៀតគូរដោយកូដ។ សំឡេង SFX ជាសំឡេងថតពិត ត្រូវតាមឈុតនីមួយៗ។ សំឡេងនិយាយ អ្នកថតខ្លួនឯង ឬឱ្យ AI និយាយ។</p>
    <p class="small">សម្ភារៈហាត់ (វីដេអូ .SRT សំឡេង) coHub ផ្ញើឱ្យសិស្សតាម Telegram ឬ Google Drive សម្រាប់ហាត់តែប៉ុណ្ណោះ។</p>
-   ${skillInst()}${animFlow()}<p class="small ause">របៀបប្រើ៖ ទាញយក និងដំឡើង Skill ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic។ AI សួរអំពីសំឡេងនិយាយមុន ហើយគូររូប ដាក់ SFX និងអក្សររត់ឱ្យដោយស្វ័យប្រវត្តិ។</p>${[["h","វីដេអូផ្តេក · 16:9","YouTube · Facebook · មេរៀន",A.filter(a => a.ratio === "16:9")],["v","វីដេអូបញ្ឈរ · 9:16","TikTok · Reels · Shorts",A.filter(a => a.ratio !== "16:9")]].filter(g => g[3].length).map(([k,t,u,L]) => `<section class="agrp" id="tv-anim-${k}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows g${k}">${L.map(animRow).join("")}</div></section>`).join("")}
+   ${skillInst()}${animFlow()}<p class="small ause">របៀបប្រើ៖ ទាញយក និងដំឡើង Skill ចម្លង Prompt ស្ទីល ហើយបំពេញ Topic។ AI សួរអំពីសំឡេងនិយាយ និងរូប (តែ ៥ ស្ទីលដែលត្រូវការរូប) មុន ហើយធ្វើចលនា ដាក់ SFX និងអក្សររត់ឱ្យដោយស្វ័យប្រវត្តិ។</p>${[["h","វីដេអូផ្តេក · 16:9","YouTube · Facebook · មេរៀន",A.filter(a => a.ratio === "16:9")],["v","វីដេអូបញ្ឈរ · 9:16","TikTok · Reels · Shorts",A.filter(a => a.ratio !== "16:9")]].filter(g => g[3].length).map(([k,t,u,L]) => `<section class="agrp" id="tv-anim-${k}"><div class="agh"><h3>${t}</h3><span class="small">${u}</span></div><div class="arows g${k}">${L.map(animRow).join("")}</div></section>`).join("")}
    <p class="small" style="margin-top:10px"><a href="#lesson/content/2" style="color:var(--hub)">រៀនធ្វើវីដេអូចលនា · មេរៀនទី ២ →</a></p></details>`;
 }
 function openPoster(i, k = 0){

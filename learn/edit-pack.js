@@ -157,11 +157,11 @@ window.EDITPACK = {
    "v": "../media/anim/angkor-a1.mp4",
    "poster": "../media/anim/angkor-a1.jpg",
    "file": "style1-scene.html",
-   "d": "រឿងនិទានជាគំនូរប្រេងមានចលនា ស្នាមជក់តាមរាងមនុស្ស សត្វ និងធម្មជាតិ។",
-   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"AI Story\"។ Topic: \n(១ នាទី · 16:9)",
+   "d": "រូប Gemini បែបគំនូរភាពយន្ត ១១ សន្លឹក កាមេរ៉ារំកិលយឺតៗ និងអក្សររត់ខ្មែរ កាត់តដោយ Claude។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"AI Story\"។ Topic: តើនរណាជាអ្នកកសាងអង្គរវត្ត?\n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "AI Story",
-   "img": false
+   "img": true
   },
   {
    "id": "a3",
@@ -170,11 +170,11 @@ window.EDITPACK = {
    "v": "../media/anim/angkor-a3.mp4",
    "poster": "../media/anim/angkor-a3.jpg",
    "file": "style3-scene.html",
-   "d": "វេទិកាមូលវិលមួយជុំ វត្ថុ 3D ធំមួយក្នុងមួយឈុត និងចំណងជើងឈរលើវេទិកា។",
-   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Icons\"។ Topic: \n(១ នាទី · 16:9)",
+   "d": "រូបតំណាង 3D ពី Gemini ៩ មួយឈុតមួយ ចំណងជើងខ្មែរធំ ផ្ទៃខ្មៅ កាត់តដោយ Claude។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"3D Icons\"។ Topic: តើនរណាជាអ្នកកសាងអង្គរវត្ត?\n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "3D Icons",
-   "img": false
+   "img": true
   },
   {
    "id": "a4",
@@ -182,11 +182,11 @@ window.EDITPACK = {
    "en": "Flat Cartoon Character",
    "v": "../media/anim/angkor-a4.mp4",
    "poster": "../media/anim/angkor-a4.jpg",
-   "d": "គំនូររាបស្មើទំនើប មនុស្ស ម៉ូតូ និងផ្លូវមានចលនា ចំណងជើងគូរលើផ្លាកតាមផ្លូវ។",
-   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Flat Cartoon\"។ Topic: \n(១ នាទី · 16:9)",
+   "d": "អ្នកណែនាំគំនូររាបស្មើពី Gemini ៥ ឥរិយាបថ ឈរមុខអង្គរវត្ត កាតឆ្នាំ ផែនទី និងចម្ងាយ ហើយអក្សររត់ខ្មែរ។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Flat Cartoon\"។ Topic: តើនរណាជាអ្នកកសាងអង្គរវត្ត?\n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "Flat Cartoon",
-   "img": false
+   "img": true
   },
   {
    "id": "a2",
@@ -207,11 +207,11 @@ window.EDITPACK = {
    "en": "Mascot + Big Headline",
    "v": "../media/anim/angkor-a5.mp4",
    "poster": "../media/anim/angkor-a5.jpg",
-   "d": "តួដំរីតូចផ្លុំចំណងជើងចេញពីប្រមោយ ហើយលេងជាមួយវត្ថុធំៗ។",
-   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Mascot\"។ Topic: \n(១ នាទី · 9:16)",
+   "d": "Mascot ពី Gemini នៅខាងក្រោម ចំណងជើងធំលេចម្តងមួយពាក្យ និងកាតរូបនៅកណ្តាល។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"Mascot\"។ Topic: តើនរណាជាអ្នកកសាងអង្គរវត្ត?\n(១ នាទី · 9:16)",
    "ratio": "9:16",
    "sk": "Mascot",
-   "img": false
+   "img": true
   },
   {
    "id": "a6",
@@ -279,11 +279,11 @@ window.EDITPACK = {
    "en": "1920s Newsreel",
    "v": "../media/anim/angkor-a12.mp4",
    "poster": "../media/anim/angkor-a12.jpg",
-   "d": "ភាពយន្តសខ្មៅឆ្នាំ ១៩២០ មានគ្រាប់ ស្នាមឆ្នូត និងចំណងជើងលើផ្លាកពិត។",
-   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"1920s Newsreel\"។ Topic: \n(១ នាទី · 16:9)",
+   "d": "ដូចព័ត៌មានភាពយន្តចាស់ៗ៖ រូប Gemini ប្រែជាខ្មៅស ស្នាមខ្សែភាពយន្ត ស៊ុមរាងការ៉េ និងកាតចំណងជើងធំ។ ប្រធានបទគំរូ៖ តើនរណាជាអ្នកកសាងអង្គរវត្ត?",
+   "p": "ប្រើ coHub Animation Skill ធ្វើវីដេអូស្ទីល \"1920s Newsreel\"។ Topic: តើនរណាជាអ្នកកសាងអង្គរវត្ត?\n(១ នាទី · 16:9)",
    "ratio": "16:9",
    "sk": "1920s Newsreel",
-   "img": false
+   "img": true
   },
   {
    "id": "a12b",
